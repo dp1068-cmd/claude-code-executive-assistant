@@ -1,0 +1,19 @@
+Aspect,Category,Description,Impact
+Systematic rules eliminate emotion,Pro,Mechanical approach removes fear/greed from trading,High
+Proven historical track record,Pro,"$175M profits, 80% annual returns (1980s)",High
+Strong risk management,Pro,"2% max risk per trade, volatility-based sizing",High
+Works across multiple markets,Pro,"Applicable to commodities, currencies, stocks, bonds",Medium
+Teachable system,Pro,Demonstrated that novices can learn to trade profitably,Medium
+Positive skew profile,Pro,Few large wins can cover many small losses,High
+Low correlation to stocks,Pro,Performs well in crisis when equities decline,High
+Low win rate (40-50%),Con,Majority of trades are losers,High
+Psychologically difficult,Con,Hard to maintain discipline during losing streaks,High
+Fails in sideways markets,Con,Requires trending conditions to profit,High
+Significant drawdowns,Con,Can experience 30-40%+ equity declines,High
+Whipsaw/false breakouts,Con,Common in modern algorithmic markets,Medium
+Shorter modern trends,Con,Trends less persistent than 1980s,Medium
+Algorithmic competition,Con,HFT and algos react faster to breakouts,Medium
+Widely known strategy,Con,Copycat effect reduces edge,Medium
+Requires patience,Con,May wait months for signals,Low
+High transaction costs,Con,Frequent rebalancing in some variants,Low
+Complex implementation,Con,Difficult to manually track across many markets,Medium

@@ -1,0 +1,214 @@
+n/views/acf-taxonomy/advanced-settings.php:297
+msgid "Assigns parent item text. Only used on hierarchical taxonomies."
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:296
+msgid "Parent Item"
+msgstr ""
+
+#. translators: %s Singular form of taxonomy name
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:293
+msgid "Parent %s"
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:278
+msgid "New Tag Name"
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:277
+msgid "Assigns the new item name text."
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:276
+msgid "New Item Name"
+msgstr ""
+
+#. translators: %s Singular form of taxonomy name
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:273
+msgid "New %s Name"
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:258
+msgid "Add New Tag"
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:257
+msgid "Assigns the add new item text."
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:238
+msgid "Update Tag"
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:237
+msgid "Assigns the update item text."
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:236
+msgid "Update Item"
+msgstr ""
+
+#. translators: %s Singular form of taxonomy name
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:233
+msgid "Update %s"
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:218
+msgid "View Tag"
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:217
+msgid "In the admin bar to view term during editing."
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:198
+msgid "Edit Tag"
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:197
+msgid "At the top of the editor screen when editing a term."
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:178
+msgid "All Tags"
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:177
+msgid "Assigns the all items text."
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:158
+msgid "Assigns the menu name text."
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:157
+msgid "Menu Label"
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:131
+msgid "Active taxonomies are enabled and registered with WordPress."
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:115
+msgid "A descriptive summary of the taxonomy."
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:95
+msgid "A descriptive summary of the term."
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:94
+msgid "Term Description"
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:76
+msgid "Single word, no spaces. Underscores and dashes allowed."
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:75
+msgid "Term Slug"
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:56
+msgid "The name of the default term."
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:55
+msgid "Term Name"
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:41
+msgid ""
+"Create a term for the taxonomy that cannot be deleted. It will not be "
+"selected for posts by default."
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:40
+msgid "Default Term"
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:28
+msgid ""
+"Whether terms in this taxonomy should be sorted in the order they are "
+"provided to `wp_set_object_terms()`."
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:27
+msgid "Sort Terms"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/list-empty.php:14
+msgid "Add Post Type"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/list-empty.php:13
+msgid ""
+"Expand the functionality of WordPress beyond standard posts and pages with "
+"custom post types."
+msgstr ""
+
+#: includes/admin/views/acf-post-type/list-empty.php:12
+msgid "Add Your First Post Type"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/basic-settings.php:136
+#: includes/admin/views/acf-taxonomy/basic-settings.php:135
+msgid "I know what I'm doing, show me all the options."
+msgstr ""
+
+#: includes/admin/views/acf-post-type/basic-settings.php:135
+#: includes/admin/views/acf-taxonomy/basic-settings.php:134
+msgid "Advanced Configuration"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/basic-settings.php:123
+msgid "Hierarchical post types can have descendants (like pages)."
+msgstr ""
+
+#: includes/admin/views/acf-post-type/basic-settings.php:122
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:980
+#: includes/admin/views/acf-taxonomy/basic-settings.php:121
+msgid "Hierarchical"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/basic-settings.php:107
+msgid "Visible on the frontend and in the admin dashboard."
+msgstr ""
+
+#: includes/admin/views/acf-post-type/basic-settings.php:106
+#: includes/admin/views/acf-taxonomy/basic-settings.php:106
+msgid "Public"
+msgstr ""
+
+#. translators: example post type
+#: includes/admin/views/acf-post-type/basic-settings.php:59
+msgid "movie"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/basic-settings.php:57
+msgid "Lower case letters, underscores and dashes only, Max 20 characters."
+msgstr ""
+
+#. translators: example post type
+#: includes/admin/views/acf-post-type/basic-settings.php:41
+msgid "Movie"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/basic-settings.php:39
+#: includes/admin/views/acf-taxonomy/basic-settings.php:40
+msgid "Singular Label"
+msgstr ""
+
+#. translators: example post type
+#: includes/admin/views/acf-post-type/basic-settings.php:24
+msgid "Movies"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/basic-settings.php:22
+#: includes/admin/views/acf-taxonomy/basic-settings.php:23
+msgid "Plural Label"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:1298
+msgid ""
+"Optional custom controll

@@ -1,0 +1,877 @@
+
+#: includes/admin/admin-internal-post-type-list.php:495
+msgid "Activate"
+msgstr "فعال کردن"
+
+#: includes/admin/admin-internal-post-type-list.php:466
+msgid "Activate this item"
+msgstr "فعال کردن این مورد"
+
+#: includes/admin/post-types/admin-field-group.php:88
+msgid "Move field group to trash?"
+msgstr "انتقال گروه زمینه به زباله‌دان؟"
+
+#: acf.php:561 includes/admin/admin-internal-post-type-list.php:264
+#: includes/admin/post-types/admin-field-group.php:303
+#: includes/admin/post-types/admin-post-type.php:282
+#: includes/admin/post-types/admin-taxonomy.php:284
+msgctxt "post status"
+msgid "Inactive"
+msgstr "غیرفعال"
+
+#. Author of the plugin
+#: acf.php includes/admin/views/global/navigation.php:240
+msgid "WP Engine"
+msgstr ""
+
+#: acf.php:619
+msgid ""
+"Advanced Custom Fields and Advanced Custom Fields PRO should not be active "
+"at the same time. We've automatically deactivated Advanced Custom Fields PRO."
+msgstr ""
+"افزونه زمینه های سفارشی و افزونه زمینه های سفارشی پیشرفته نباید همزمان فعال "
+"باشند. ما به طور خودکار افزونه زمینه های سفارشی پیشرفته را غیرفعال کردیم."
+
+#: acf.php:617
+msgid ""
+"Advanced Custom Fields and Advanced Custom Fields PRO should not be active "
+"at the same time. We've automatically deactivated Advanced Custom Fields."
+msgstr ""
+"افزونه زمینه های سفارشی و افزونه زمینه های سفارشی پیشرفته نباید همزمان فعال "
+"باشند. ما به طور خودکار فیلدهای سفارشی پیشرفته را غیرفعال کرده ایم."
+
+#: includes/fields/class-acf-field-user.php:578
+msgid "%1$s must have a user with the %2$s role."
+msgid_plural "%1$s must have a user with one of the following roles: %2$s"
+msgstr[0] ""
+
+#: includes/fields/class-acf-field-user.php:569
+msgid "%1$s must have a valid user ID."
+msgstr ""
+
+#: includes/fields/class-acf-field-user.php:408
+msgid "Invalid request."
+msgstr "درخواست نامعتبر."
+
+#: includes/fields/class-acf-field-select.php:689
+msgid "%1$s is not one of %2$s"
+msgstr ""
+
+#: includes/fields/class-acf-field-post_object.php:660
+msgid "%1$s must have term %2$s."
+msgid_plural "%1$s must have one of the following terms: %2$s"
+msgstr[0] ""
+
+#: includes/fields/class-acf-field-post_object.php:644
+msgid "%1$s must be of post type %2$s."
+msgid_plural "%1$s must be of one of the following post types: %2$s"
+msgstr[0] ""
+
+#: includes/fields/class-acf-field-post_object.php:635
+msgid "%1$s must have a valid post ID."
+msgstr ""
+
+#: includes/fields/class-acf-field-file.php:447
+msgid "%s requires a valid attachment ID."
+msgstr ""
+
+#: includes/admin/views/acf-field-group/options.php:233
+msgid "Show in REST API"
+msgstr "نمایش در REST API"
+
+#: includes/fields/class-acf-field-color_picker.php:156
+msgid "Enable Transparency"
+msgstr "فعال کردن شفافیت"
+
+#: includes/fields/class-acf-field-color_picker.php:175
+msgid "RGBA Array"
+msgstr ""
+
+#: includes/fields/class-acf-field-color_picker.php:92
+msgid "RGBA String"
+msgstr ""
+
+#: includes/fields/class-acf-field-color_picker.php:91
+#: includes/fields/class-acf-field-color_picker.php:174
+msgid "Hex String"
+msgstr ""
+
+#: includes/admin/views/browse-fields-modal.php:12
+msgid "Upgrade to PRO"
+msgstr "‫ارتقا به نسخه حرفه ای"
+
+#: includes/admin/post-types/admin-field-group.php:303
+#: includes/admin/post-types/admin-post-type.php:282
+#: includes/admin/post-types/admin-taxonomy.php:284
+msgctxt "post status"
+msgid "Active"
+msgstr "فعال"
+
+#: includes/fields/class-acf-field-email.php:166
+msgid "'%s' is not a valid email address"
+msgstr "نشانی ایمیل %s معتبر نیست"
+
+#: includes/fields/class-acf-field-color_picker.php:70
+msgid "Color value"
+msgstr "مقدار رنگ"
+
+#: includes/fields/class-acf-field-color_picker.php:68
+msgid "Select default color"
+msgstr "انتخاب رنگ پیش‌فرض"
+
+#: includes/fields/class-acf-field-color_picker.php:66
+msgid "Clear color"
+msgstr "پاک کردن رنگ"
+
+#: includes/acf-wp-functions.php:90
+msgid "Blocks"
+msgstr "بلوک‌ها"
+
+#: includes/acf-wp-functions.php:86
+msgid "Options"
+msgstr "تنظیمات"
+
+#: includes/acf-wp-functions.php:82
+msgid "Users"
+msgstr "کاربران"
+
+#: includes/acf-wp-functions.php:78
+msgid "Menu items"
+msgstr "آیتم‌های منو"
+
+#: includes/acf-wp-functions.php:70
+msgid "Widgets"
+msgstr "ابزارک‌ها"
+
+#: includes/acf-wp-functions.php:62
+msgid "Attachments"
+msgstr "پیوست‌ها"
+
+#: includes/acf-wp-functions.php:57
+#: includes/admin/post-types/admin-post-types.php:108
+#: includes/admin/post-types/admin-taxonomies.php:83
+#: includes/admin/tools/class-acf-admin-tool-import.php:90
+#: includes/admin/views/acf-post-type/basic-settings.php:86
+#: includes/post-types/class-acf-taxonomy.php:90
+#: includes/post-types/class-acf-taxonomy.php:91
+msgid "Taxonomies"
+msgstr "طبقه‌بندی‌ها"
+
+#: includes/acf-wp-functions.php:44
+#: includes/admin/post-types/admin-post-type.php:124
+#: includes/admin/post-types/admin-post-types.php:110
+#: includes/admin/views/acf-post-type/advanced-settings.php:106
+msgid "Posts"
+msgstr "نوشته ها"
+
+#: includes/ajax/class-acf-ajax-local-json-diff.php:81
+msgid "Last updated: %s"
+msgstr "آخرین به‌روزرسانی: %s"
+
+#: includes/ajax/class-acf-ajax-local-json-diff.php:75
+msgid "Sorry, this post is unavailable for diff comparison."
+msgstr ""
+
+#: includes/ajax/class-acf-ajax-local-json-diff.php:47
+msgid "Invalid field group parameter(s)."
+msgstr "پارامتر(ها) گروه فیلد نامعتبر است"
+
+#: includes/admin/admin-internal-post-type-list.php:429
+msgid "Awaiting save"
+msgstr "در انتظار ذخیره"
+
+#: includes/admin/admin-internal-post-type-list.php:426
+msgid "Saved"
+msgstr "ذخیره شده"
+
+#: includes/admin/admin-internal-post-type-list.php:422
+#: includes/admin/tools/class-acf-admin-tool-import.php:46
+msgid "Import"
+msgstr "درون‌ریزی"
+
+#: includes/admin/admin-internal-post-type-list.php:418
+msgid "Review changes"
+msgstr "تغییرات مرور شد"
+
+#: includes/admin/admin-internal-post-type-list.php:394
+msgid "Located in: %s"
+msgstr "قرار گرفته در: %s"
+
+#: includes/admin/admin-internal-post-type-list.php:391
+msgid "Located in plugin: %s"
+msgstr "قرار گرفته در پلاگین: %s"
+
+#: includes/admin/admin-internal-post-type-list.php:388
+msgid "Located in theme: %s"
+msgstr "قرار گرفته در قالب: %s"
+
+#: includes/admin/post-types/admin-field-groups.php:231
+msgid "Various"
+msgstr "مختلف"
+
+#: includes/admin/admin-internal-post-type-list.php:230
+#: includes/admin/admin-internal-post-type-list.php:503
+msgid "Sync changes"
+msgstr "همگام‌سازی تغییرات"
+
+#: includes/admin/admin-internal-post-type-list.php:229
+msgid "Loading diff"
+msgstr "بارگذاری تفاوت"
+
+#: includes/admin/admin-internal-post-type-list.php:228
+msgid "Review local JSON changes"
+msgstr "بررسی تغییرات JSON محلی"
+
+#: includes/admin/admin.php:170
+msgid "Visit website"
+msgstr "بازدید وب سایت"
+
+#: includes/admin/admin.php:169
+msgid "View details"
+msgstr "نمایش جزییات"
+
+#: includes/admin/admin.php:168
+msgid "Version %s"
+msgstr "نگارش %s"
+
+#: includes/admin/admin.php:167
+msgid "Information"
+msgstr "اطلاعات"
+
+#: includes/admin/admin.php:158
+msgid ""
+"<a href=\"%s\" target=\"_blank\">Help Desk</a>. The support professionals on "
+"our Help Desk will assist with your more in depth, technical challenges."
+msgstr ""
+"کمک <a href=\"%s\" target=\"_blank\">ميز</a>. حرفه ای پشتیبانی در میز کمک ما "
+"با بیشتر خود را در عمق کمک, چالش های فنی."
+
+#: includes/admin/admin.php:154
+msgid ""
+"<a href=\"%s\" target=\"_blank\">Discussions</a>. We have an active and "
+"friendly community on our Community Forums who may be able to help you "
+"figure out the 'how-tos' of the ACF world."
+msgstr ""
+"بحث <a href=\"%s\" target=\"_blank\">ها</a>. ما یک جامعه فعال و دوستانه در "
+"انجمن های جامعه ما که ممکن است قادر به کمک به شما کشف کردن 'چگونه بازی یا "
+"بازی' از جهان ACF."
+
+#: includes/admin/admin.php:150
+msgid ""
+"<a href=\"%s\" target=\"_blank\">Documentation</a>. Our extensive "
+"documentation contains references and guides for most situations you may "
+"encounter."
+msgstr ""
+"مستندات <a href=\"%s\" target=\"_blank\">.</a> مستندات گسترده ما شامل مراجع "
+"و راهنماهایی برای اکثر موقعیت هایی است که ممکن است با آن مواجه شوند."
+
+#: includes/admin/admin.php:147
+msgid ""
+"We are fanatical about support, and want you to get the best out of your "
+"website with ACF. If you run into any difficulties, there are several places "
+"you can find help:"
+msgstr ""
+"ما در المنتور فارسی در مورد پشتیبانی متعصب هستیم و می خواهیم شما با ACF "
+"بهترین بهره را از وب سایت خود ببرید. اگر به مشکلی برخوردید ، چندین مکان وجود "
+"دارد که می توانید کمک کنید:"
+
+#: includes/admin/admin.php:144 includes/admin/admin.php:146
+msgid "Help & Support"
+msgstr "کمک و پشتیبانی"
+
+#: includes/admin/admin.php:135
+msgid ""
+"Please use the Help & Support tab to get in touch should you find yourself "
+"requiring assistance."
+msgstr ""
+"لطفا از زبانه پشتیبانی برای تماس استفاده کنید باید خودتان را پیدا کنید که "
+"نیاز به کمک دارد."
+
+#: includes/admin/admin.php:132
+msgid ""
+"Before creating your first Field Group, we recommend first reading our <a "
+"href=\"%s\" target=\"_blank\">Getting started</a> guide to familiarize "
+"yourself with the plugin's philosophy and best practises."
+msgstr ""
+"قبل از ایجاد اولین گروه زمینه خود <a href=\"%s\" target=\"_blank\"></a> را، "
+"ما توصیه می کنیم برای اولین بار خواندن راهنمای شروع به کار ما برای آشنایی با "
+"فلسفه پلاگین و بهترین تمرین."
+
+#: includes/admin/admin.php:130
+msgid ""
+"The Advanced Custom Fields plugin provides a visual form builder to "
+"customize WordPress edit screens with extra fields, and an intuitive API to "
+"display custom field values in any theme template file."
+msgstr ""
+"افزونه پیشرفته زمینه های سفارشی فراهم می کند یک سازنده فرم بصری برای سفارشی "
+"کردن وردپرس ویرایش صفحه نمایش با زمینه های اضافی، و API بصری برای نمایش ارزش "
+"های زمینه سفارشی در هر فایل قالب تم."
+
+#: includes/admin/admin.php:127 includes/admin/admin.php:129
+msgid "Overview"
+msgstr "مرور کلی"
+
+#. translators: %s the name of the location type
+#: includes/locations.php:38
+msgid "Location type \"%s\" is already registered."
+msgstr "نوع مکان \"%s\" در حال حاضر ثبت شده است."
+
+#. translators: %s class name for a location that could not be found
+#: includes/locations.php:26
+msgid "Class \"%s\" does not exist."
+msgstr "کلاس \"%s\" وجود ندارد."
+
+#: includes/ajax/class-acf-ajax-query-users.php:43
+#: includes/ajax/class-acf-ajax.php:157
+msgid "Invalid nonce."
+msgstr "کلید نامعتبر است"
+
+#: includes/fields/class-acf-field-user.php:400
+msgid "Error loading field."
+msgstr "خطا در بارگزاری زمینه"
+
+#: includes/forms/form-user.php:328
+msgid "<strong>Error</strong>: %s"
+msgstr ""
+
+#: includes/locations/class-acf-location-widget.php:22
+msgid "Widget"
+msgstr "ابزارک"
+
+#: includes/locations/class-acf-location-user-role.php:24
+msgid "User Role"
+msgstr "نقش کاربر"
+
+#: includes/locations/class-acf-location-comment.php:22
+msgid "Comment"
+msgstr "دیدگاه"
+
+#: includes/locations/class-acf-location-post-format.php:22
+msgid "Post Format"
+msgstr "فرمت نوشته"
+
+#: includes/locations/class-acf-location-nav-menu-item.php:22
+msgid "Menu Item"
+msgstr "آیتم منو"
+
+#: includes/locations/class-acf-location-post-status.php:22
+msgid "Post Status"
+msgstr "وضعیت نوشته"
+
+#: includes/acf-wp-functions.php:74
+#: includes/locations/class-acf-location-nav-menu.php:89
+msgid "Menus"
+msgstr "منوها"
+
+#: includes/locations/class-acf-location-nav-menu.php:80
+msgid "Menu Locations"
+msgstr "محل منو"
+
+#: includes/locations/class-acf-location-nav-menu.php:22
+msgid "Menu"
+msgstr "منو"
+
+#: includes/locations/class-acf-location-post-taxonomy.php:22
+msgid "Post Taxonomy"
+msgstr "طبقه بندی نوشته"
+
+#: includes/locations/class-acf-location-page-type.php:114
+msgid "Child Page (has parent)"
+msgstr "برگه زیر مجموعه (دارای مادر)"
+
+#: includes/locations/class-acf-location-page-type.php:113
+msgid "Parent Page (has children)"
+msgstr "برگه مادر (دارای زیر مجموعه)"
+
+#: includes/locations/class-acf-location-page-type.php:112
+msgid "Top Level Page (no parent)"
+msgstr "بالاترین سطح برگه(بدون والد)"
+
+#: includes/locations/class-acf-location-page-type.php:111
+msgid "Posts Page"
+msgstr "برگه ی نوشته ها"
+
+#: includes/locations/class-acf-location-page-type.php:110
+msgid "Front Page"
+msgstr "برگه نخست"
+
+#: includes/locations/class-acf-location-page-type.php:22
+msgid "Page Type"
+msgstr "نوع برگه"
+
+#: includes/locations/class-acf-location-current-user.php:73
+msgid "Viewing back end"
+msgstr "درحال نمایش back end"
+
+#: includes/locations/class-acf-location-current-user.php:72
+msgid "Viewing front end"
+msgstr "درحال نمایش سمت کاربر"
+
+#: includes/locations/class-acf-location-current-user.php:71
+msgid "Logged in"
+msgstr "وارده شده"
+
+#: includes/locations/class-acf-location-current-user.php:22
+msgid "Current User"
+msgstr "کاربر فعلی"
+
+#: includes/locations/class-acf-location-page-template.php:22
+msgid "Page Template"
+msgstr "قالب برگه"
+
+#: includes/locations/class-acf-location-user-form.php:74
+msgid "Register"
+msgstr "ثبت نام"
+
+#: includes/locations/class-acf-location-user-form.php:73
+msgid "Add / Edit"
+msgstr "اضافه کردن/ویرایش"
+
+#: includes/locations/class-acf-location-user-form.php:22
+msgid "User Form"
+msgstr "فرم کاربر"
+
+#: includes/locations/class-acf-location-page-parent.php:22
+msgid "Page Parent"
+msgstr "برگه مادر"
+
+#: includes/locations/class-acf-location-current-user-role.php:77
+msgid "Super Admin"
+msgstr "مدیرکل"
+
+#: includes/locations/class-acf-location-current-user-role.php:22
+msgid "Current User Role"
+msgstr "نقش کاربرفعلی"
+
+#: includes/locations/class-acf-location-page-template.php:73
+#: includes/locations/class-acf-location-post-template.php:85
+msgid "Default Template"
+msgstr "پوسته پیش فرض"
+
+#: includes/locations/class-acf-location-post-template.php:22
+msgid "Post Template"
+msgstr "قالب نوشته"
+
+#: includes/locations/class-acf-location-post-category.php:22
+msgid "Post Category"
+msgstr "دسته بندی نوشته"
+
+#: includes/locations/class-acf-location-attachment.php:84
+msgid "All %s formats"
+msgstr "همه‌ی فرمت‌های %s"
+
+#: includes/locations/class-acf-location-attachment.php:22
+msgid "Attachment"
+msgstr "پیوست"
+
+#: includes/validation.php:324
+msgid "%s value is required"
+msgstr "مقدار %s لازم است"
+
+#: includes/admin/views/acf-field-group/conditional-logic.php:64
+msgid "Show this field if"
+msgstr "نمایش این گروه فیلد اگر"
+
+#: includes/admin/views/acf-field-group/conditional-logic.php:25
+#: includes/admin/views/acf-field-group/field.php:122 includes/fields.php:386
+msgid "Conditional Logic"
+msgstr "منطق شرطی"
+
+#: includes/admin/views/acf-field-group/conditional-logic.php:169
+#: includes/admin/views/acf-field-group/location-rule.php:84
+msgid "and"
+msgstr "و"
+
+#: includes/admin/post-types/admin-field-groups.php:93
+#: includes/admin/post-types/admin-post-types.php:114
+#: includes/admin/post-types/admin-taxonomies.php:113
+msgid "Local JSON"
+msgstr "JSON های لوکال"
+
+#: includes/admin/views/acf-field-group/pro-features.php:50
+msgid "Clone Field"
+msgstr "فیلد کپی"
+
+#. translators: %s a list of plugin
+#: includes/admin/views/upgrade/notice.php:32
+msgid ""
+"Please also check all premium add-ons (%s) are updated to the latest version."
+msgstr ""
+"همچنین لطفا همه افزونه‌های پولی (%s) را بررسی کنید که به نسخه آخر بروز شده "
+"باشند."
+
+#: includes/admin/views/upgrade/notice.php:29
+msgid ""
+"This version contains improvements to your database and requires an upgrade."
+msgstr "این نسخه شامل بهبودهایی در پایگاه داده است و نیاز به ارتقا دارد."
+
+#. translators: %1 plugin name, %2 version number
+#: includes/admin/views/upgrade/notice.php:28
+msgid "Thank you for updating to %1$s v%2$s!"
+msgstr ""
+
+#: includes/admin/views/upgrade/notice.php:26
+msgid "Database Upgrade Required"
+msgstr "به روزرسانی دیتابیس لازم است"
+
+#: includes/admin/post-types/admin-field-group.php:158
+#: includes/admin/views/upgrade/notice.php:17
+msgid "Options Page"
+msgstr "برگه تنظیمات"
+
+#: includes/admin/views/upgrade/notice.php:14 includes/fields.php:437
+msgid "Gallery"
+msgstr "گالری"
+
+#: includes/admin/views/upgrade/notice.php:11 includes/fields.php:427
+msgid "Flexible Content"
+msgstr "محتوای انعطاف پذیر"
+
+#: includes/admin/views/upgrade/notice.php:8 includes/fields.php:447
+msgid "Repeater"
+msgstr "زمینه تکرار کننده"
+
+#: includes/admin/views/tools/tools.php:16
+msgid "Back to all tools"
+msgstr "بازگشت به همه ابزارها"
+
+#: includes/admin/views/acf-field-group/options.php:195
+msgid ""
+"If multiple field groups appear on an edit screen, the first field group's "
+"options will be used (the one with the lowest order number)"
+msgstr ""
+"اگر چندین گروه فیلد در یک صفحه ویرایش نمایش داده شود،اولین تنظیمات گروه فیلد "
+"استفاده خواهد شد. (یکی با کمترین شماره)"
+
+#: includes/admin/views/acf-field-group/options.php:195
+msgid "<b>Select</b> items to <b>hide</b> them from the edit screen."
+msgstr "<b>انتخاب</b> آیتم ها برای <b>پنهان کردن</b> آن ها از صفحه ویرایش."
+
+#: includes/admin/views/acf-field-group/options.php:194
+msgid "Hide on screen"
+msgstr "مخفی کردن در صفحه"
+
+#: includes/admin/views/acf-field-group/options.php:186
+msgid "Send Trackbacks"
+msgstr "ارسال بازتاب ها"
+
+#: includes/admin/post-types/admin-taxonomy.php:126
+#: includes/admin/views/acf-field-group/options.php:185
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:159
+msgid "Tags"
+msgstr "برچسب ها"
+
+#: includes/admin/post-types/admin-taxonomy.php:128
+#: includes/admin/views/acf-field-group/options.php:184
+msgid "Categories"
+msgstr "دسته ها"
+
+#: includes/admin/views/acf-field-group/options.php:182
+#: includes/admin/views/acf-post-type/advanced-settings.php:28
+msgid "Page Attributes"
+msgstr "صفات برگه"
+
+#: includes/admin/views/acf-field-group/options.php:181
+msgid "Format"
+msgstr "فرمت"
+
+#: includes/admin/views/acf-field-group/options.php:180
+#: includes/admin/views/acf-post-type/advanced-settings.php:22
+msgid "Author"
+msgstr "نویسنده"
+
+#: includes/admin/views/acf-field-group/options.php:179
+msgid "Slug"
+msgstr "نامک"
+
+#: includes/admin/views/acf-field-group/options.php:178
+#: includes/admin/views/acf-post-type/advanced-settings.php:27
+msgid "Revisions"
+msgstr "بازنگری ها"
+
+#: includes/acf-wp-functions.php:66
+#: includes/admin/views/acf-field-group/options.php:177
+#: includes/admin/views/acf-post-type/advanced-settings.php:23
+msgid "Comments"
+msgstr "دیدگاه ها"
+
+#: includes/admin/views/acf-field-group/options.php:176
+msgid "Discussion"
+msgstr "گفتگو"
+
+#: includes/admin/views/acf-field-group/options.php:174
+#: includes/admin/views/acf-post-type/advanced-settings.php:26
+msgid "Excerpt"
+msgstr "چکیده"
+
+#: includes/admin/views/acf-field-group/options.php:173
+msgid "Content Editor"
+msgstr "ویرایش گر محتوا(ادیتور اصلی)"
+
+#: includes/admin/views/acf-field-group/options.php:172
+msgid "Permalink"
+msgstr "پیوند یکتا"
+
+#: includes/admin/views/acf-field-group/options.php:250
+msgid "Shown in field group list"
+msgstr ""
+
+#: includes/admin/views/acf-field-group/options.php:157
+msgid "Field groups with a lower order will appear first"
+msgstr "گروه ها با شماره ترتیب کمتر اول دیده می شوند"
+
+#: includes/admin/views/acf-field-group/options.php:156
+msgid "Order No."
+msgstr "شماره ترتیب."
+
+#: includes/admin/views/acf-field-group/options.php:147
+msgid "Below fields"
+msgstr "زیر فیلد ها"
+
+#: includes/admin/views/acf-field-group/options.php:146
+msgid "Below labels"
+msgstr "برچسب‌های زیر"
+
+#: includes/admin/views/acf-field-group/options.php:139
+msgid "Instruction Placement"
+msgstr ""
+
+#: includes/admin/views/acf-field-group/options.php:122
+msgid "Label Placement"
+msgstr ""
+
+#: includes/admin/views/acf-field-group/options.php:110
+msgid "Side"
+msgstr "کنار"
+
+#: includes/admin/views/acf-field-group/options.php:109
+msgid "Normal (after content)"
+msgstr "معمولی (بعد از ادیتور متن)"
+
+#: includes/admin/views/acf-field-group/options.php:108
+msgid "High (after title)"
+msgstr "بالا (بعد از عنوان)"
+
+#: includes/admin/views/acf-field-group/options.php:101
+msgid "Position"
+msgstr "موقعیت"
+
+#: includes/admin/views/acf-field-group/options.php:92
+msgid "Seamless (no metabox)"
+msgstr "بدون متاباکس"
+
+#: includes/admin/views/acf-field-group/options.php:91
+msgid "Standard (WP metabox)"
+msgstr "استاندارد (دارای متاباکس)"
+
+#: includes/admin/views/acf-field-group/options.php:84
+msgid "Style"
+msgstr "شیوه نمایش"
+
+#: includes/admin/views/acf-field-group/fields.php:55
+msgid "Type"
+msgstr ""
+
+#: includes/admin/post-types/admin-field-groups.php:87
+#: includes/admin/post-types/admin-post-types.php:107
+#: includes/admin/post-types/admin-taxonomies.php:106
+#: includes/admin/views/acf-field-group/fields.php:54
+msgid "Key"
+msgstr "کلید"
+
+#. translators: Hidden accessibility text for the positional order number of
+#. the field.
+#: includes/admin/views/acf-field-group/fields.php:48
+msgid "Order"
+msgstr "ترتیب"
+
+#: includes/admin/views/acf-field-group/field.php:321
+msgid "Close Field"
+msgstr ""
+
+#: includes/admin/views/acf-field-group/field.php:252
+msgid "id"
+msgstr "شناسه"
+
+#: includes/admin/views/acf-field-group/field.php:236
+msgid "class"
+msgstr "کلاس"
+
+#: includes/admin/views/acf-field-group/field.php:278
+msgid "width"
+msgstr "عرض"
+
+#: includes/admin/views/acf-field-group/field.php:272
+msgid "Wrapper Attributes"
+msgstr "مشخصات پوشش فیلد"
+
+#: includes/fields/class-acf-field.php:317
+msgid "Required"
+msgstr ""
+
+#: includes/admin/views/acf-field-group/field.php:219
+msgid "Instructions"
+msgstr "دستورالعمل ها"
+
+#: includes/admin/views/acf-field-group/field.php:142
+msgid "Field Type"
+msgstr ""
+
+#: includes/admin/views/acf-field-group/field.php:183
+msgid "Single word, no spaces. Underscores and dashes allowed"
+msgstr "تک کلمه، بدون فاصله. خط زیرین و خط تیره ها مجازاند"
+
+#: includes/admin/views/acf-field-group/field.php:182
+msgid "Field Name"
+msgstr ""
+
+#: includes/admin/views/acf-field-group/field.php:170
+msgid "This is the name which will appear on the EDIT page"
+msgstr "این نامی است که در صفحه \"ویرایش\" نمایش داده خواهد شد"
+
+#: includes/admin/views/acf-field-group/field.php:169
+#: includes/admin/views/browse-fields-modal.php:69
+msgid "Field Label"
+msgstr ""
+
+#: includes/admin/views/acf-field-group/field.php:94
+msgid "Delete"
+msgstr "حذف"
+
+#: includes/admin/views/acf-field-group/field.php:94
+msgid "Delete field"
+msgstr "حذف زمینه"
+
+#: includes/admin/views/acf-field-group/field.php:92
+msgid "Move"
+msgstr "انتقال"
+
+#: includes/admin/views/acf-field-group/field.php:92
+msgid "Move field to another group"
+msgstr "انتقال زمینه ها به گروه دیگر"
+
+#: includes/admin/views/acf-field-group/field.php:90
+msgid "Duplicate field"
+msgstr "تکثیر زمینه"
+
+#: includes/admin/views/acf-field-group/field.php:86
+#: includes/admin/views/acf-field-group/field.php:89
+msgid "Edit field"
+msgstr "ویرایش زمینه"
+
+#: includes/admin/views/acf-field-group/field.php:82
+msgid "Drag to reorder"
+msgstr "گرفتن و کشیدن برای مرتب سازی"
+
+#: includes/admin/post-types/admin-field-group.php:98
+#: includes/admin/views/acf-field-group/location-group.php:3
+msgid "Show this field group if"
+msgstr "نمایش این گروه زمینه اگر"
+
+#: includes/admin/views/upgrade/upgrade.php:93
+#: includes/ajax/class-acf-ajax-upgrade.php:34
+msgid "No updates available."
+msgstr "به‌روزرسانی موجود نیست."
+
+#. translators: %s the url to the field group page.
+#: includes/admin/views/upgrade/upgrade.php:32
+msgid "Database upgrade complete. <a href=\"%s\">See what's new</a>"
+msgstr "ارتقای پایگاه داده کامل شد. <a href=\"%s\"> تغییرات جدید را ببینید</a>"
+
+#: includes/admin/views/upgrade/upgrade.php:27
+msgid "Reading upgrade tasks..."
+msgstr "در حال خواندن مراحل به روزرسانی..."
+
+#: includes/admin/views/upgrade/network.php:165
+#: includes/admin/views/upgrade/upgrade.php:64
+msgid "Upgrade failed."
+msgstr "ارتقا با خطا مواجه شد."
+
+#: includes/admin/views/upgrade/network.php:162
+msgid "Upgrade complete."
+msgstr "ارتقا کامل شد."
+
+#. translators: %s the version being upgraded to.
+#. translators: %s the new ACF version
+#: includes/admin/views/upgrade/network.php:148
+#: includes/admin/views/upgrade/upgrade.php:29
+msgid "Upgrading data to version %s"
+msgstr "به روز رسانی داده ها به نسحه %s"
+
+#: includes/admin/views/upgrade/network.php:120
+#: includes/admin/views/upgrade/notice.php:46
+msgid ""
+"It is strongly recommended that you backup your database before proceeding. "
+"Are you sure you wish to run the updater now?"
+msgstr ""
+"قویا توصیه می شود از بانک اطلاعاتی خود قبل از هر کاری پشتیبان تهیه کنید. آیا "
+"مایلید به روز رسانی انجام شود؟"
+
+#: includes/admin/views/upgrade/network.php:116
+msgid "Please select at least one site to upgrade."
+msgstr "لطفا حداقل یک سایت برای ارتقا انتخاب کنید."
+
+#. translators: %s admin dashboard url page
+#: includes/admin/views/upgrade/network.php:96
+msgid ""
+"Database Upgrade complete. <a href=\"%s\">Return to network dashboard</a>"
+msgstr ""
+"به روزرسانی دیتابیس انجام شد. <a href=\"%s\">بازگشت به پیشخوان شبکه</a>"
+
+#: includes/admin/views/upgrade/network.php:79
+msgid "Site is up to date"
+msgstr "سایت به روز است"
+
+#. translators: %1 current db version, %2 available db version
+#: includes/admin/views/upgrade/network.php:77
+msgid "Site requires database upgrade from %1$s to %2$s"
+msgstr ""
+
+#: includes/admin/views/upgrade/network.php:34
+#: includes/admin/views/upgrade/network.php:45
+msgid "Site"
+msgstr "سایت"
+
+#. translators: %s The button label name, translated seperately
+#: includes/admin/views/upgrade/network.php:24
+#: includes/admin/views/upgrade/network.php:25
+#: includes/admin/views/upgrade/network.php:94
+msgid "Upgrade Sites"
+msgstr "ارتقاء سایت"
+
+#. translators: %s The button label name, translated seperately
+#: includes/admin/views/upgrade/network.php:24
+msgid ""
+"The following sites require a DB upgrade. Check the ones you want to update "
+"and then click %s."
+msgstr "این سایت ها نیاز به به روز رسانی دارند برای انجام %s کلیک کنید."
+
+#: includes/admin/views/acf-field-group/conditional-logic.php:184
+#: includes/admin/views/acf-field-group/locations.php:37
+msgid "Add rule group"
+msgstr "افزودن گروه قانون"
+
+#: includes/admin/views/acf-field-group/locations.php:10
+msgid ""
+"Create a set of rules to determine which edit screens will use these "
+"advanced custom fields"
+msgstr ""
+"مجموعه ای از قوانین را بسازید تا مشخص کنید در کدام صفحه ویرایش، این زمینه‌های "
+"سفارشی سفارشی نمایش داده شوند"
+
+#: includes/admin/views/acf-field-group/locations.php:9
+msgid "Rules"
+msgstr "قوانین"
+
+#: includes/admin/tools/class-acf-admin-tool-export.php:449
+msgid "Copied"
+msgstr "کپی شد"
+
+#: includes/admin/tools/class-acf-admin-tool-export.php:425
+msgid "Copy to clipboard"
+msgstr "درج در حافظه موقت"
+
+#: includes/admin/tools/class-acf-admin-tool-export.php:331
+msgid ""
+"Select the items you would like to export and then select your export "
+"method. Export As JSON to export to a .js

@@ -1,0 +1,54 @@
+l Left Icon"
+msgstr ""
+
+#: includes/fields/class-acf-field-icon_picker.php:440
+msgid "Align Full Width Icon"
+msgstr ""
+
+#: includes/fields/class-acf-field-icon_picker.php:437
+msgid "Airplane Icon"
+msgstr ""
+
+#: includes/fields/class-acf-field-icon_picker.php:434
+msgid "Site (alt3) Icon"
+msgstr ""
+
+#: includes/fields/class-acf-field-icon_picker.php:433
+msgid "Site (alt2) Icon"
+msgstr ""
+
+#: includes/fields/class-acf-field-icon_picker.php:432
+msgid "Site (alt) Icon"
+msgstr ""
+
+#: includes/admin/views/options-page-preview.php:26
+msgid "Upgrade to ACF PRO to create options pages in just a few clicks"
+msgstr ""
+
+#: includes/ajax/class-acf-ajax-query-users.php:24
+msgid "Invalid request args."
+msgstr ""
+
+#: includes/ajax/class-acf-ajax-check-screen.php:37
+#: includes/ajax/class-acf-ajax-local-json-diff.php:37
+#: includes/ajax/class-acf-ajax-query-users.php:33
+#: includes/ajax/class-acf-ajax-upgrade.php:24
+#: includes/ajax/class-acf-ajax-user-setting.php:38
+msgid "Sorry, you do not have permission to do that."
+msgstr ""
+
+#: src/Site_Health/Site_Health.php:726
+msgid "Blocks Using Post Meta"
+msgstr ""
+
+#: includes/admin/views/acf-field-group/pro-features.php:25
+#: includes/admin/views/acf-field-group/pro-features.php:27
+#: includes/admin/views/global/header.php:27
+msgid "ACF PRO logo"
+msgstr ""
+
+#: includes/admin/views/acf-field-group/field.php:37
+msgid "ACF PRO Logo"
+msgstr ""
+
+#. translators: %s - field/p

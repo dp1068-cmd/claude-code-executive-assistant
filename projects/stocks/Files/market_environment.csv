@@ -1,0 +1,41 @@
+icker.php:710
+msgid "Table Row After Icon"
+msgstr ""
+
+#: includes/fields/class-acf-field-icon_picker.php:709
+msgid "Table Col Delete Icon"
+msgstr ""
+
+#: includes/fields/class-acf-field-icon_picker.php:708
+msgid "Table Col Before Icon"
+msgstr ""
+
+#: includes/fields/class-acf-field-icon_picker.php:707
+msgid "Table Col After Icon"
+msgstr ""
+
+#: includes/fields/class-acf-field-icon_picker.php:706
+msgid "Superhero (alt) Icon"
+msgstr ""
+
+#: includes/fields/class-acf-field-icon_picker.php:705
+msgid "Superhero Icon"
+msgstr ""
+
+#: includes/fields/class-acf-field-icon_picker.php:699
+msgid "Spotify Icon"
+msgstr ""
+
+#: includes/fields/class-acf-field-icon_picker.php:693
+msgid "Shortcode Icon"
+msgstr ""
+
+#: includes/fields/class-acf-field-icon_picker.php:692
+msgid "Shield (alt) Icon"
+msgstr ""
+
+#: includes/fields/class-acf-field-icon_picker.php:690
+msgid "Share (alt2) Icon"
+msgstr ""
+
+#: includes/fields/class-acf-field

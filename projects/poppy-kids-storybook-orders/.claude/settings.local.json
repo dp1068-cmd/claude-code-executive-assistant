@@ -1,0 +1,42 @@
+<?php
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+
+if ( ! class_exists( 'ACF_Post_Type' ) ) {
+	class ACF_Post_Type extends ACF_Internal_Post_Type {
+
+		/**
+		 * The ACF internal post type name.
+		 *
+		 * @var string
+		 */
+		public $post_type = 'acf-post-type';
+
+		/**
+		 * The prefix for the key used in the main post array.
+		 *
+		 * @var string
+		 */
+		public $post_key_prefix = 'post_type_';
+
+		/**
+		 * The cache key for a singular post.
+		 *
+		 * @var string
+		 */
+		public $cache_key = 'acf_get_post_type_post:key:';
+
+		/**
+		 * The cache key for a collection of posts.
+		 *
+		 * @var string
+		 */
+		public $cache_key_plural = 'acf_get_post_type_posts';
+
+		/**
+		 * The hook name for a singular post.
+		 *
+		 * @var string
+		 

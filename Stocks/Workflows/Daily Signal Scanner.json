@@ -1,0 +1,2742 @@
+{
+  "name": "Daily Signal Scanner",
+  "nodes": [
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "value": "=Eg44iPTOqnRU6LY9",
+          "mode": "id"
+        },
+        "returnAll": true
+      },
+      "id": "3e95a442-4b7d-4887-b7f2-d397792b05ef",
+      "name": "Config",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1,
+      "position": [
+        30992,
+        4864
+      ],
+      "alwaysOutputData": true,
+      "notes": "Reads config from n8n Data Table. After import: click this node and select your Config table from the dropdown."
+    },
+    {
+      "parameters": {
+        "url": "=https://financialmodelingprep.com/stable/historical-price-eod/full?symbol=SPY&from={{ $now.minus(35, 'days').format('yyyy-MM-dd') }}&to={{ $now.format('yyyy-MM-dd') }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpQueryAuth",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "13ad0a92-af58-46a0-8e0c-f2bc0e5e7add",
+      "name": "Fetch SPY Data",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        30448,
+        5248
+      ],
+      "credentials": {
+        "httpQueryAuth": {
+          "id": "JRjtKK0SXO5rFLTD",
+          "name": "Financial Modeling Prep API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "/**\n * ============================================================================\n * CHECK MARKET REGIME - The Market's Traffic Light\n * ============================================================================\n * \n * WHAT THIS DOES:\n * Determines if the overall market (using SPY as proxy) is in an uptrend\n * or downtrend. This acts as a \"master switch\" for buying.\n * \n * WHY IT MATTERS:\n * The original Turtle Traders discovered that most stocks follow the general\n * market. When SPY is trending up, breakouts are more likely to succeed.\n * When SPY is trending down, even great setups often fail.\n * \n * THE RULE:\n * - SPY ABOVE 20-day EMA \u2192 GREENLIGHT (safe to buy breakouts)\n * - SPY BELOW 20-day EMA \u2192 REDLIGHT (avoid new buys, protect capital)\n * \n * WHAT'S AN EMA?\n * Exponential Moving Average - a smoothed average of recent prices that\n * gives more weight to recent data. The 20-day EMA shows the short-term\n * trend direction. Price above EMA = uptrend, below = downtrend.\n * \n * REAL-WORLD ANALOGY:\n * Think of it like checking the weather before a hike. Even if a trail\n * (individual stock) looks good, you probably shouldn't start if a storm\n * (market downtrend) is approaching.\n * ============================================================================\n */\n\n// Collect ALL SPY price data (n8n flattens arrays into separate items)\nconst allItems = $input.all();\nlet historical = [];\n\n// Handle different data formats from the API\nif (allItems.length > 1) {\n  // Flattened format: each item is one day's data\n  historical = allItems.map(item => item.json);\n} else {\n  // Single item format: might contain nested array\n  const rawData = allItems[0]?.json;\n  if (Array.isArray(rawData)) {\n    historical = rawData;\n  } else if (rawData && Array.isArray(rawData.historical)) {\n    historical = rawData.historical;\n  } else if (rawData && rawData.body && Array.isArray(rawData.body)) {\n    historical = rawData.body;\n  } else if (rawData && rawData.close) {\n    historical = [rawData];\n  }\n}\n\n// Need at least 20 days to calculate a 20-day EMA\nif (historical.length < 20) {\n  return [{\n    json: {\n      marketRegime: 'GREENLIGHT',\n      reason: `SPY data insufficient (${historical.length} days, need 20) - defaulting to normal`,\n      spyPrice: null,\n      spyEMA20: null,\n      dataAvailable: false\n    }\n  }];\n}\n\n// Sort by date (oldest first) for proper EMA calculation\nhistorical.sort((a, b) => new Date(a.date) - new Date(b.date));\nconst prices = historical.slice(-30); // Use last 30 days\n\n/**\n * EMA CALCULATION EXPLAINED:\n * 1. Start with a Simple Moving Average (SMA) of the first 20 days\n * 2. For each subsequent day, calculate:\n *    EMA = (Today's Price - Yesterday's EMA) \u00d7 Multiplier + Yesterday's EMA\n * 3. Multiplier = 2 \u00f7 (Period + 1) = 2 \u00f7 21 = 0.095\n * \n * This makes recent prices count more than older prices.\n */\nfunction calculateEMA(data, period) {\n  if (data.length < period) return null;\n  \n  // Start with SMA of first 'period' days\n  let ema = data.slice(0, period).reduce((sum, d) => sum + d.close, 0) / period;\n  \n  // Apply EMA formula for remaining days\n  const multiplier = 2 / (period + 1);\n  for (let i = period; i < data.length; i++) {\n    ema = (data[i].close - ema) * multiplier + ema;\n  }\n  return ema;\n}\n\nconst spyEMA20 = calculateEMA(prices, 20);\nconst spyPrice = prices[prices.length - 1].close;\nconst spyDate = prices[prices.length - 1].date;\n\nlet marketRegime, reason;\n\n// === GRAY ZONE BUFFER ZONE (0.75% above and below EMA) ===\n// Purpose: Avoid whipsaw entries when SPY oscillates near the EMA\n// - GREENLIGHT: SPY firmly above EMA (> +0.75%)\n// - GRAY ZONE: SPY hovering around EMA (\u00b10.75%)\n// - REDLIGHT: SPY firmly below EMA (< -0.75%)\n// Rule: Only generate BUY signals when GREENLIGHT. GRAY ZONE = no new buys.\n\nconst BUFFER_PCT = 0.0075; // 0.75% buffer\nconst upperLimitGreen = spyEMA20 * (1 + BUFFER_PCT); // EMA + 0.75%\nconst lowerLimitRed = spyEMA20 * (1 - BUFFER_PCT); // EMA - 0.75%\n\nlet marketRegime, reason;\n\nif (spyPrice > upperLimitGreen) {\n  marketRegime = 'GREENLIGHT';\n  reason = `SPY ($${spyPrice.toFixed(2)}) firmly above 20 EMA ($${spyEMA20.toFixed(2)}) + 0.75% buffer \u2014 strong uptrend, buy signals enabled`;\n} else if (spyPrice < lowerLimitRed) {\n  marketRegime = 'REDLIGHT';\n  reason = `SPY ($${spyPrice.toFixed(2)}) firmly below 20 EMA ($${spyEMA20.toFixed(2)}) - 0.75% buffer \u2014 strong downtrend, no buys`;\n} else {\n  marketRegime = 'GRAY ZONE';\n  reason = `SPY ($${spyPrice.toFixed(2)}) hovering around 20 EMA ($${spyEMA20.toFixed(2)}) \u00b10.75% \u2014 market indecision, no new buys (existing positions monitor normally)`;\n}\n\nreturn [{\n  json: {\n    marketRegime,\n    reason,\n    spyPrice: Math.round(spyPrice * 100) / 100,\n    spyEMA20: Math.round(spyEMA20 * 100) / 100,\n    spyDate,\n    dataAvailable: true,\n    bufferLimitGreen: Math.round(upperLimitGreen * 100) / 100,\n    bufferLimitRed: Math.round(lowerLimitRed * 100) / 100\n  }\n}]\n\nreturn [{\n  json: {\n    marketRegime,\n    reason,\n    spyPrice: Math.round(spyPrice * 100) / 100,\n    spyEMA20: Math.round(spyEMA20 * 100) / 100,\n    spyDate,\n    dataAvailable: true\n  }\n}];"
+      },
+      "id": "2245f4d4-b305-49bc-afdf-9d86551b71d6",
+      "name": "Check Market Regime",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        30672,
+        5248
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "app2B609eciRZTUlW",
+          "mode": "list",
+          "cachedResultName": "TrendScout Trading System",
+          "cachedResultUrl": "https://airtable.com/app2B609eciRZTUlW"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblrWhyqPzuFMYE2i",
+          "mode": "list",
+          "cachedResultName": "Watchlist",
+          "cachedResultUrl": "https://airtable.com/app2B609eciRZTUlW/tblrWhyqPzuFMYE2i"
+        },
+        "filterByFormula": "={Active}=TRUE()",
+        "options": {}
+      },
+      "id": "fd8103eb-7221-48d0-b55c-9dc7439b1f62",
+      "name": "Read Watchlist",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        30992,
+        5248
+      ],
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "ZslbtoFZc4mtZGC5",
+          "name": "Trading System API Key"
+        }
+      },
+      "notes": "UPDATE: Set your Airtable base and table IDs"
+    },
+    {
+      "parameters": {
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "app2B609eciRZTUlW",
+          "mode": "list",
+          "cachedResultName": "TrendScout Trading System",
+          "cachedResultUrl": "https://airtable.com/app2B609eciRZTUlW"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tbl4l3eFVx6qlZF4u",
+          "mode": "list",
+          "cachedResultName": "Active Trades",
+          "cachedResultUrl": "https://airtable.com/app2B609eciRZTUlW/tbl4l3eFVx6qlZF4u"
+        },
+        "filterByFormula": "{Status}='Open'",
+        "options": {}
+      },
+      "id": "4e44cb75-0e62-4c98-b604-d48d7494b13c",
+      "name": "Read Active Trades",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        30992,
+        5056
+      ],
+      "alwaysOutputData": true,
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "ZslbtoFZc4mtZGC5",
+          "name": "Trading System API Key"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "app2B609eciRZTUlW",
+          "mode": "list",
+          "cachedResultName": "TrendScout Trading System",
+          "cachedResultUrl": "https://airtable.com/app2B609eciRZTUlW"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tbl9bJaNPDJl3VJ0I",
+          "mode": "list",
+          "cachedResultName": "Trade History",
+          "cachedResultUrl": "https://airtable.com/app2B609eciRZTUlW/tbl9bJaNPDJl3VJ0I"
+        },
+        "filterByFormula": "=IS_AFTER({Exit Date}, DATEADD(NOW(), -7, 'days'))",
+        "options": {}
+      },
+      "id": "ba924a29-f996-4ad7-98a9-7d2ebff7738f",
+      "name": "Read Recent Exits",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        30992,
+        5440
+      ],
+      "alwaysOutputData": true,
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "ZslbtoFZc4mtZGC5",
+          "name": "Trading System API Key"
+        }
+      },
+      "notes": "E5: Sold Ticker Lock - reads tickers exited in last 7 days to prevent re-entry"
+    },
+    {
+      "parameters": {
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "app2B609eciRZTUlW",
+          "mode": "list",
+          "cachedResultName": "TrendScout Trading System",
+          "cachedResultUrl": "https://airtable.com/app2B609eciRZTUlW"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblRZNYnHWPzMhzao",
+          "mode": "list",
+          "cachedResultName": "Daily Signals",
+          "cachedResultUrl": "https://airtable.com/app2B609eciRZTUlW/tblRZNYnHWPzMhzao"
+        },
+        "filterByFormula": "=AND({Signal Type}='BUY',{Executed}=FALSE(),OR({Status}='New',{Status}='Monitoring'))",
+        "options": {}
+      },
+      "id": "a127aba0-65ef-412c-8c33-29daf5586057",
+      "name": "Read Unexecuted Buy Signals",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        30992,
+        5632
+      ],
+      "alwaysOutputData": true,
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "ZslbtoFZc4mtZGC5",
+          "name": "Trading System API Key"
+        }
+      },
+      "notes": "Reads existing unexecuted BUY signals to prevent duplicates and enable signal updates"
+    },
+    {
+      "parameters": {
+        "jsCode": "/**\n * ============================================================================\n * MERGE DATA - Combining Your Universe with Your Positions\n * ============================================================================\n * \n * WHAT THIS DOES:\n * Combines three data sources into one unified view:\n * 1. Market regime (from Check Market Regime)\n * 2. Watchlist stocks (from Scout workflow via Airtable)\n * 3. Your current positions (Active Trades from Airtable)\n * \n * WHY IT MATTERS:\n * To make good trading decisions, you need context:\n * - Is the market favorable? (regime)\n * - What stocks are qualified to trade? (watchlist)\n * - Which ones do I already own? (positions)\n * \n * THE OUTPUT:\n * Each stock gets tagged with:\n * - isOwned: true/false (do you hold this stock?)\n * - position: your entry price, shares, stop loss (if owned)\n * - marketRegime: GREENLIGHT/REDLIGHT\n * - All the technical levels for signal generation\n * \n * REAL-WORLD ANALOGY:\n * Like a dashboard that shows your shopping list (watchlist), what's\n * already in your cart (positions), and whether the store is open (market).\n * ============================================================================\n */\n\nconst marketData = $('Check Market Regime').first().json;\n\nlet watchlistItems = [];\nlet activeTradesItems = [];\nlet recentExitItems = [];\n\ntry {\n  watchlistItems = $('Read Watchlist').all();\n} catch (e) {\n  console.log('No watchlist data');\n}\n\ntry {\n  activeTradesItems = $('Read Active Trades').all();\n} catch (e) {\n  console.log('No active trades');\n}\n\ntry {\n  recentExitItems = $('Read Recent Exits').all();\n} catch (e) {\n  console.log('No recent exits');\n}\n\n// E5: Build set of recently exited tickers (locked from re-entry)\nconst recentlyExitedTickers = new Set();\nrecentExitItems.forEach(item => {\n  const f = item.json.fields || item.json;\n  const ticker = f.Ticker || f.ticker;\n  if (ticker) recentlyExitedTickers.add(ticker);\n});\nconsole.log('Recently exited tickers (locked):', [...recentlyExitedTickers].join(', ') || 'none');\n\n// Build map of tickers with existing unexecuted BUY signals\nlet unexecutedBuyItems = [];\ntry { unexecutedBuyItems = $('Read Unexecuted Buy Signals').all(); } catch(e) { console.log('No unexecuted buy signals data'); }\n\nconst existingBuySignals = new Map();\nunexecutedBuyItems.forEach(item => {\n  const f = item.json.fields || item.json;\n  // Extract ticker from Signal ID (format: YYYYMMDD-TICKER-BUY)\n  const signalId = f['Signal ID'] || '';\n  const sigParts = signalId.split('-');\n  const tickerFromSignalId = sigParts.length >= 3 ? sigParts.slice(1, -1).join('-') : '';\n  // Also try lookup field\n  const tickerLookup = f['Ticker (from Ticker)'];\n  const tickerFromLookup = Array.isArray(tickerLookup) ? tickerLookup[0] : (tickerLookup || '');\n  const ticker = tickerFromSignalId || tickerFromLookup || '';\n  if (ticker) {\n    existingBuySignals.set(ticker, {\n      signalId: f['Signal ID'],\n      recordId: item.json.id,\n      date: f.Date,\n      entryPrice: parseFloat(f['Entry Price']) || 0,\n      stopLoss: parseFloat(f['Stop Loss']) || 0,\n      monitoringStartDate: f['Monitoring Start Date'] || null,\n      status: f.Status || 'New'\n    });\n  }\n});\nconsole.log('Tickers with pending BUY signals:', [...existingBuySignals.keys()].join(', ') || 'none');\n\nif (!watchlistItems.length) {\n  return [{\n    json: {\n      error: 'EMPTY_WATCHLIST',\n      message: 'Run Scout workflow first to populate watchlist',\n      marketRegime: marketData.marketRegime\n    }\n  }];\n}\n\n// Build a lookup map of stocks you currently own\n// FIXED: Extract ticker from Trade ID (format TRD-YYYYMMDD-TICKER)\n// because Ticker field is a linked record that returns record IDs via API\nconst ownedPositions = new Map();\nactiveTradesItems.forEach(item => {\n  const f = item.json.fields || item.json;\n  // Extract ticker from Trade ID (always plain text)\n  const tradeId = f['Trade ID'] || '';\n  const tickerFromTradeId = tradeId.replace(/^TRD-\\d{8}-/, '');\n  // Fallback: lookup field\n  const tickerLookup = f['Ticker (from Ticker)'];\n  const tickerFromLookup = Array.isArray(tickerLookup) ? tickerLookup[0] : (tickerLookup || '');\n  const ticker = tickerFromTradeId || tickerFromLookup || '';\n  if (ticker) {\n    ownedPositions.set(ticker, {\n      tradeId: tradeId || item.json.id,\n      system: f.System,\n      entryDate: f['Entry Date'],\n      entryPrice: parseFloat(f['Entry Price']) || 0,\n      shares: parseInt(f.Shares) || 0,\n      stopLoss: parseFloat(f['Stop Loss']) || 0,\n      trailingExitLevel: parseFloat(f['Trailing Exit Level']) || 0,\n      previousTrailingExitLevel: parseFloat(f['Previous Trailing Exit Level']) || 0,\n      status: f.Status,\n      recordId: item.json.id\n    });\n  }\n});\n\nconsole.log(`Watchlist: ${watchlistItems.length}, Active: ${ownedPositions.size}, Locked: ${recentlyExitedTickers.size}, Pending BUY: ${existingBuySignals.size}`);\n\n// Merge watchlist with ownership info and market data\nconst results = watchlistItems.map(item => {\n  const f = item.json.fields || item.json;\n  const ticker = f.Ticker || f.ticker;\n  const position = ownedPositions.get(ticker);\n  \n  return {\n    json: {\n      ticker: ticker,\n      companyName: f['Company Name'] || f.companyName,\n      price: parseFloat(f.Price) || 0,\n      rsRating: parseFloat(f['RS Rating']) || parseFloat(f['RS Percentile']) || 0,\n      sectorRS: parseFloat(f['Sector RS']) || 0,\n      sector: f.Sector,\n      trendTemplate: f['Trend Template'],\n      \n      // Turtle Trading levels from Scout\n      breakout20d: parseFloat(f['Breakout 20D']) || 0,\n      breakout55d: parseFloat(f['Breakout 55D']) || 0,\n      exitLow10d: parseFloat(f['Exit Low 10D']) || 0,\n      exitLow20d: parseFloat(f['Exit Low 20D']) || 0,\n      \n      // Volatility and volume metrics\n      atr20: parseFloat(f['ATR 20']) || 0,\n      volumeRatio: parseFloat(f['Volume Ratio']) || 0,\n      volumeSurge: f['Volume Surge'] === 'checked' || f['Volume Surge'] === true,\n      \n      // Position info\n      isOwned: ownedPositions.has(ticker),\n      position: position || null,\n      \n      // Market context\n      marketRegime: marketData.marketRegime,\n      marketReason: marketData.reason,\n      spyPrice: marketData.spyPrice,\n      spyEMA20: marketData.spyEMA20,\n      \n      // E4: ATS Market Phase from Weekly Scout\n      marketPhase: f['Market Phase'] || 'Trending',\n      \n      // E5: Sold Ticker Lock\n      recentlyExited: recentlyExitedTickers.has(ticker),\n      \n      // Existing unexecuted BUY signal tracking\n      existingBuySignal: existingBuySignals.get(ticker) || null,\n      hasExistingBuySignal: existingBuySignals.has(ticker)\n    }\n  };\n});\n\nreturn results;"
+      },
+      "id": "be696ed1-6005-424c-895c-9679c8ed0311",
+      "name": "Merge Data",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        31520,
+        5248
+      ]
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "94f971e8-c443-4fd8-83cb-a47f75906c25",
+      "name": "Loop Over Stocks",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        31744,
+        5248
+      ]
+    },
+    {
+      "parameters": {
+        "url": "=https://financialmodelingprep.com/stable/quote?symbol={{ $json.ticker }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpQueryAuth",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "367d89d1-727d-47eb-bd77-81d0d55280d9",
+      "name": "Fetch Current Quote",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        31968,
+        5472
+      ],
+      "credentials": {
+        "httpQueryAuth": {
+          "id": "JRjtKK0SXO5rFLTD",
+          "name": "Financial Modeling Prep API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "/**\n * ============================================================================\n * GENERATE SIGNALS - The Decision Engine\n * ============================================================================\n * \n * WHAT THIS DOES:\n * Analyzes each stock and generates one of four signals:\n * - BUY: Stock is breaking out, time to enter\n * - SELL: Exit conditions met, time to close position\n * - HOLD: You own it, conditions still favorable\n * - NONE: No action needed (watching)\n * \n * THE TWO TURTLE SYSTEMS:\n * \n * SYSTEM 1 (Shorter-term, tighter stops):\n * - Entry: Price breaks ABOVE 20-day high\n * - Exit: Price breaks BELOW 10-day low\n * - Best for: Catching quick moves, more trades\n * \n * SYSTEM 2 (Longer-term, wider stops):\n * - Entry: Price breaks ABOVE 55-day high\n * - Exit: Price breaks BELOW 20-day low\n * - Best for: Riding big trends, fewer but larger wins\n * \n * POSITION SIZING EXPLAINED:\n * Risk per trade = 2% of $50,000 = $1,000\n * Stop loss = Entry Price - (2 \u00d7 ATR)\n * Shares = $1,000 \u00f7 (Entry - Stop)\n * \n * Example: Stock at $100, ATR = $3\n * - Stop = $100 - $6 = $94\n * - Risk per share = $6\n * - Shares = $1,000 \u00f7 $6 = 166 shares\n * - Position value = 166 \u00d7 $100 = $16,600\n * \n * WHY ATR FOR STOPS?\n * ATR (Average True Range) measures how much a stock typically moves.\n * A volatile stock needs a wider stop to avoid getting stopped out by\n * normal fluctuations. 2\u00d7ATR gives the stock \"room to breathe.\"\n * \n * SIGNAL PRIORITY:\n * 1. SELLS checked first (protect capital!)\n * 2. BUYS checked only if not owned and market is GREENLIGHT\n * \n * MINERVINI FILTERS:\n * Before any BUY, the stock must pass:\n * - Trend Template = Pass (price structure is healthy)\n * - RS Rating >= 80 (stronger than 80% of market)\n * - Market = GREENLIGHT (SPY in uptrend)\n * ============================================================================\n */\n\nconst quoteItem = $input.first();\nconst quoteData = quoteItem.json;\n\n// Extract current price and previous close from API response\nlet currentPrice = 0;\nlet previousClose = 0;\nif (Array.isArray(quoteData)) {\n  currentPrice = parseFloat(quoteData[0]?.price) || 0;\n  previousClose = parseFloat(quoteData[0]?.previousClose) || 0;\n} else if (quoteData.body && Array.isArray(quoteData.body)) {\n  currentPrice = parseFloat(quoteData.body[0]?.price) || 0;\n  previousClose = parseFloat(quoteData.body[0]?.previousClose) || 0;\n} else {\n  currentPrice = parseFloat(quoteData.price) || 0;\n  previousClose = parseFloat(quoteData.previousClose) || 0;\n}\n\n// === BUSINESS DAY HELPERS ===\nfunction countBusinessDays(startDate, endDate) {\n  let count = 0;\n  const d = new Date(startDate);\n  const end = new Date(endDate);\n  while (d < end) {\n    d.setDate(d.getDate() + 1);\n    if (d.getDay() !== 0 && d.getDay() !== 6) count++;\n  }\n  return count;\n}\n\nfunction addBusinessDays(startDate, numDays) {\n  const d = new Date(startDate);\n  let added = 0;\n  while (added < numDays) {\n    d.setDate(d.getDate() + 1);\n    if (d.getDay() !== 0 && d.getDay() !== 6) added++;\n  }\n  return d;\n}\n\n// Get the stock data from Loop\nconst loopItem = $('Loop Over Stocks').first();\nconst stockData = loopItem.json;\nconst ticker = stockData.ticker;\n\nif (!currentPrice || !ticker) {\n  return [{\n    json: {\n      ticker: ticker || 'UNKNOWN',\n      signal: 'SKIP',\n      signalType: 'NO_DATA',\n      reason: 'Could not fetch current price',\n      explanation: 'Price data unavailable'\n    }\n  }];\n}\n\n// === CONFIGURATION (from Config node) ===\nlet configData = {};\ntry { configData = $('Config').first().json; } catch(e) {}\nconst ACCOUNT_SIZE = configData.accountSize || 50000;\nconst RISK_PERCENT = configData.riskPercent || 0.02;\nconst RISK_DOLLARS = configData.riskDollars || (ACCOUNT_SIZE * RISK_PERCENT);\nconst BYPASS_MARKET = configData.bypassMarketRegime || false;\nconst TEST_MODE = configData.testMode || false;\nconst NEAR_BREAKOUT_PCT = TEST_MODE ? 0.02 : 0;  // 2% tolerance in test mode\n\nconst isOwned = stockData.isOwned;\nconst position = stockData.position;\nconst marketRegime = stockData.marketRegime;\nconst marketPhase = stockData.marketPhase || 'Trending';\nconst recentlyExited = stockData.recentlyExited || false;\n\n// Technical levels from Scout\nconst breakout20d = stockData.breakout20d || 0;\nconst breakout55d = stockData.breakout55d || 0;\nconst exitLow10d = stockData.exitLow10d || 0;\nconst exitLow20d = stockData.exitLow20d || 0;\nconst atr20 = stockData.atr20 || 0;\nconst rsRating = stockData.rsRating || 0;\nconst volumeRatio = stockData.volumeRatio || 0;\nconst trendTemplate = stockData.trendTemplate;\n\nlet signal = 'NONE';\nlet signalType = null;\nlet system = null;\nlet reason = '';\nlet explanation = '';\nlet action = {};\n\n// ============================================================\n// STEP 1: CHECK SELLS FIRST (Protect Capital!)\n// The Turtle rule: \"Cut losses short, let winners run\"\n// ============================================================\nif (isOwned && position) {\n  const entryPrice = position.entryPrice;\n  const stopLoss = position.stopLoss;\n  const positionSystem = position.system;\n  \n  // Exit level depends on which system was used for entry\n  const exitLevel = positionSystem === 'System 1' ? exitLow10d : exitLow20d;\n  const exitDays = positionSystem === 'System 1' ? 10 : 20;\n  \n  // STOP LOSS HIT - Hard exit to limit losses\n  if (stopLoss > 0 && currentPrice <= stopLoss) {\n    signal = 'SELL';\n    signalType = 'STOP_LOSS';\n    system = positionSystem;\n    reason = `Price ($${currentPrice.toFixed(2)}) hit stop loss ($${stopLoss.toFixed(2)})`;\n    explanation = `\ud83d\uded1 STOP LOSS TRIGGERED\n\nWHY THIS MATTERS:\nYour predetermined \"worst case\" exit was hit. This protects you from a small loss becoming a large one.\n\nTHE MATH:\n- Entry: $${entryPrice.toFixed(2)}\n- Stop: $${stopLoss.toFixed(2)}\n- Current: $${currentPrice.toFixed(2)}\n- Loss: ${((currentPrice - entryPrice) / entryPrice * 100).toFixed(1)}%\n\nThis is a GOOD thing - the system protected your capital. Most winning traders have more losing trades than winners, but their wins are bigger than their losses.\n\nACTION: Sell ${position.shares} shares at market open.`;\n    \n    action = {\n      type: 'SELL',\n      shares: position.shares,\n      exitReason: 'Stop Loss',\n      recordId: position.recordId\n    };\n  }\n  // EXIT LEVEL HIT - Trend may be ending\n  else if (exitLevel > 0 && currentPrice < exitLevel) {\n    signal = 'SELL';\n    signalType = 'EXIT_LEVEL';\n    system = positionSystem;\n    reason = `Price ($${currentPrice.toFixed(2)}) below ${exitDays}-day low ($${exitLevel.toFixed(2)})`;\n    explanation = `\ud83d\udcc9 EXIT SIGNAL: ${exitDays}-Day Low Broken\n\nWHY THIS MATTERS:\nBreaking the ${exitDays}-day low suggests the trend may be reversing. Turtle Trading uses this as a \"trailing exit\" to lock in profits.\n\nTHE LOGIC:\nAs a stock rises, the ${exitDays}-day low rises too, acting like a rising floor. When price breaks through this floor, momentum has likely shifted.\n\n- ${exitDays}-day low: $${exitLevel.toFixed(2)}\n- Current: $${currentPrice.toFixed(2)}\n- Your entry: $${entryPrice.toFixed(2)}\n\nACTION: Sell ${position.shares} shares at market open.`;\n    \n    action = {\n      type: 'SELL',\n      shares: position.shares,\n      exitReason: `${exitDays}-Day Low Exit`,\n      recordId: position.recordId\n    };\n  }\n  // HOLD - Position is healthy\n  else {\n    signal = 'HOLD';\n    signalType = 'POSITION_OK';\n    system = positionSystem;\n    \n    const gainPercent = ((currentPrice - entryPrice) / entryPrice * 100).toFixed(1);\n    const riskPerShare = entryPrice - stopLoss;\n    const rMultiple = riskPerShare > 0 ? ((currentPrice - entryPrice) / riskPerShare).toFixed(2) : 0;\n    \n    reason = `Position healthy: $${currentPrice.toFixed(2)} (${gainPercent > 0 ? '+' : ''}${gainPercent}%)`;\n    explanation = `\u2705 HOLD - Position is Healthy\n\nCURRENT STATUS:\n- Entry: $${entryPrice.toFixed(2)}\n- Current: $${currentPrice.toFixed(2)} (${gainPercent > 0 ? '+' : ''}${gainPercent}%)\n- Stop: $${stopLoss.toFixed(2)}\n- Exit level: $${exitLevel.toFixed(2)}\n\nR-MULTIPLE: ${rMultiple}R\n(This means you've made ${rMultiple}\u00d7 your initial risk. Turtle Traders aim for 2R+ winners.)\n\nThe position stays open until price breaks below $${exitLevel.toFixed(2)} (${exitDays}-day low) or $${stopLoss.toFixed(2)} (stop loss).\n\nACTION: No action needed. Let the trend work.`;\n    \n    action = {\n      type: 'HOLD',\n      updateExitLevel: exitLevel\n    };\n  }\n}\n// ============================================================\n// STEP 2: CHECK BUYS (Only if not owned and market is right)\n// ============================================================\nelse if (!isOwned) {\n  \n  // E5: Sold Ticker Lock - never re-enter same cycle\n  if (recentlyExited) {\n    signal = 'NONE';\n    signalType = 'TICKER_LOCKED';\n    reason = `Recently exited - locked until next Scout cycle`;\n    explanation = `\ud83d\udd12 TICKER LOCKED\\n\\n${ticker} was sold within the last 7 days. Per Livermore re-entry rules, this ticker is locked from re-entry until the next Weekly Scout refresh. If the trend is real, it will still be there next week.`;\n    \n    return [{ json: { ticker, companyName: stockData.companyName, currentPrice: Math.round(currentPrice * 100) / 100, signal, signalType, system: null, reason, explanation, action: {}, rsRating, volumeRatio: Math.round(volumeRatio * 100) / 100, breakout20d, breakout55d, exitLow10d, exitLow20d, atr20, marketRegime, trendTemplate, isOwned, position, date: new Date().toLocaleDateString('en-NZ', { timeZone: 'Pacific/Auckland' }), time: new Date().toLocaleTimeString('en-NZ', { timeZone: 'Pacific/Auckland', hour: '2-digit', minute: '2-digit' }), strengthScore: 0, sector: stockData.sector || '' } }];\n  }\n  \n  // Minervini quality filters\n  const checks = {\n    trendPass: trendTemplate === 'Pass',\n    rsOK: rsRating >= 80,\n    marketGreen: BYPASS_MARKET || marketRegime === 'GREENLIGHT',  // GREENLIGHT only, not GRAY ZONE\n    hasData: breakout20d > 0 || breakout55d > 0\n  };\n  \n  // Breakout detection\n  const isSystem2Breakout = breakout55d > 0 && currentPrice > breakout55d * (1 - NEAR_BREAKOUT_PCT);\n  const isSystem1Breakout = breakout20d > 0 && currentPrice > breakout20d * (1 - NEAR_BREAKOUT_PCT);\n  \n  // Volume confirmation (breakouts need volume)\n  const system2VolumeOK = volumeRatio >= 1.2;  // 20% above average\n  const system1VolumeOK = volumeRatio >= 1.5;  // 50% above average (tighter)\n  \n  // Position sizing calculation \u2014 ATR required (hard pause if missing)\n  if (atr20 <= 0) {\n    signal = 'NONE';\n    signalType = 'NO_ATR';\n    reason = `ATR data missing for ${ticker} \u2014 hard pause (cannot size position)`;\n    explanation = `\u26a0\ufe0f ATR data unavailable. Cannot calculate stop loss or position size without ATR. Skipping this stock until ATR data is available.`;\n    \n    return [{ json: { ticker, companyName: stockData.companyName, currentPrice: Math.round(currentPrice * 100) / 100, signal, signalType, system: null, reason, explanation, action: {}, rsRating, volumeRatio: Math.round(volumeRatio * 100) / 100, breakout20d, breakout55d, exitLow10d, exitLow20d, atr20, marketRegime, trendTemplate, isOwned, position, date: new Date().toLocaleDateString('en-NZ', { timeZone: 'Pacific/Auckland' }), time: new Date().toLocaleTimeString('en-NZ', { timeZone: 'Pacific/Auckland', hour: '2-digit', minute: '2-digit' }), strengthScore: 0, sector: stockData.sector || '' } }];\n  }\n  const stopLossPrice = currentPrice - (2 * atr20);\n  const riskPerShare = currentPrice - stopLossPrice;\n  const shares = riskPerShare > 0 ? Math.floor(RISK_DOLLARS / riskPerShare) : 0;\n  const positionValue = shares * currentPrice;\n  \n  const allChecksPass = checks.trendPass && checks.rsOK && checks.marketGreen && checks.hasData;\n  \n  // E4: ATS Expansion label\n  const isExpansionFromContraction = (marketPhase === 'Contraction');\n  const expansionLabel = isExpansionFromContraction ? '\ud83d\udd25 FIRST EXPANSION LEG (from Contraction)' : '';\n  \n  // Failed quality filters\n  if (!allChecksPass) {\n    signal = 'NONE';\n    signalType = 'CHECKS_FAILED';\n    const failed = [];\n    if (!checks.trendPass) failed.push('Trend Template not passing');\n    if (!checks.rsOK) failed.push(`RS ${rsRating} < 80`);\n    if (!checks.marketGreen) failed.push('Market REDLIGHT');\n    if (!checks.hasData) failed.push('No breakout data');\n    reason = failed.join(', ');\n    explanation = `No signal: ${reason}`;\n  }\n  // SYSTEM 2 BREAKOUT (55-day) - Takes priority (bigger moves)\n  else if (isSystem2Breakout && system2VolumeOK) {\n    signal = 'BUY';\n    signalType = isExpansionFromContraction ? 'EXPANSION_55D' : 'BREAKOUT_55D';\n    system = 'System 2';\n    reason = isExpansionFromContraction ? `EXPANSION: Price ($${currentPrice.toFixed(2)}) broke out of contraction box via 55-day high ($${breakout55d.toFixed(2)})` : `Price ($${currentPrice.toFixed(2)}) broke 55-day high ($${breakout55d.toFixed(2)})`;\n    explanation = `\ud83d\ude80 BUY SIGNAL: 55-Day Breakout (System 2)${expansionLabel ? '\\n' + expansionLabel : ''}\n\nWHAT'S HAPPENING:\n${ticker} just broke above its highest price in 55 trading days.${isExpansionFromContraction ? ' This breakout comes from a CONTRACTION phase \u2014 institutional accumulation likely occurred. This is the highest-conviction setup (ATS First Expansion Leg).' : ' This is a significant event - stocks making new highs tend to keep making new highs.'}\n\nWHY SYSTEM 2:\nThe 55-day breakout catches the START of major trends. These are typically larger moves that can run for months.\n\nQUALITY CHECKS PASSED:\n\u2713 Volume ${volumeRatio.toFixed(1)}\u00d7 average (institutions buying)\n\u2713 RS Rating: ${rsRating} (stronger than ${rsRating}% of stocks)\n\u2713 Trend Template: Pass (healthy price structure)\n\u2713 Market: GREENLIGHT (SPY in uptrend)\n\nPOSITION SIZING:\n- Shares: ${shares}\n- Entry: ~$${currentPrice.toFixed(2)}\n- Stop: $${stopLossPrice.toFixed(2)} (2\u00d7ATR below entry)\n- Risk: $${RISK_DOLLARS} (2% of account)\n- Position value: $${positionValue.toLocaleString()}\n\nEXIT RULE: Sell if price drops below 20-day low ($${exitLow20d.toFixed(2)})`;\n    \n    const sellTargetPct = (configData.sellTargetPercent || 40) / 100;\n    const sellTarget = Math.round(currentPrice * (1 + sellTargetPct) * 100) / 100;\n    \n    action = {\n      type: 'BUY',\n      shares: shares,\n      entryPrice: currentPrice,\n      stopLoss: Math.round(stopLossPrice * 100) / 100,\n      system: 'System 2',\n      exitRule: '20-Day Low',\n      riskDollars: RISK_DOLLARS,\n      positionValue: positionValue,\n      sellTarget: sellTarget\n    };\n  }\n  // SYSTEM 1 BREAKOUT (20-day)\n  else if (isSystem1Breakout && system1VolumeOK) {\n    signal = 'BUY';\n    signalType = isExpansionFromContraction ? 'EXPANSION_20D' : 'BREAKOUT_20D';\n    system = 'System 1';\n    reason = isExpansionFromContraction ? `EXPANSION: Price ($${currentPrice.toFixed(2)}) broke out of contraction box via 20-day high ($${breakout20d.toFixed(2)})` : `Price ($${currentPrice.toFixed(2)}) broke 20-day high ($${breakout20d.toFixed(2)})`;\n    explanation = `\ud83d\ude80 BUY SIGNAL: 20-Day Breakout (System 1)${expansionLabel ? '\\n' + expansionLabel : ''}\n\nWHAT'S HAPPENING:\n${ticker} just broke above its highest price in 20 trading days.${isExpansionFromContraction ? ' This breakout comes from a CONTRACTION phase \u2014 institutional accumulation likely occurred (ATS First Expansion Leg).' : ' This is a momentum signal - the stock is showing strength.'}\n\nWHY SYSTEM 1:\nThe 20-day breakout catches shorter-term moves. More frequent signals, but uses tighter exits (10-day low).\n\nQUALITY CHECKS PASSED:\n\u2713 Volume ${volumeRatio.toFixed(1)}\u00d7 average (institutions buying)\n\u2713 RS Rating: ${rsRating} (stronger than ${rsRating}% of stocks)\n\u2713 Trend Template: Pass (healthy price structure)\n\u2713 Market: GREENLIGHT (SPY in uptrend)\n\nPOSITION SIZING:\n- Shares: ${shares}\n- Entry: ~$${currentPrice.toFixed(2)}\n- Stop: $${stopLossPrice.toFixed(2)} (2\u00d7ATR below entry)\n- Risk: $${RISK_DOLLARS} (2% of account)\n- Position value: $${positionValue.toLocaleString()}\n\nEXIT RULE: Sell if price drops below 10-day low ($${exitLow10d.toFixed(2)})\n\n\u26a0\ufe0f Note: System 1 uses tighter exits, so expect quicker stops.`;\n    \n    const sellTargetPct1 = (configData.sellTargetPercent || 40) / 100;\n    const sellTarget1 = Math.round(currentPrice * (1 + sellTargetPct1) * 100) / 100;\n    \n    action = {\n      type: 'BUY',\n      shares: shares,\n      entryPrice: currentPrice,\n      stopLoss: Math.round(stopLossPrice * 100) / 100,\n      system: 'System 1',\n      exitRule: '10-Day Low',\n      riskDollars: RISK_DOLLARS,\n      positionValue: positionValue,\n      sellTarget: sellTarget1\n    };\n  }\n  // NO BREAKOUT - Just watching\n  else {\n    signal = 'NONE';\n    signalType = 'NO_BREAKOUT';\n    const pct20 = breakout20d > 0 ? ((breakout20d - currentPrice) / currentPrice * 100).toFixed(1) : 'N/A';\n    const pct55 = breakout55d > 0 ? ((breakout55d - currentPrice) / currentPrice * 100).toFixed(1) : 'N/A';\n    reason = `No breakout \u2014 ${pct20}% to 20D, ${pct55}% to 55D`;\n    \n    // Check if breakout happened but volume was weak\n    if (isSystem1Breakout && !system1VolumeOK) {\n      reason = `20D breakout but volume low (${volumeRatio.toFixed(1)}\u00d7 < 1.5\u00d7)`;\n    }\n    if (isSystem2Breakout && !system2VolumeOK) {\n      reason = `55D breakout but volume low (${volumeRatio.toFixed(1)}\u00d7 < 1.2\u00d7)`;\n    }\n    explanation = `Watching: ${reason}`;\n  }\n}\n\n// === MONITORING WINDOW (3-5 Business Day Watch Period) ===\nlet monitoringStartDate = null;\nlet confirmationDue = null;\nlet monitoringDayNumber = 0;\nlet changePctFromYesterday = 0;\nlet distanceToStopPct = 0;\nlet changePctFromSetupStart = 0;\nlet monitoringStatus = null;\nlet isMonitoringExpired = false;\n\nif (signal === 'BUY') {\n  const existingSig = stockData.existingBuySignal;\n  const stopLossPrice = action.stopLoss || (currentPrice - (2 * atr20));\n  \n  if (existingSig && existingSig.monitoringStartDate) {\n    // Day 2+: Existing signal being updated\n    monitoringStartDate = existingSig.monitoringStartDate;\n    const startDt = new Date(monitoringStartDate);\n    const today = new Date();\n    monitoringDayNumber = countBusinessDays(startDt, today);\n    \n    // Change from yesterday using FMP previousClose\n    if (previousClose > 0) {\n      changePctFromYesterday = Math.round(((currentPrice - previousClose) / previousClose) * 10000) / 100;\n    }\n    \n    // Change from monitoring start (cumulative)\n    const setupEntryPrice = existingSig.entryPrice || 0;\n    if (setupEntryPrice > 0 && currentPrice > 0) {\n      changePctFromSetupStart = Math.round(((currentPrice - setupEntryPrice) / setupEntryPrice) * 10000) / 100;\n    }\n    \n    // Distance to stop\n    if (stopLossPrice > 0 && currentPrice > 0) {\n      distanceToStopPct = Math.round(((currentPrice - stopLossPrice) / currentPrice) * 10000) / 100;\n    }\n    \n    monitoringStatus = 'Monitoring';\n    confirmationDue = existingSig.monitoringStartDate; // Preserve original due date\n    \n    // Expire if > 5 business days\n    if (monitoringDayNumber > 5) {\n      isMonitoringExpired = true;\n      signal = 'NONE';\n      signalType = 'MONITORING_EXPIRED';\n      reason = `Monitoring expired (Day ${monitoringDayNumber} of 5)`;\n      explanation = `\u23f0 Monitoring window expired for ${ticker}. The 5 business day watch period has ended without a BUY decision. Signal will be marked as Expired.`;\n    }\n  } else {\n    // Day 1: New signal\n    const today = new Date();\n    monitoringStartDate = today.toISOString();\n    confirmationDue = addBusinessDays(today, 5).toISOString();\n    monitoringDayNumber = 1;\n    changePctFromYesterday = 0; // First day\n    monitoringStatus = 'New';\n    \n    // Distance to stop\n    if (stopLossPrice > 0 && currentPrice > 0) {\n      distanceToStopPct = Math.round(((currentPrice - stopLossPrice) / currentPrice) * 10000) / 100;\n    }\n  }\n}\n\nconst nzDate = new Date().toLocaleDateString('en-NZ', { timeZone: 'Pacific/Auckland' });\nconst nzTime = new Date().toLocaleTimeString('en-NZ', { timeZone: 'Pacific/Auckland', hour: '2-digit', minute: '2-digit' });\n\n// === STRENGTH SCORE CALCULATION ===\n// Scoring: RS Rating (0-4), Volume (0-4), Market (0-1), System (0-1) = Max 10\nlet strengthScore = 0;\n\n// RS Rating scoring (0-4 points, weight = 2)\nif (rsRating >= 93) strengthScore += 4;  // Strong RS\nelse if (rsRating >= 85) strengthScore += 2;  // Medium RS\nelse if (rsRating >= 80) strengthScore += 1;  // Minimum RS\n\n// Volume scoring (0-4 points, weight = 2)\nif (volumeRatio >= 2.0) strengthScore += 4;  // Very strong volume\nelse if (volumeRatio >= 1.5) strengthScore += 2;  // Strong volume\nelse if (volumeRatio >= 1.2) strengthScore += 1;  // Moderate volume\n\n// Market regime (0-1 point)\nif (marketRegime === 'GREENLIGHT') strengthScore += 1;\n\n// System bonus (System 2 = longer trends = +1)\nif (system === 'System 2') strengthScore += 1;\n\nreturn [{\n  json: {\n    ticker,\n    companyName: stockData.companyName,\n    currentPrice: Math.round(currentPrice * 100) / 100,\n    signal,\n    signalType,\n    system,\n    reason,\n    explanation,\n    action,\n    rsRating,\n    volumeRatio: Math.round(volumeRatio * 100) / 100,\n    breakout20d,\n    breakout55d,\n    exitLow10d,\n    exitLow20d,\n    atr20,\n    marketRegime,\n    trendTemplate,\n    isOwned,\n    position,\n    date: nzDate,\n    time: nzTime,\n    strengthScore: strengthScore,\n    marketPhase: marketPhase,\n    recentlyExited: recentlyExited,\n    sector: stockData.sector || '',\n    existingBuySignal: stockData.existingBuySignal || null,\n    hasExistingBuySignal: stockData.hasExistingBuySignal || false,\n    isSignalUpdate: signal === 'BUY' && (stockData.hasExistingBuySignal || false),\n    existingSignalId: (stockData.existingBuySignal && stockData.existingBuySignal.signalId) || null,\n    shouldExpireSignal: (signal !== 'BUY' && !isOwned && (stockData.hasExistingBuySignal || false)) || isMonitoringExpired,\n    monitoringStartDate: monitoringStartDate || null,\n    confirmationDue: confirmationDue || null,\n    monitoringDayNumber: monitoringDayNumber || 0,\n    changePctFromYesterday: changePctFromYesterday || 0,\n    changePctFromSetupStart: changePctFromSetupStart || 0,\n    distanceToStopPct: distanceToStopPct || 0,\n    monitoringStatus: monitoringStatus || null,\n    isMonitoringExpired: isMonitoringExpired || false,\n    previousClose: previousClose\n  }\n}];"
+      },
+      "id": "0745ecea-f78e-4b11-b8b9-b436a3384c1d",
+      "name": "Generate Signals",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        32192,
+        5552
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.signal }}",
+                    "rightValue": "BUY",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "ec0dffa2-8c92-49be-8470-81db7e71d1da"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "BUY"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.signal }}",
+                    "rightValue": "SELL",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "2853d02f-24e1-4f85-991e-15c53775b758"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "SELL"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.signal }}",
+                    "rightValue": "HOLD",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "83b56bfa-30d6-4105-86c8-a4cd98278e45"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "HOLD"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "94358c59-21f1-4b8f-8886-73f416be2300",
+      "name": "Route Signal",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        32192,
+        5264
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "upsert",
+        "base": {
+          "__rl": true,
+          "value": "app2B609eciRZTUlW",
+          "mode": "list",
+          "cachedResultName": "TrendScout Trading System",
+          "cachedResultUrl": "https://airtable.com/app2B609eciRZTUlW"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblRZNYnHWPzMhzao",
+          "mode": "list",
+          "cachedResultName": "Daily Signals",
+          "cachedResultUrl": "https://airtable.com/app2B609eciRZTUlW/tblRZNYnHWPzMhzao"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Executed": false,
+            "Entry Price": "={{ $json.position.entryPrice }}",
+            "Signal ID": "={{ $now.format('yyyyMMdd') }}-{{ $json.ticker }}-SELL",
+            "Date": "={{ $now.toISO() }}",
+            "Ticker": "={{ [$json.ticker] }}",
+            "Signal Type": "SELL",
+            "Reason": "={{ $json.reason }}",
+            "Market Condition": "={{ $json.marketRegime === 'GREENLIGHT' ? '\ud83d\udfe2 GREENLIGHT' : '\ud83d\udd34 REDLIGHT' }}",
+            "System": "={{  $json.system === 'System 1' ? 'System 1 (20-day)' : 'System 2 (55-day)' }}"
+          },
+          "matchingColumns": [
+            "Signal ID"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Signal ID",
+              "displayName": "Signal ID",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Ticker",
+              "displayName": "Ticker",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Signal Type",
+              "displayName": "Signal Type",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "BUY",
+                  "value": "BUY"
+                },
+                {
+                  "name": "SELL",
+                  "value": "SELL"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Action",
+              "displayName": "Action",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "BUY",
+                  "value": "BUY"
+                },
+                {
+                  "name": "SELL",
+                  "value": "SELL"
+                },
+                {
+                  "name": "SKIP",
+                  "value": "SKIP"
+                },
+                {
+                  "name": "MONITORING",
+                  "value": "MONITORING"
+                }
+              ],
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "RS Rating",
+              "displayName": "RS Rating",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Volume vs Avg",
+              "displayName": "Volume vs Avg",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Strength Score",
+              "displayName": "Strength Score",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "System",
+              "displayName": "System",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "System 1 (20-day)",
+                  "value": "System 1 (20-day)"
+                },
+                {
+                  "name": "System 2 (55-day)",
+                  "value": "System 2 (55-day)"
+                },
+                {
+                  "name": "N/A",
+                  "value": "N/A"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Entry Price",
+              "displayName": "Entry Price",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Stop Loss",
+              "displayName": "Stop Loss",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Stop Loss %",
+              "displayName": "Stop Loss %",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Position Size (Shares)",
+              "displayName": "Position Size (Shares)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Sector",
+              "displayName": "Sector",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Communication Services",
+                  "value": "Communication Services"
+                },
+                {
+                  "name": "Consumer Discretionary",
+                  "value": "Consumer Discretionary"
+                },
+                {
+                  "name": "Consumer  Staples",
+                  "value": "Consumer  Staples"
+                },
+                {
+                  "name": "Energy",
+                  "value": "Energy"
+                },
+                {
+                  "name": "Financials",
+                  "value": "Financials"
+                },
+                {
+                  "name": "Healthcare",
+                  "value": "Healthcare"
+                },
+                {
+                  "name": "Industrials",
+                  "value": "Industrials"
+                },
+                {
+                  "name": "Materials",
+                  "value": "Materials"
+                },
+                {
+                  "name": "Real Estate",
+                  "value": "Real Estate"
+                },
+                {
+                  "name": "Technology",
+                  "value": "Technology"
+                },
+                {
+                  "name": "Utilities",
+                  "value": "Utilities"
+                }
+              ],
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Reason",
+              "displayName": "Reason",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Market Condition",
+              "displayName": "Market Condition",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "\ud83d\udfe2 GREENLIGHT",
+                  "value": "\ud83d\udfe2 GREENLIGHT"
+                },
+                {
+                  "name": "\ud83d\udd34 REDLIGHT",
+                  "value": "\ud83d\udd34 REDLIGHT"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Risk ($)",
+              "displayName": "Risk ($)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "ATR",
+              "displayName": "ATR",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Monitoring Start Date",
+              "displayName": "Monitoring Start Date",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Age (Calendar Days)",
+              "displayName": "Age (Calendar Days)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Distance To Stop %",
+              "displayName": "Distance To Stop %",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Change From Yesterday %",
+              "displayName": "Change From Yesterday %",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Price History",
+              "displayName": "Price History",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Time",
+              "displayName": "Time",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Action Date",
+              "displayName": "Action Date",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Executed",
+              "displayName": "Executed",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Execution Date",
+              "displayName": "Execution Date",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Execution Price",
+              "displayName": "Execution Price",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Price Difference",
+              "displayName": "Price Difference",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Notes",
+              "displayName": "Notes",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Breakout Level Used",
+              "displayName": "Breakout Level Used",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "20D",
+                  "value": "20D"
+                },
+                {
+                  "name": "55D",
+                  "value": "55D"
+                }
+              ],
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Ticker (from Ticker)",
+              "displayName": "Ticker (from Ticker)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "New",
+                  "value": "New"
+                },
+                {
+                  "name": "Monitoring",
+                  "value": "Monitoring"
+                },
+                {
+                  "name": "Confirmed",
+                  "value": "Confirmed"
+                },
+                {
+                  "name": "Executed",
+                  "value": "Executed"
+                },
+                {
+                  "name": "Skipped",
+                  "value": "Skipped"
+                },
+                {
+                  "name": "Failed",
+                  "value": "Failed"
+                },
+                {
+                  "name": "Expired",
+                  "value": "Expired"
+                }
+              ],
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Confirmation Due",
+              "displayName": "Confirmation Due",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Company Name",
+              "displayName": "Company Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Change From Start %",
+              "displayName": "Change From Start %",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Monitoring Day",
+              "displayName": "Monitoring Day",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "typecast": true
+        }
+      },
+      "id": "7698aa69-50b2-4013-88e4-546f0daff601",
+      "name": "Log Sell Signal",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        32416,
+        5376
+      ],
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "ZslbtoFZc4mtZGC5",
+          "name": "Trading System API Key"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "/**\n * CREATE DAILY SUMMARY - Rich Dashboard (V5)\n * Detailed Telegram summary with company names, RS, prices, sectors.\n * Inspired by Weekly Scanner format.\n */\n\n// === DATA EXTRACTION ===\nconst inputData = $input.first().json;\nlet allItems = [];\n\nif (inputData.items && Array.isArray(inputData.items)) {\n  allItems = inputData.items.map(item => ({ json: item }));\n} else if (inputData.data && Array.isArray(inputData.data)) {\n  allItems = inputData.data.map(item => ({ json: item }));\n} else {\n  const allInputs = $input.all();\n  allInputs.forEach(item => {\n    if (item.json && item.json.ticker && item.json.signal) {\n      allItems.push(item);\n    }\n  });\n}\n\nif (allItems.length === 0) {\n  try { allItems = $('Generate Signals').all(); } catch(e) {}\n}\n\nconst marketData = $('Check Market Regime').first().json;\n\n// === CATEGORIZE ===\nconst buySignals = allItems.filter(i => i.json.signal === 'BUY');\nconst sellSignals = allItems.filter(i => i.json.signal === 'SELL');\nconst holdSignals = allItems.filter(i => i.json.signal === 'HOLD');\nconst noneSignals = allItems.filter(i => i.json.signal === 'NONE' || i.json.signal === 'SKIP');\n\n// Near breakout (within 5%)\nconst nearBreakout = noneSignals.filter(i => {\n  const d = i.json;\n  if (!d.breakout20d || !d.currentPrice) return false;\n  const pct = ((d.breakout20d - d.currentPrice) / d.currentPrice) * 100;\n  return pct > 0 && pct <= 5;\n}).sort((a, b) => {\n  const aP = ((a.json.breakout20d - a.json.currentPrice) / a.json.currentPrice) * 100;\n  const bP = ((b.json.breakout20d - b.json.currentPrice) / b.json.currentPrice) * 100;\n  return aP - bP;\n});\n\n// Volume surge (1.5x+)\nconst volumeSurge = allItems.filter(i => i.json.volumeRatio >= 1.5)\n  .sort((a, b) => b.json.volumeRatio - a.json.volumeRatio);\n\n// Hot candidates (near breakout + volume)\nconst hotCandidates = nearBreakout.filter(nb =>\n  volumeSurge.some(vs => vs.json.ticker === nb.json.ticker)\n);\n\n// Stop loss changes\nconst stopChanges = holdSignals.filter(i => {\n  const d = i.json;\n  const pos = d.position;\n  if (!pos) return false;\n  const curr = pos.system?.includes('1') ? d.exitLow10d : d.exitLow20d;\n  const prev = pos.previousTrailingExitLevel || pos.trailingExitLevel || 0;\n  return curr > prev && prev > 0;\n});\n\n// === DATE/TIME ===\nconst nzDate = new Date().toLocaleDateString('en-NZ', {\n  weekday: 'long', day: 'numeric', month: 'short', year: 'numeric',\n  timeZone: 'Pacific/Auckland'\n});\nconst nzTime = new Date().toLocaleTimeString('en-NZ', {\n  timeZone: 'Pacific/Auckland', hour: '2-digit', minute: '2-digit', hour12: true\n});\n\nconst marketEmoji = marketData.marketRegime === 'GREENLIGHT' ? '\ud83d\udfe2' : '\ud83d\udd34';\nconst sep = '\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501';\n\n// === HELPER: format price ===\nfunction fmtPrice(v) {\n  const n = parseFloat(v);\n  return Number.isFinite(n) ? `$${n.toFixed(2)}` : '-';\n}\n\n// === BUILD MESSAGE ===\nlet m = `\ud83d\udcca <b>DAILY SCAN</b>\\n${nzDate} | ${nzTime}\\n\\n`;\n\n// MARKET\nconst spyPct = (marketData.spyPrice && marketData.spyEMA20)\n  ? ((marketData.spyPrice - marketData.spyEMA20) / marketData.spyEMA20 * 100).toFixed(1)\n  : '0';\nm += `${marketEmoji} <b>${marketData.marketRegime}</b>`;\nif (marketData.spyPrice) {\n  m += ` \u2014 SPY ${fmtPrice(marketData.spyPrice)} (${parseFloat(spyPct) >= 0 ? '+' : ''}${spyPct}% vs EMA)`;\n}\nm += `\\n\\n`;\n\n// === SELLS ===\nm += `${sep}\\n<b>\ud83d\udea8 SELLS</b>\\n${sep}\\n`;\nif (sellSignals.length > 0) {\n  sellSignals.forEach(i => {\n    const d = i.json;\n    const name = d.companyName ? ` (${d.companyName})` : '';\n    const exitReason = d.action?.exitReason || d.reason || 'Exit trigger';\n    const pos = d.position || {};\n    const entryPrice = pos.entryPrice ? fmtPrice(pos.entryPrice) : '';\n    const curPrice = fmtPrice(d.currentPrice);\n    m += `\\n<b>${d.ticker}</b>${name}\\n`;\n    m += `   ${exitReason}`;\n    if (entryPrice) m += ` | Entry ${entryPrice} \u2192 Now ${curPrice}`;\n    m += `\\n`;\n  });\n} else {\n  m += `None\\n`;\n}\nm += `\\n`;\n\n// === POSITIONS ===\nm += `${sep}\\n<b>\ud83d\udcc8 POSITIONS (${holdSignals.length})</b>\\n${sep}\\n`;\nif (holdSignals.length > 0) {\n  holdSignals.forEach(i => {\n    const d = i.json;\n    const pos = d.position || {};\n    const entry = parseFloat(pos.entryPrice) || 0;\n    const cur = parseFloat(d.currentPrice) || 0;\n    const gainPct = entry > 0 ? ((cur - entry) / entry * 100).toFixed(1) : '?';\n    const gainSign = parseFloat(gainPct) >= 0 ? '+' : '';\n    const exitLvl = pos.system?.includes('1') ? d.exitLow10d : d.exitLow20d;\n    const cushion = (exitLvl && exitLvl > 0) ? ((cur - exitLvl) / cur * 100).toFixed(1) : '?';\n    const name = d.companyName ? ` (${d.companyName})` : '';\n    m += `<b>${d.ticker}</b>${name}  ${gainSign}${gainPct}%`;\n    if (cushion !== '?' && parseFloat(cushion) < 3) m += ` \u26a0\ufe0f`;\n    m += `\\n`;\n    m += `   ${fmtPrice(cur)} | Stop ${cushion}% away | ${pos.system || d.system || ''}\\n`;\n  });\n} else {\n  m += `No open positions\\n`;\n}\nm += `\\n`;\n\n// === NEW BUYS ===\nconst newBuys = buySignals.filter(i => !i.json.monitoringStatus || i.json.monitoringStatus === 'New');\nconst monitoringBuys = buySignals.filter(i => i.json.monitoringStatus === 'Monitoring');\n\nm += `${sep}\\n<b>\ud83d\ude80 NEW BUYS</b>\\n${sep}\\n`;\nif (!marketData.marketRegime || marketData.marketRegime !== 'GREENLIGHT') {\n  m += `\u26d4 REDLIGHT \u2014 no buying\\n`;\n} else if (newBuys.length > 0) {\n  newBuys.forEach(i => {\n    const d = i.json;\n    const name = d.companyName ? ` (${d.companyName})` : '';\n    const act = d.action || {};\n    m += `\\n<b>${d.ticker}</b>${name}\\n`;\n    m += `   ${d.system || 'System 2'} | ${fmtPrice(d.currentPrice)} | RS ${d.rsRating || '-'} | ${d.sector || '-'}\\n`;\n    if (act.stopLoss) m += `   Stop: ${fmtPrice(act.stopLoss)} | Shares: ${act.shares || '-'}\\n`;\n  });\n} else {\n  m += `No new breakouts today\\n`;\n}\nm += `\\n`;\n\n// === MONITORING ===\nif (monitoringBuys.length > 0) {\n  m += `${sep}\\n<b>\ud83d\udc40 MONITORING (${monitoringBuys.length})</b>\\n${sep}\\n`;\n  monitoringBuys.forEach(i => {\n    const d = i.json;\n    const day = d.monitoringDayNumber || '?';\n    const chg = d.changePctFromYesterday;\n    const chgStr = (chg !== undefined && chg !== null) ? `${chg >= 0 ? '+' : ''}${chg.toFixed(1)}%` : '';\n    const arrow = (chg || 0) >= 0 ? '\u2191' : '\u2193';\n    const dist = d.distanceToStopPct;\n    const distStr = (dist !== undefined && dist !== null) ? `Stop ${dist.toFixed(1)}% away` : '';\n    m += `<b>${d.ticker}</b> Day ${day} ${arrow} ${chgStr}`;\n    if (distStr) m += ` | ${distStr}`;\n    m += `\\n`;\n  });\n  m += `\\n`;\n}\n\n// === WATCHLIST ===\nm += `${sep}\\n<b>\ud83d\udd2d WATCHLIST</b>\\n${sep}\\n`;\nif (hotCandidates.length > 0) {\n  m += `\ud83d\udd25 Hot: ${hotCandidates.map(i => i.json.ticker).slice(0, 5).join(', ')}\\n`;\n}\nif (nearBreakout.length > 0) {\n  const top5 = nearBreakout.slice(0, 5).map(i => {\n    const pct = ((i.json.breakout20d - i.json.currentPrice) / i.json.currentPrice * 100).toFixed(1);\n    return `${i.json.ticker} ${pct}%`;\n  });\n  m += `\ud83c\udfaf Near: ${top5.join(', ')}\\n`;\n}\nif (volumeSurge.length > 0) {\n  const topVol = volumeSurge.slice(0, 5).map(i => {\n    return `${i.json.ticker} ${i.json.volumeRatio.toFixed(1)}x`;\n  });\n  m += `\ud83d\udcca Vol: ${topVol.join(', ')}\\n`;\n}\nif (hotCandidates.length === 0 && nearBreakout.length === 0 && volumeSurge.length === 0) {\n  m += `Market quiet\\n`;\n}\nm += `\\n`;\n\n// === STOP CHANGES ===\nif (stopChanges.length > 0) {\n  m += `\ud83d\udd12 Stops raised: ${stopChanges.map(i => i.json.ticker).join(', ')}\\n\\n`;\n}\n\n// Scan Stats\nm += `Scanned: ${allItems.length} | Watching: ${noneSignals.length} | Hold: ${holdSignals.length}\\n\\n`;\n\n// Daily tip\nconst tips = [\n  '\ud83d\udca1 R-Multiple measures quality. +2R = you made 2\u00d7 what you risked.',\n  '\ud83d\udca1 Near Breakout stocks often break out within days.',\n  '\ud83d\udca1 Volume surge = institutional buying. No volume = likely false breakout.',\n  '\ud83d\udca1 System 1 (20-day) = faster. System 2 (55-day) = bigger trends.',\n  '\ud83d\udca1 REDLIGHT? Stay in cash. Best setups fail in downtrends.',\n  '\ud83d\udca1 RS 90+ = stronger than 90% of all stocks. Leaders keep leading.',\n  '\ud83d\udca1 Never move your stop loss down. Only up.',\n  '\ud83d\udca1 Let the system work. Exit rules sell automatically.',\n  '\ud83d\udca1 Position size is based on RISK, not investment amount.',\n  '\ud83d\udca1 Hot candidate = Near Breakout + Volume Surge. Best opportunities.'\n];\nm += tips[new Date().getDate() % tips.length];\n\n// Store snapshot for tomorrow comparison\ntry {\n  const store = $getWorkflowStaticData('global');\n  if (store) {\n    store.dailyScanner = store.dailyScanner || {};\n    store.dailyScanner.lastWatchSnapshot = {\n      nearBreakout: nearBreakout.map(i => ({\n        ticker: i.json.ticker,\n        pctToBreakout: ((i.json.breakout20d - i.json.currentPrice) / i.json.currentPrice) * 100\n      })),\n      hotCandidates: hotCandidates.map(i => ({ ticker: i.json.ticker })),\n      date: new Date().toISOString()\n    };\n  }\n} catch (e) {}\n\nreturn [{ json: { summaryMessage: m } }];"
+      },
+      "id": "656b6d36-3150-4b94-ab06-fe475333fb00",
+      "name": "Create Daily Summary",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        32192,
+        4976
+      ],
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "chatId": "8287612620",
+        "text": "={{ $json.summaryMessage }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "id": "9f8591a5-38dc-4a8f-8304-dfe6c7c842d6",
+      "name": "Send Daily Summary",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        32416,
+        4976
+      ],
+      "webhookId": "903bd4c4-757d-4afe-b666-60841f6c2a1e",
+      "credentials": {
+        "telegramApi": {
+          "id": "IwgRSl579FvxD9EU",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "c404e4c0-9d3a-4d3f-9097-2bd64da48487",
+              "leftValue": "={{ $json.signal }}",
+              "rightValue": "NONE",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {
+          "ignoreCase": true
+        }
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.3,
+      "position": [
+        31968,
+        5280
+      ],
+      "id": "989ddd8f-efb0-4e8f-b437-1280ad22414f",
+      "name": "Has Signal?"
+    },
+    {
+      "parameters": {
+        "operation": "upsert",
+        "base": {
+          "__rl": true,
+          "value": "app2B609eciRZTUlW",
+          "mode": "list",
+          "cachedResultName": "TrendScout Trading System",
+          "cachedResultUrl": "https://airtable.com/app2B609eciRZTUlW"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblRZNYnHWPzMhzao",
+          "mode": "list",
+          "cachedResultName": "Daily Signals",
+          "cachedResultUrl": "https://airtable.com/app2B609eciRZTUlW/tblRZNYnHWPzMhzao"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Executed": false,
+            "Entry Price": "={{ $('Route Signal').action.entryPrice }}",
+            "Stop Loss": "={{ $('Route Signal').action.stopLoss }}",
+            "Position Size (Shares)": "={{ $('Route Signal').action.positionValue }}",
+            "Risk ($)": "={{ $('Route Signal').action.riskDollars }}",
+            "ATR": "={{ $json.atr20 }}",
+            "Volume vs Avg": "={{ $json.volumeRatio }}",
+            "Signal ID": "={{ $json.isSignalUpdate ? $json.existingSignalId : $now.format('yyyyMMdd') + '-' + $json.ticker + '-BUY' }}",
+            "Ticker": "={{ [$json.ticker] }}",
+            "Date": "={{ $now.toISO() }}",
+            "System": "={{ $json.system === 'System 1' ? 'System 1 (20-day)' : 'System 2 (55-day)' }}",
+            "Signal Type": "BUY",
+            "Status": "={{ $json.monitoringStatus || 'New' }}",
+            "Reason": "={{ $json.reason }}",
+            "Market Condition": "={{ $json.marketRegime === 'GREENLIGHT' ? '\ud83d\udfe2 GREENLIGHT' : '\ud83d\udd34 REDLIGHT' }}",
+            "Breakout Level Used": "={{ $json.signalType === 'BREAKOUT_20D' ? '20D' : '55D' }}",
+            "Time": "={{ $json.time }}",
+            "Strength Score": "={{ $json.strengthScore }}",
+            "RS Rating": "={{ $json.rsRating }}",
+            "Sector": "={{ $json.sector }}",
+            "Monitoring Start Date": "={{ $json.monitoringStartDate }}",
+            "Confirmation Due": "={{ $json.confirmationDue }}",
+            "Change From Yesterday %": "={{ $json.changePctFromYesterday }}",
+            "Change From Start %": "={{ $json.changePctFromSetupStart }}",
+            "Monitoring Day": "={{ $json.monitoringDayNumber }}",
+            "Distance To Stop %": "={{ $json.distanceToStopPct }}",
+            "Price History": "={{ $json.priceHistory }}"
+          },
+          "matchingColumns": [
+            "Signal ID"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Signal ID",
+              "displayName": "Signal ID",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Ticker",
+              "displayName": "Ticker",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Signal Type",
+              "displayName": "Signal Type",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "BUY",
+                  "value": "BUY"
+                },
+                {
+                  "name": "SELL",
+                  "value": "SELL"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Action",
+              "displayName": "Action",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "BUY",
+                  "value": "BUY"
+                },
+                {
+                  "name": "SELL",
+                  "value": "SELL"
+                },
+                {
+                  "name": "SKIP",
+                  "value": "SKIP"
+                },
+                {
+                  "name": "MONITORING",
+                  "value": "MONITORING"
+                }
+              ],
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "RS Rating",
+              "displayName": "RS Rating",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Volume vs Avg",
+              "displayName": "Volume vs Avg",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Strength Score",
+              "displayName": "Strength Score",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "System",
+              "displayName": "System",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "System 1 (20-day)",
+                  "value": "System 1 (20-day)"
+                },
+                {
+                  "name": "System 2 (55-day)",
+                  "value": "System 2 (55-day)"
+                },
+                {
+                  "name": "N/A",
+                  "value": "N/A"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Entry Price",
+              "displayName": "Entry Price",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Stop Loss",
+              "displayName": "Stop Loss",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Stop Loss %",
+              "displayName": "Stop Loss %",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Position Size (Shares)",
+              "displayName": "Position Size (Shares)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Sector",
+              "displayName": "Sector",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Communication Services",
+                  "value": "Communication Services"
+                },
+                {
+                  "name": "Consumer Discretionary",
+                  "value": "Consumer Discretionary"
+                },
+                {
+                  "name": "Consumer  Staples",
+                  "value": "Consumer  Staples"
+                },
+                {
+                  "name": "Energy",
+                  "value": "Energy"
+                },
+                {
+                  "name": "Financials",
+                  "value": "Financials"
+                },
+                {
+                  "name": "Healthcare",
+                  "value": "Healthcare"
+                },
+                {
+                  "name": "Industrials",
+                  "value": "Industrials"
+                },
+                {
+                  "name": "Materials",
+                  "value": "Materials"
+                },
+                {
+                  "name": "Real Estate",
+                  "value": "Real Estate"
+                },
+                {
+                  "name": "Technology",
+                  "value": "Technology"
+                },
+                {
+                  "name": "Utilities",
+                  "value": "Utilities"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Reason",
+              "displayName": "Reason",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Market Condition",
+              "displayName": "Market Condition",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "\ud83d\udfe2 GREENLIGHT",
+                  "value": "\ud83d\udfe2 GREENLIGHT"
+                },
+                {
+                  "name": "\ud83d\udd34 REDLIGHT",
+                  "value": "\ud83d\udd34 REDLIGHT"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Risk ($)",
+              "displayName": "Risk ($)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "ATR",
+              "displayName": "ATR",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Monitoring Start Date",
+              "displayName": "Monitoring Start Date",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Age (Calendar Days)",
+              "displayName": "Age (Calendar Days)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Distance To Stop %",
+              "displayName": "Distance To Stop %",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Change From Yesterday %",
+              "displayName": "Change From Yesterday %",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Price History",
+              "displayName": "Price History",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Time",
+              "displayName": "Time",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Action Date",
+              "displayName": "Action Date",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Executed",
+              "displayName": "Executed",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Execution Date",
+              "displayName": "Execution Date",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Execution Price",
+              "displayName": "Execution Price",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Price Difference",
+              "displayName": "Price Difference",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Notes",
+              "displayName": "Notes",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Breakout Level Used",
+              "displayName": "Breakout Level Used",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "20D",
+                  "value": "20D"
+                },
+                {
+                  "name": "55D",
+                  "value": "55D"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Ticker (from Ticker)",
+              "displayName": "Ticker (from Ticker)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "New",
+                  "value": "New"
+                },
+                {
+                  "name": "Monitoring",
+                  "value": "Monitoring"
+                },
+                {
+                  "name": "Confirmed",
+                  "value": "Confirmed"
+                },
+                {
+                  "name": "Executed",
+                  "value": "Executed"
+                },
+                {
+                  "name": "Skipped",
+                  "value": "Skipped"
+                },
+                {
+                  "name": "Failed",
+                  "value": "Failed"
+                },
+                {
+                  "name": "Expired",
+                  "value": "Expired"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Confirmation Due",
+              "displayName": "Confirmation Due",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Company Name",
+              "displayName": "Company Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Change From Start %",
+              "displayName": "Change From Start %",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Monitoring Day",
+              "displayName": "Monitoring Day",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "typecast": true
+        }
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        32816,
+        5184
+      ],
+      "id": "24f934ce-9374-484c-a3b3-d54c97329661",
+      "name": "Log Buy Signal",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "ZslbtoFZc4mtZGC5",
+          "name": "Trading System API Key"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        31968,
+        4976
+      ],
+      "id": "ec1ebd56-d3ad-4e2b-8ed6-44590be52809",
+      "name": "Collect All Signals"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "expire-filter-1",
+              "leftValue": "={{ $json.shouldExpireSignal }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.3,
+      "position": [
+        31968,
+        4784
+      ],
+      "id": "240822b4-561f-4827-b4e6-67422248ff6c",
+      "name": "Filter Expired Signals"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "base": {
+          "__rl": true,
+          "value": "app2B609eciRZTUlW",
+          "mode": "list",
+          "cachedResultName": "TrendScout Trading System",
+          "cachedResultUrl": "https://airtable.com/app2B609eciRZTUlW"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblRZNYnHWPzMhzao",
+          "mode": "list",
+          "cachedResultName": "Daily Signals",
+          "cachedResultUrl": "https://airtable.com/app2B609eciRZTUlW/tblRZNYnHWPzMhzao"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $json.existingBuySignal.recordId }}",
+            "Status": "Expired"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "Signal ID",
+              "displayName": "Signal ID",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Ticker",
+              "displayName": "Ticker",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Signal Type",
+              "displayName": "Signal Type",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "BUY",
+                  "value": "BUY"
+                },
+                {
+                  "name": "SELL",
+                  "value": "SELL"
+                }
+              ],
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Action",
+              "displayName": "Action",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "BUY",
+                  "value": "BUY"
+                },
+                {
+                  "name": "SELL",
+                  "value": "SELL"
+                },
+                {
+                  "name": "SKIP",
+                  "value": "SKIP"
+                },
+                {
+                  "name": "MONITORING",
+                  "value": "MONITORING"
+                }
+              ],
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "RS Rating",
+              "displayName": "RS Rating",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Volume vs Avg",
+              "displayName": "Volume vs Avg",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Strength Score",
+              "displayName": "Strength Score",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "System",
+              "displayName": "System",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "System 1 (20-day)",
+                  "value": "System 1 (20-day)"
+                },
+                {
+                  "name": "System 2 (55-day)",
+                  "value": "System 2 (55-day)"
+                },
+                {
+                  "name": "N/A",
+                  "value": "N/A"
+                }
+              ],
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Entry Price",
+              "displayName": "Entry Price",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Stop Loss",
+              "displayName": "Stop Loss",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Stop Loss %",
+              "displayName": "Stop Loss %",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Position Size (Shares)",
+              "displayName": "Position Size (Shares)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Sector",
+              "displayName": "Sector",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Communication Services",
+                  "value": "Communication Services"
+                },
+                {
+                  "name": "Consumer Discretionary",
+                  "value": "Consumer Discretionary"
+                },
+                {
+                  "name": "Consumer  Staples",
+                  "value": "Consumer  Staples"
+                },
+                {
+                  "name": "Energy",
+                  "value": "Energy"
+                },
+                {
+                  "name": "Financials",
+                  "value": "Financials"
+                },
+                {
+                  "name": "Healthcare",
+                  "value": "Healthcare"
+                },
+                {
+                  "name": "Industrials",
+                  "value": "Industrials"
+                },
+                {
+                  "name": "Materials",
+                  "value": "Materials"
+                },
+                {
+                  "name": "Real Estate",
+                  "value": "Real Estate"
+                },
+                {
+                  "name": "Technology",
+                  "value": "Technology"
+                },
+                {
+                  "name": "Utilities",
+                  "value": "Utilities"
+                }
+              ],
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Reason",
+              "displayName": "Reason",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Market Condition",
+              "displayName": "Market Condition",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "\ud83d\udfe2 GREENLIGHT",
+                  "value": "\ud83d\udfe2 GREENLIGHT"
+                },
+                {
+                  "name": "\ud83d\udd34 REDLIGHT",
+                  "value": "\ud83d\udd34 REDLIGHT"
+                }
+              ],
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Risk ($)",
+              "displayName": "Risk ($)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "ATR",
+              "displayName": "ATR",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Monitoring Start Date",
+              "displayName": "Monitoring Start Date",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Age (Calendar Days)",
+              "displayName": "Age (Calendar Days)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Distance To Stop %",
+              "displayName": "Distance To Stop %",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Change From Yesterday %",
+              "displayName": "Change From Yesterday %",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Price History",
+              "displayName": "Price History",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Time",
+              "displayName": "Time",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Action Date",
+              "displayName": "Action Date",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Executed",
+              "displayName": "Executed",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Execution Date",
+              "displayName": "Execution Date",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Execution Price",
+              "displayName": "Execution Price",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Price Difference",
+              "displayName": "Price Difference",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Notes",
+              "displayName": "Notes",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Breakout Level Used",
+              "displayName": "Breakout Level Used",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "20D",
+                  "value": "20D"
+                },
+                {
+                  "name": "55D",
+                  "value": "55D"
+                }
+              ],
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Ticker (from Ticker)",
+              "displayName": "Ticker (from Ticker)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "New",
+                  "value": "New"
+                },
+                {
+                  "name": "Monitoring",
+                  "value": "Monitoring"
+                },
+                {
+                  "name": "Confirmed",
+                  "value": "Confirmed"
+                },
+                {
+                  "name": "Executed",
+                  "value": "Executed"
+                },
+                {
+                  "name": "Skipped",
+                  "value": "Skipped"
+                },
+                {
+                  "name": "Failed",
+                  "value": "Failed"
+                },
+                {
+                  "name": "Expired",
+                  "value": "Expired"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Confirmation Due",
+              "displayName": "Confirmation Due",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Company Name",
+              "displayName": "Company Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Change From Start %",
+              "displayName": "Change From Start %",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Monitoring Day",
+              "displayName": "Monitoring Day",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "typecast": true
+        }
+      },
+      "id": "b5c54c91-c7d1-48b1-ab84-4dcd5cef8bcf",
+      "name": "Expire Dead Signals",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        32192,
+        4784
+      ],
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "ZslbtoFZc4mtZGC5",
+          "name": "Trading System API Key"
+        }
+      },
+      "onError": "continueRegularOutput",
+      "notes": "Marks unexecuted BUY signals as Expired when the stock no longer qualifies. Continues on error (e.g. stale record IDs)."
+    },
+    {
+      "parameters": {
+        "numberInputs": 5
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        31296,
+        5200
+      ],
+      "id": "a9d36fc3-5ce9-44a6-b0da-71c2dbe006ee",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "content": "# \ud83d\udcca Daily Signal Scanner\n\n**PURPOSE:** Scans all watchlist stocks daily after US market close. Generates BUY/SELL/HOLD signals and sends a Daily Summary via Telegram.\n\n### Key Concepts\n- **Market Regime:** SPY above 20-day EMA = GREENLIGHT (safe to buy)\n- **Breakout:** Price exceeds 20-day (System 1) or 55-day high (System 2)\n- **Config:** Reads account size + risk % from n8n Data Table (no hardcoded values)\n- **Signals are LOGGED only** \u2014 not executed automatically\n- User reviews signals in Daily Signals table, marks decision, then runs Decision Executor\n\n### After This Runs\n1. Check Telegram for Daily Summary\n2. Review any BUY/SELL signals in Daily Signals table\n3. Set the Action field (BUY/SELL/SKIP/MONITORING) for each signal\n4. Manually run **Decision Executor** to process your decisions",
+        "height": 444,
+        "width": 802,
+        "color": 4
+      },
+      "id": "56ef33ad-22de-4755-848d-31d4fbd9ec2b",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        29936,
+        4736
+      ]
+    },
+    {
+      "parameters": {
+        "url": "=https://financialmodelingprep.com/stable/historical-price-eod/full?symbol={{ $json.ticker }}&from={{ $now.minus(10, 'days').format('yyyy-MM-dd') }}&to={{ $now.format('yyyy-MM-dd') }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpQueryAuth",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "ce411b64-8b8d-4b7f-a634-1730a39baceb",
+      "name": "Fetch Price History",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        32416,
+        5184
+      ],
+      "credentials": {
+        "httpQueryAuth": {
+          "id": "JRjtKK0SXO5rFLTD",
+          "name": "Financial Modeling Prep API"
+        }
+      },
+      "onError": "continueRegularOutput",
+      "notes": "Fetches last 5 trading days of historical prices for BUY signals only"
+    },
+    {
+      "parameters": {
+        "jsCode": "/**\n * ENRICH BUY SIGNAL \u2014 Format Price History\n * \n * Takes the FMP historical EOD response from Fetch Price History\n * and the signal data from Generate Signals, merges them, and\n * formats a Price History text field for Airtable.\n * \n * IMPORTANT: HTTP Request node replaces input data with response,\n * so we pull signal data from Generate Signals node reference.\n */\n\n// Get signal data from the Generate Signals node (same loop iteration)\nconst signalData = $('Generate Signals').first().json;\n\n// Get historical price response from HTTP Request (our direct input)\nconst histInput = $input.first().json;\n\n// Extract historical rows from FMP response (handles all response formats)\nlet rows = [];\nif (Array.isArray(histInput)) {\n  rows = histInput;\n} else if (histInput.body && Array.isArray(histInput.body)) {\n  rows = histInput.body;\n} else if (histInput.historical && Array.isArray(histInput.historical)) {\n  rows = histInput.historical;\n} else if (histInput.data && histInput.data.historical && Array.isArray(histInput.data.historical)) {\n  rows = histInput.data.historical;\n}\n\n// FMP returns newest first \u2014 take last 5 trading days, reverse to chronological\nconst last5 = rows.slice(0, 5).reverse();\nconst atr20 = parseFloat(signalData.atr20) || 0;\n\n// Format each day: \"Feb 10: $152.30 \u2191 (Stop: $145.20)\"\nconst lines = last5.map((day, i) => {\n  const d = new Date(day.date + 'T12:00:00');\n  const dateStr = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });\n  const close = parseFloat(day.close);\n  const dayStop = atr20 > 0 ? (close - 2 * atr20) : (close * 0.92);\n  const arrow = i === 0 ? '' : (close >= parseFloat(last5[i-1].close) ? ' \u2191' : ' \u2193');\n  return `${dateStr}: $${close.toFixed(2)}${arrow} (Stop: $${dayStop.toFixed(2)})`;\n});\n\n// Merge signal data + priceHistory into single output\nreturn [{\n  json: {\n    ...signalData,\n    priceHistory: lines.length > 0 ? lines.join('\\n') : 'No history available'\n  }\n}];"
+      },
+      "id": "c5c8eef3-2f46-4e2d-8452-1a9ceac6cdc4",
+      "name": "Enrich Buy Signal",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        32640,
+        5184
+      ],
+      "notes": "Formats FMP historical prices into Price History text field"
+    },
+    {
+      "parameters": {
+        "content": "# \ud83d\udcca Daily Signal Scanner\n\n**PURPOSE:** Scans all watchlist stocks daily after US market close. Generates BUY/SELL/HOLD signals and sends a Daily Summary via Telegram.\n\n### Do's and Don'ts\n\u2705 DO check the Daily Summary every morning\n\u2705 DO set Action field before running Decision Executor\n\u274c DON'T change batch size (must stay at 1)\n\u274c DON'T buy during REDLIGHT market\n\u274c DON'T hold more than 5 positions at once",
+        "height": 300,
+        "width": 802,
+        "color": 4
+      },
+      "id": "7bec5778-793f-4f9f-83a0-cecdd5a0d462",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        29936,
+        5440
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "30 9 * * 2-6"
+            }
+          ]
+        }
+      },
+      "id": "c36bb977-0358-4a2c-8dcf-89dc056c1464",
+      "name": "Daily 9:30 AM NZT Tuesday to Saturday",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        30224,
+        5248
+      ],
+      "notes": "Runs daily after US market close (4:30 PM EST = 9:30 AM NZT next day)"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Fetch SPY Data": {
+      "main": [
+        [
+          {
+            "node": "Check Market Regime",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Market Regime": {
+      "main": [
+        [
+          {
+            "node": "Read Watchlist",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Read Active Trades",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Read Recent Exits",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Read Unexecuted Buy Signals",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Unexecuted Buy Signals": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 4
+          }
+        ]
+      ]
+    },
+    "Config": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Watchlist": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Merge Data": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Stocks",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Stocks": {
+      "main": [
+        [
+          {
+            "node": "Collect All Signals",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Has Signal?",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Filter Expired Signals",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Fetch Current Quote",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Current Quote": {
+      "main": [
+        [
+          {
+            "node": "Generate Signals",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Signals": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Stocks",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route Signal": {
+      "main": [
+        [
+          {
+            "node": "Fetch Price History",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Log Sell Signal",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Price History": {
+      "main": [
+        [
+          {
+            "node": "Enrich Buy Signal",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enrich Buy Signal": {
+      "main": [
+        [
+          {
+            "node": "Log Buy Signal",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Daily Summary": {
+      "main": [
+        [
+          {
+            "node": "Send Daily Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has Signal?": {
+      "main": [
+        [
+          {
+            "node": "Route Signal",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Collect All Signals": {
+      "main": [
+        [
+          {
+            "node": "Create Daily Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter Expired Signals": {
+      "main": [
+        [
+          {
+            "node": "Expire Dead Signals",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Active Trades": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Merge Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Recent Exits": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 3
+          }
+        ]
+      ]
+    },
+    "Daily 9:30 AM NZT Tuesday to Saturday": {
+      "main": [
+        [
+          {
+            "node": "Fetch SPY Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true,
+    "timeSavedMode": "fixed",
+    "timezone": "Pacific/Auckland",
+    "callerPolicy": "workflowsFromSameOwner",
+    "executionTimeout": -1
+  },
+  "versionId": "f949ad6d-f822-4557-8374-caaefc6d15df",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "05f57f702bee254b8f5f698f949396755ac336fccc337f2bb686ffe871b140e6"
+  },
+  "id": "4xOxOEqgsX8vq3BS3nDji",
+  "tags": [
+    {
+      "updatedAt": "2026-02-05T22:57:39.937Z",
+      "createdAt": "2026-02-05T22:57:39.937Z",
+      "id": "zp6wCahVdhDciKtK",
+      "name": "Stocks"
+    }
+  ]
+}

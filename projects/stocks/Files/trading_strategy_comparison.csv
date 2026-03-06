@@ -1,0 +1,35 @@
+es/fields/class-acf-field-icon_picker.php:517
+msgid "Volume On Icon"
+msgstr ""
+
+#: includes/fields/class-acf-field-icon_picker.php:516
+msgid "Volume Off Icon"
+msgstr ""
+
+#: includes/fields/class-acf-field-icon_picker.php:515
+msgid "Skip Forward Icon"
+msgstr ""
+
+#: includes/fields/class-acf-field-icon_picker.php:514
+msgid "Skip Back Icon"
+msgstr ""
+
+#: includes/fields/class-acf-field-icon_picker.php:513
+msgid "Repeat Icon"
+msgstr ""
+
+#: includes/fields/class-acf-field-icon_picker.php:512
+msgid "Play Icon"
+msgstr ""
+
+#: includes/fields/class-acf-field-icon_picker.php:511
+msgid "Pause Icon"
+msgstr ""
+
+#: includes/fields/class-acf-field-icon_picker.php:510
+msgid "Forward Icon"
+msgstr ""
+
+#: includes/fields/class-acf-field-icon_picker.php:509
+msgid "Back Icon"
+msgstr ""

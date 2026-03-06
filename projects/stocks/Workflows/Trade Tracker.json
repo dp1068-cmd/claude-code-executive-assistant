@@ -1,0 +1,787 @@
+"%s field groups synchronized."
+msgstr[0] ""
+
+#. translators: %s number of field groups duplicated
+#: includes/admin/post-types/admin-field-groups.php:363
+msgid "Field group duplicated."
+msgid_plural "%s field groups duplicated."
+msgstr[0] "%s گروه زمینه تکثیر شدند."
+
+#: includes/admin/admin-internal-post-type-list.php:155
+msgid "Active <span class=\"count\">(%s)</span>"
+msgid_plural "Active <span class=\"count\">(%s)</span>"
+msgstr[0] "فعال <span class=\"count\">(%s)</span>"
+
+#: includes/admin/admin-upgrade.php:251
+msgid "Review sites & upgrade"
+msgstr "بازبینی و به‌روزرسانی سایت‌ها"
+
+#: includes/admin/admin-upgrade.php:59 includes/admin/admin-upgrade.php:90
+#: includes/admin/admin-upgrade.php:91 includes/admin/admin-upgrade.php:227
+#: includes/admin/views/upgrade/network.php:21
+#: includes/admin/views/upgrade/upgrade.php:23
+msgid "Upgrade Database"
+msgstr "به‌روزرسانی پایگاه داده"
+
+#: includes/admin/views/acf-field-group/options.php:175
+#: includes/admin/views/acf-post-type/advanced-settings.php:30
+msgid "Custom Fields"
+msgstr "زمینه‌های سفارشی"
+
+#: includes/admin/post-types/admin-field-group.php:608
+msgid "Move Field"
+msgstr "جابجایی زمینه"
+
+#: includes/admin/post-types/admin-field-group.php:601
+#: includes/admin/post-types/admin-field-group.php:605
+msgid "Please select the destination for this field"
+msgstr "مقصد انتقال این زمینه را مشخص کنید"
+
+#. translators: Confirmation message once a field has been moved to a different
+#. field group.
+#: includes/admin/post-types/admin-field-group.php:567
+msgid "The %1$s field can now be found in the %2$s field group"
+msgstr ""
+
+#: includes/admin/post-types/admin-field-group.php:564
+msgid "Move Complete."
+msgstr "انتقال کامل شد."
+
+#: includes/admin/views/acf-field-group/field.php:52
+#: includes/admin/views/acf-field-group/options.php:217
+#: includes/admin/views/acf-post-type/advanced-settings.php:78
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:130
+msgid "Active"
+msgstr "فعال"
+
+#: includes/admin/post-types/admin-field-group.php:275
+msgid "Field Keys"
+msgstr "کلیدهای زمینه"
+
+#: includes/admin/post-types/admin-field-group.php:179
+msgid "Settings"
+msgstr "تنظیمات"
+
+#: includes/admin/post-types/admin-field-groups.php:88
+msgid "Location"
+msgstr "مکان"
+
+#: includes/admin/post-types/admin-field-group.php:99
+msgid "Null"
+msgstr "خالی (null)"
+
+#: includes/admin/post-types/admin-field-group.php:96
+#: includes/class-acf-internal-post-type.php:728
+#: includes/post-types/class-acf-field-group.php:345
+msgid "copy"
+msgstr "کپی"
+
+#: includes/admin/post-types/admin-field-group.php:95
+msgid "(this field)"
+msgstr "(این گزینه)"
+
+#: includes/admin/post-types/admin-field-group.php:93
+msgid "Checked"
+msgstr "انتخاب شده"
+
+#: includes/admin/post-types/admin-field-group.php:90
+msgid "Move Custom Field"
+msgstr "جابجایی زمینه دلخواه"
+
+#: includes/admin/post-types/admin-field-group.php:89
+msgid "No toggle fields available"
+msgstr "هیچ زمینه شرط پذیری موجود نیست"
+
+#: includes/admin/post-types/admin-field-group.php:87
+msgid "Field group title is required"
+msgstr "عنوان گروه زمینه ضروری است"
+
+#: includes/admin/post-types/admin-field-group.php:86
+msgid "This field cannot be moved until its changes have been saved"
+msgstr "این زمینه قبل از اینکه ذخیره شود نمی تواند جابجا شود"
+
+#: includes/admin/post-types/admin-field-group.php:85
+msgid "The string \"field_\" may not be used at the start of a field name"
+msgstr "کلمه متنی \"field_\" نباید در ابتدای نام فیلد استفاده شود"
+
+#: includes/admin/post-types/admin-field-group.php:69
+msgid "Field group draft updated."
+msgstr "پیش نویش گروه زمینه بروز شد."
+
+#: includes/admin/post-types/admin-field-group.php:68
+msgid "Field group scheduled for."
+msgstr "گروه زمینه برنامه ریزی انتشار پیدا کرده برای."
+
+#: includes/admin/post-types/admin-field-group.php:67
+msgid "Field group submitted."
+msgstr "گروه زمینه ارسال شد."
+
+#: includes/admin/post-types/admin-field-group.php:66
+msgid "Field group saved."
+msgstr "گروه زمینه ذخیره شد."
+
+#: includes/admin/post-types/admin-field-group.php:65
+msgid "Field group published."
+msgstr "گروه زمینه انتشار یافت."
+
+#: includes/admin/post-types/admin-field-group.php:62
+msgid "Field group deleted."
+msgstr "گروه زمینه حذف شد."
+
+#: includes/admin/post-types/admin-field-group.php:60
+#: includes/admin/post-types/admin-field-group.php:61
+#: includes/admin/post-types/admin-field-group.php:63
+msgid "Field group updated."
+msgstr "گروه زمینه بروز شد."
+
+#: includes/admin/admin-tools.php:112
+#: includes/admin/views/global/navigation.php:254
+#: includes/admin/views/tools/tools.php:14
+msgid "Tools"
+msgstr "ابزارها"
+
+#: includes/locations/abstract-acf-location.php:105
+msgid "is not equal to"
+msgstr "برابر نشود با"
+
+#: includes/locations/abstract-acf-location.php:104
+msgid "is equal to"
+msgstr "برابر شود با"
+
+#: includes/locations.php:104
+msgid "Forms"
+msgstr "فرم ها"
+
+#: includes/admin/post-types/admin-post-type.php:125 includes/locations.php:102
+#: includes/locations/class-acf-location-page.php:22
+msgid "Page"
+msgstr "برگه"
+
+#: includes/admin/post-types/admin-post-type.php:123 includes/locations.php:101
+#: includes/locations/class-acf-location-post.php:22
+msgid "Post"
+msgstr "نوشته"
+
+#: includes/fields.php:329
+msgid "Relational"
+msgstr "رابطه"
+
+#: includes/fields.php:328
+msgid "Choice"
+msgstr "انتخاب"
+
+#: includes/fields.php:326
+msgid "Basic"
+msgstr "پایه"
+
+#: includes/fields.php:277
+msgid "Unknown"
+msgstr "ناشناخته"
+
+#: includes/fields.php:277
+msgid "Field type does not exist"
+msgstr "نوع زمینه وجود ندارد"
+
+#: includes/forms/form-front.php:219
+msgid "Spam Detected"
+msgstr "اسپم تشخیص داده شد"
+
+#: includes/forms/form-front.php:102
+msgid "Post updated"
+msgstr "نوشته بروز شد"
+
+#: includes/forms/form-front.php:101
+msgid "Update"
+msgstr "بروزرسانی"
+
+#: includes/forms/form-front.php:62
+msgid "Validate Email"
+msgstr "اعتبار سنجی ایمیل"
+
+#: includes/fields.php:327 includes/forms/form-front.php:54
+msgid "Content"
+msgstr "محتوا"
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:21
+#: includes/forms/form-front.php:45
+msgid "Title"
+msgstr "عنوان"
+
+#: includes/assets.php:376 includes/forms/form-comment.php:140
+msgid "Edit field group"
+msgstr "ویرایش گروه زمینه"
+
+#: includes/admin/post-types/admin-field-group.php:112
+msgid "Selection is less than"
+msgstr "انتخاب کمتر از"
+
+#: includes/admin/post-types/admin-field-group.php:111
+msgid "Selection is greater than"
+msgstr "انتخاب بیشتر از"
+
+#: includes/admin/post-types/admin-field-group.php:110
+msgid "Value is less than"
+msgstr "مقدار کمتر از"
+
+#: includes/admin/post-types/admin-field-group.php:109
+msgid "Value is greater than"
+msgstr "مقدار بیشتر از"
+
+#: includes/admin/post-types/admin-field-group.php:108
+msgid "Value contains"
+msgstr "شامل می شود"
+
+#: includes/admin/post-types/admin-field-group.php:107
+msgid "Value matches pattern"
+msgstr "مقدار الگوی"
+
+#: includes/admin/post-types/admin-field-group.php:106
+msgid "Value is not equal to"
+msgstr "مقدار برابر نیست با"
+
+#: includes/admin/post-types/admin-field-group.php:105
+msgid "Value is equal to"
+msgstr "مقدار برابر است با"
+
+#: includes/admin/post-types/admin-field-group.php:104
+msgid "Has no value"
+msgstr "بدون مقدار"
+
+#: includes/admin/post-types/admin-field-group.php:103
+msgid "Has any value"
+msgstr "هر نوع مقدار"
+
+#: includes/admin/admin-internal-post-type.php:337
+#: includes/admin/views/browse-fields-modal.php:72 includes/assets.php:350
+msgid "Cancel"
+msgstr "لغو"
+
+#: includes/assets.php:346
+msgid "Are you sure?"
+msgstr "اطمینان دارید؟"
+
+#. translators: %d is the number of fields that require attention
+#: includes/assets.php:370
+msgid "%d fields require attention"
+msgstr "%d گزینه نیاز به بررسی دارد"
+
+#: includes/assets.php:368
+msgid "1 field requires attention"
+msgstr "یکی از گزینه ها نیاز به بررسی دارد"
+
+#: includes/assets.php:367 includes/validation.php:258
+#: includes/validation.php:266
+msgid "Validation failed"
+msgstr "مشکل در اعتبار سنجی"
+
+#: includes/assets.php:366
+msgid "Validation successful"
+msgstr "اعتبار سنجی موفق بود"
+
+#: includes/media.php:54
+msgid "Restricted"
+msgstr "ممنوع"
+
+#: includes/media.php:53
+msgid "Collapse Details"
+msgstr "عدم نمایش جزئیات"
+
+#: includes/media.php:52
+msgid "Expand Details"
+msgstr "نمایش جزئیات"
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:470
+#: includes/media.php:51
+msgid "Uploaded to this post"
+msgstr "بارگذاری شده در این نوشته"
+
+#: includes/media.php:50
+msgctxt "verb"
+msgid "Update"
+msgstr "بروزرسانی"
+
+#: includes/media.php:49
+msgctxt "verb"
+msgid "Edit"
+msgstr "ویرایش"
+
+#: includes/assets.php:360
+msgid "The changes you made will be lost if you navigate away from this page"
+msgstr "اگر از صفحه جاری خارج شوید ، تغییرات شما ذخیره نخواهند شد"
+
+#: includes/api/api-helpers.php:3000
+msgid "File type must be %s."
+msgstr "نوع فایل باید %s باشد."
+
+#: includes/admin/post-types/admin-field-group.php:97
+#: includes/admin/views/acf-field-group/conditional-logic.php:64
+#: includes/admin/views/acf-field-group/conditional-logic.php:182
+#: includes/admin/views/acf-field-group/location-group.php:3
+#: includes/admin/views/acf-field-group/locations.php:35
+#: includes/api/api-helpers.php:2997
+msgid "or"
+msgstr "یا"
+
+#: includes/api/api-helpers.php:2973
+msgid "File size must not exceed %s."
+msgstr "حجم فایل ها نباید از %s بیشتر باشد."
+
+#: includes/api/api-helpers.php:2969
+msgid "File size must be at least %s."
+msgstr "حجم فایل باید حداقل %s باشد."
+
+#: includes/api/api-helpers.php:2956
+msgid "Image height must not exceed %dpx."
+msgstr "ارتفاع تصویر نباید از %d پیکسل بیشتر باشد."
+
+#: includes/api/api-helpers.php:2952
+msgid "Image height must be at least %dpx."
+msgstr "ارتفاع فایل باید حداقل %d پیکسل باشد."
+
+#: includes/api/api-helpers.php:2940
+msgid "Image width must not exceed %dpx."
+msgstr "عرض تصویر نباید از %d پیکسل بیشتر باشد."
+
+#: includes/api/api-helpers.php:2936
+msgid "Image width must be at least %dpx."
+msgstr "عرض تصویر باید حداقل %d پیکسل باشد."
+
+#: includes/api/api-helpers.php:1425 includes/api/api-term.php:140
+msgid "(no title)"
+msgstr "(بدون عنوان)"
+
+#: includes/api/api-helpers.php:781
+msgid "Full Size"
+msgstr "اندازه کامل"
+
+#: includes/api/api-helpers.php:746
+msgid "Large"
+msgstr "بزرگ"
+
+#: includes/api/api-helpers.php:745
+msgid "Medium"
+msgstr "متوسط"
+
+#: includes/api/api-helpers.php:744
+msgid "Thumbnail"
+msgstr "تصویر بندانگشتی"
+
+#: includes/acf-field-functions.php:854
+#: includes/admin/post-types/admin-field-group.php:94
+msgid "(no label)"
+msgstr "(بدون برچسب)"
+
+#: includes/fields/class-acf-field-textarea.php:135
+msgid "Sets the textarea height"
+msgstr "تعیین ارتفاع باکس متن"
+
+#: includes/fields/class-acf-field-textarea.php:134
+msgid "Rows"
+msgstr "سطرها"
+
+#: includes/fields/class-acf-field-textarea.php:22
+msgid "Text Area"
+msgstr "جعبه متن (متن چند خطی)"
+
+#: includes/fields/class-acf-field-checkbox.php:434
+msgid "Prepend an extra checkbox to toggle all choices"
+msgstr "اضافه کردن چک باکس اضافی برای انتخاب همه"
+
+#: includes/fields/class-acf-field-checkbox.php:396
+msgid "Save 'custom' values to the field's choices"
+msgstr "ذخیره مقادیر دلخواه در انتخاب های زمینه"
+
+#: includes/fields/class-acf-field-checkbox.php:385
+msgid "Allow 'custom' values to be added"
+msgstr "اجازه درج مقادیر دلخواه"
+
+#: includes/fields/class-acf-field-checkbox.php:48
+msgid "Add new choice"
+msgstr "درج انتخاب جدید"
+
+#: includes/fields/class-acf-field-checkbox.php:170
+msgid "Toggle All"
+msgstr "انتخاب همه"
+
+#: includes/fields/class-acf-field-page_link.php:487
+msgid "Allow Archives URLs"
+msgstr "اجازه آدرس های آرشیو"
+
+#: includes/fields/class-acf-field-page_link.php:196
+msgid "Archives"
+msgstr "بایگانی ها"
+
+#: includes/fields/class-acf-field-page_link.php:22
+msgid "Page Link"
+msgstr "پیوند (لینک) برگه/نوشته"
+
+#: includes/fields/class-acf-field-taxonomy.php:884
+#: includes/locations/class-acf-location-user-form.php:72
+msgid "Add"
+msgstr "افزودن"
+
+#: includes/admin/views/acf-field-group/fields.php:53
+#: includes/fields/class-acf-field-taxonomy.php:854
+msgid "Name"
+msgstr "نام"
+
+#: includes/fields/class-acf-field-taxonomy.php:839
+msgid "%s added"
+msgstr "%s اضافه شد"
+
+#: includes/fields/class-acf-field-taxonomy.php:803
+msgid "%s already exists"
+msgstr "%s هم اکنون موجود است"
+
+#: includes/fields/class-acf-field-taxonomy.php:791
+msgid "User unable to add new %s"
+msgstr "کاربر قادر به اضافه کردن%s جدید نیست"
+
+#: includes/fields/class-acf-field-taxonomy.php:678
+msgid "Term ID"
+msgstr "شناسه مورد"
+
+#: includes/fields/class-acf-field-taxonomy.php:677
+msgid "Term Object"
+msgstr "به صورت آبجکت"
+
+#: includes/fields/class-acf-field-taxonomy.php:662
+msgid "Load value from posts terms"
+msgstr "خواندن مقادیر از ترم های نوشته"
+
+#: includes/fields/class-acf-field-taxonomy.php:661
+msgid "Load Terms"
+msgstr "خواندن ترم ها"
+
+#: includes/fields/class-acf-field-taxonomy.php:651
+msgid "Connect selected terms to the post"
+msgstr "الصاق آیتم های انتخابی به نوشته"
+
+#: includes/fields/class-acf-field-taxonomy.php:650
+msgid "Save Terms"
+msgstr "ذخیره ترم ها"
+
+#: includes/fields/class-acf-field-taxonomy.php:640
+msgid "Allow new terms to be created whilst editing"
+msgstr "اجازه به ساخت آیتم‌ها(ترم‌ها) جدید در زمان ویرایش"
+
+#: includes/fields/class-acf-field-taxonomy.php:639
+msgid "Create Terms"
+msgstr "ساخت آیتم (ترم)"
+
+#: includes/fields/class-acf-field-taxonomy.php:698
+msgid "Radio Buttons"
+msgstr "دکمه‌های رادیویی"
+
+#: includes/fields/class-acf-field-taxonomy.php:697
+msgid "Single Value"
+msgstr "تک مقدار"
+
+#: includes/fields/class-acf-field-taxonomy.php:695
+msgid "Multi Select"
+msgstr "چندین انتخاب"
+
+#: includes/fields/class-acf-field-checkbox.php:35
+#: includes/fields/class-acf-field-taxonomy.php:694
+msgid "Checkbox"
+msgstr "چک باکس"
+
+#: includes/fields/class-acf-field-taxonomy.php:693
+msgid "Multiple Values"
+msgstr "چندین مقدار"
+
+#: includes/fields/class-acf-field-taxonomy.php:688
+msgid "Select the appearance of this field"
+msgstr "ظاهر این زمینه را مشخص کنید"
+
+#: includes/fields/class-acf-field-taxonomy.php:687
+msgid "Appearance"
+msgstr "ظاهر"
+
+#: includes/fields/class-acf-field-taxonomy.php:629
+msgid "Select the taxonomy to be displayed"
+msgstr "طبقه‌بندی را برای برون بری انتخاب کنید"
+
+#: includes/fields/class-acf-field-taxonomy.php:593
+msgctxt "No Terms"
+msgid "No %s"
+msgstr ""
+
+#: includes/fields/class-acf-field-number.php:240
+msgid "Value must be equal to or lower than %d"
+msgstr "مقدار باید کوچکتر یا مساوی %d باشد"
+
+#: includes/fields/class-acf-field-number.php:235
+msgid "Value must be equal to or higher than %d"
+msgstr "مقدار باید مساوی یا بیشتر از %d باشد"
+
+#: includes/fields/class-acf-field-number.php:223
+msgid "Value must be a number"
+msgstr "مقدار باید عددی باشد"
+
+#: includes/fields/class-acf-field-number.php:22
+msgid "Number"
+msgstr "عدد"
+
+#: includes/fields/class-acf-field-radio.php:254
+msgid "Save 'other' values to the field's choices"
+msgstr "ذخیره مقادیر دیگر در انتخاب های زمینه"
+
+#: includes/fields/class-acf-field-radio.php:243
+msgid "Add 'other' choice to allow for custom values"
+msgstr "افزودن گزینه 'دیگر' برای ثبت مقادیر دلخواه"
+
+#: includes/admin/views/global/navigation.php:202
+msgid "Other"
+msgstr "دیگر"
+
+#: includes/fields/class-acf-field-radio.php:22
+msgid "Radio Button"
+msgstr "دکمه رادیویی"
+
+#: includes/fields/class-acf-field-accordion.php:106
+msgid ""
+"Define an endpoint for the previous accordion to stop. This accordion will "
+"not be visible."
+msgstr ""
+"یک نقطه پایانی برای توقف آکاردئون قبلی تعریف کنید. این آکاردئون مخفی خواهد "
+"بود."
+
+#: includes/fields/class-acf-field-accordion.php:95
+msgid "Allow this accordion to open without closing others."
+msgstr "اجازه دهید این آکوردئون بدون بستن دیگر آکاردئون‌ها باز شود."
+
+#: includes/fields/class-acf-field-accordion.php:94
+msgid "Multi-Expand"
+msgstr ""
+
+#: includes/fields/class-acf-field-accordion.php:84
+msgid "Display this accordion as open on page load."
+msgstr "نمایش آکوردئون این به عنوان باز در بارگذاری صفحات."
+
+#: includes/fields/class-acf-field-accordion.php:83
+msgid "Open"
+msgstr "باز"
+
+#: includes/fields/class-acf-field-accordion.php:24
+msgid "Accordion"
+msgstr "آکاردئونی"
+
+#: includes/fields/class-acf-field-file.php:253
+#: includes/fields/class-acf-field-file.php:265
+msgid "Restrict which files can be uploaded"
+msgstr "محدودیت در آپلود فایل ها"
+
+#: includes/fields/class-acf-field-file.php:207
+msgid "File ID"
+msgstr "شناسه پرونده"
+
+#: includes/fields/class-acf-field-file.php:206
+msgid "File URL"
+msgstr "آدرس پرونده"
+
+#: includes/fields/class-acf-field-file.php:205
+msgid "File Array"
+msgstr "آرایه فایل"
+
+#: includes/fields/class-acf-field-file.php:176
+msgid "Add File"
+msgstr "افزودن پرونده"
+
+#: includes/admin/tools/class-acf-admin-tool-import.php:151
+#: includes/fields/class-acf-field-file.php:176
+msgid "No file selected"
+msgstr "هیچ پرونده ای انتخاب نشده"
+
+#: includes/fields/class-acf-field-file.php:140
+msgid "File name"
+msgstr "نام فایل"
+
+#: includes/fields/class-acf-field-file.php:57
+msgid "Update File"
+msgstr "بروزرسانی پرونده"
+
+#: includes/fields/class-acf-field-file.php:56
+msgid "Edit File"
+msgstr "ویرایش پرونده"
+
+#: includes/admin/tools/class-acf-admin-tool-import.php:55
+#: includes/fields/class-acf-field-file.php:55
+msgid "Select File"
+msgstr "انتخاب پرونده"
+
+#: includes/fields/class-acf-field-file.php:22
+msgid "File"
+msgstr "پرونده"
+
+#: includes/fields/class-acf-field-password.php:22
+msgid "Password"
+msgstr "رمزعبور"
+
+#: includes/fields/class-acf-field-select.php:363
+msgid "Specify the value returned"
+msgstr "مقدار بازگشتی را انتخاب کنید"
+
+#: includes/fields/class-acf-field-select.php:431
+msgid "Use AJAX to lazy load choices?"
+msgstr "از ایجکس برای خواندن گزینه های استفاده شود؟"
+
+#: includes/fields/class-acf-field-checkbox.php:346
+#: includes/fields/class-acf-field-select.php:352
+msgid "Enter each default value on a new line"
+msgstr "هر مقدار پیش فرض را در یک خط جدید وارد کنید"
+
+#: includes/fields/class-acf-field-select.php:217 includes/media.php:48
+msgctxt "verb"
+msgid "Select"
+msgstr "انتخاب"
+
+#: includes/fields/class-acf-field-select.php:95
+msgctxt "Select2 JS load_fail"
+msgid "Loading failed"
+msgstr "خطا در فراخوانی داده ها"
+
+#: includes/fields/class-acf-field-select.php:94
+msgctxt "Select2 JS searching"
+msgid "Searching&hellip;"
+msgstr "جستجو &hellip;"
+
+#: includes/fields/class-acf-field-select.php:93
+msgctxt "Select2 JS load_more"
+msgid "Loading more results&hellip;"
+msgstr "بارگذاری نتایج بیشتر&hellip;"
+
+#. translators: %d - maximum number of items that can be selected in the select
+#. field
+#: includes/fields/class-acf-field-select.php:92
+msgctxt "Select2 JS selection_too_long_n"
+msgid "You can only select %d items"
+msgstr "شما فقط می توانید %d مورد را انتخاب کنید"
+
+#: includes/fields/class-acf-field-select.php:90
+msgctxt "Select2 JS selection_too_long_1"
+msgid "You can only select 1 item"
+msgstr "فقط می توانید یک آیتم را انتخاب کنید"
+
+#. translators: %d - number of characters that should be removed from select
+#. field
+#: includes/fields/class-acf-field-select.php:89
+msgctxt "Select2 JS input_too_long_n"
+msgid "Please delete %d characters"
+msgstr "لطفا %d کاراکتر را حذف کنید"
+
+#: includes/fields/class-acf-field-select.php:87
+msgctxt "Select2 JS input_too_long_1"
+msgid "Please delete 1 character"
+msgstr "یک  حرف را حذف کنید"
+
+#. translators: %d - number of characters to enter into select field input
+#: includes/fields/class-acf-field-select.php:86
+msgctxt "Select2 JS input_too_short_n"
+msgid "Please enter %d or more characters"
+msgstr "لطفا %d یا چند کاراکتر دیگر وارد کنید"
+
+#: includes/fields/class-acf-field-select.php:84
+msgctxt "Select2 JS input_too_short_1"
+msgid "Please enter 1 or more characters"
+msgstr "یک یا چند حرف وارد کنید"
+
+#: includes/fields/class-acf-field-select.php:83
+msgctxt "Select2 JS matches_0"
+msgid "No matches found"
+msgstr "مشابهی یافت نشد"
+
+#. translators: %d - number of results available in select field
+#: includes/fields/class-acf-field-select.php:82
+msgctxt "Select2 JS matches_n"
+msgid "%d results are available, use up and down arrow keys to navigate."
+msgstr ""
+"نتایج %d در دسترس است با استفاده از کلید بالا و پایین روی آنها حرکت کنید."
+
+#: includes/fields/class-acf-field-select.php:80
+msgctxt "Select2 JS matches_1"
+msgid "One result is available, press enter to select it."
+msgstr "یک نتیجه موجود است برای انتخاب اینتر را فشار دهید."
+
+#: includes/fields/class-acf-field-select.php:16
+#: includes/fields/class-acf-field-taxonomy.php:699
+msgctxt "noun"
+msgid "Select"
+msgstr "انتخاب"
+
+#: includes/fields/class-acf-field-user.php:102
+msgid "User ID"
+msgstr "شناسه کاربر"
+
+#: includes/fields/class-acf-field-user.php:101
+msgid "User Object"
+msgstr "آبجکت کاربر"
+
+#: includes/fields/class-acf-field-user.php:100
+msgid "User Array"
+msgstr "آرایه کاربر"
+
+#: includes/fields/class-acf-field-user.php:88
+msgid "All user roles"
+msgstr "تمام نقش های کاربر"
+
+#: includes/fields/class-acf-field-user.php:80
+msgid "Filter by Role"
+msgstr ""
+
+#: includes/fields/class-acf-field-user.php:15 includes/locations.php:103
+msgid "User"
+msgstr "کاربر"
+
+#: includes/fields/class-acf-field-separator.php:22
+msgid "Separator"
+msgstr "جداکننده"
+
+#: includes/fields/class-acf-field-color_picker.php:69
+msgid "Select Color"
+msgstr "رنگ را انتخاب کنید"
+
+#: includes/admin/post-types/admin-post-type.php:127
+#: includes/admin/post-types/admin-taxonomy.php:129
+#: includes/fields/class-acf-field-color_picker.php:67
+msgid "Default"
+msgstr "پیش فرض"
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:89
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:141
+#: includes/fields/class-acf-field-color_picker.php:65
+msgid "Clear"
+msgstr "پاکسازی"
+
+#: includes/fields/class-acf-field-color_picker.php:22
+msgid "Color Picker"
+msgstr "انتخاب کننده رنگ"
+
+#: includes/fields/class-acf-field-date_time_picker.php:83
+msgctxt "Date Time Picker JS pmTextShort"
+msgid "P"
+msgstr "عصر"
+
+#: includes/fields/class-acf-field-date_time_picker.php:82
+msgctxt "Date Time Picker JS pmText"
+msgid "PM"
+msgstr "عصر"
+
+#: includes/fields/class-acf-field-date_time_picker.php:79
+msgctxt "Date Time Picker JS amTextShort"
+msgid "A"
+msgstr "صبح"
+
+#: includes/fields/class-acf-field-date_time_picker.php:78
+msgctxt "Date Time Picker JS amText"
+msgid "AM"
+msgstr "صبح"
+
+#: includes/fields/class-acf-field-date_time_picker.php:76
+msgctxt "Date Time Picker JS selectText"
+msgid "Select"
+msgstr "انتخاب"
+
+#: includes/fields/class-acf-field-date_time_picker.php:75
+msgctxt "Date Time Picker JS closeText"
+ms

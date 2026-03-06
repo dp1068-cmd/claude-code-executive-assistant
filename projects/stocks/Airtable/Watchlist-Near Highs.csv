@@ -1,0 +1,34 @@
+taxonomy/advanced-settings.php:1027
+msgid "Query Variable Support"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:1170
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:1003
+msgid "URLs for an item and items can be accessed with a query string."
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:1169
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:1002
+msgid "Publicly Queryable"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:1148
+msgid "Custom slug for the Archive URL."
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:1147
+msgid "Archive Slug"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:1134
+msgid ""
+"Has an item archive that can be customized with an archive template file in "
+"your theme."
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:1133
+msgid "Archive"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:1113
+msgid "Pagination support for the items 

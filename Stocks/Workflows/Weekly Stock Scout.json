@@ -1,0 +1,1983 @@
+{
+  "name": "Weekly Stock Scout",
+  "nodes": [
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "value": "=Eg44iPTOqnRU6LY9",
+          "mode": "id"
+        },
+        "returnAll": true
+      },
+      "id": "2ef8b200-05d6-4937-bf90-9a4b1fa38b31",
+      "name": "Config",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1,
+      "position": [
+        5856,
+        16
+      ],
+      "alwaysOutputData": true,
+      "notes": "Reads config from n8n Data Table. After import: click this node and select your Config table."
+    },
+    {
+      "parameters": {
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "app2B609eciRZTUlW",
+          "mode": "list",
+          "cachedResultName": "TrendScout Trading System",
+          "cachedResultUrl": "https://airtable.com/app2B609eciRZTUlW"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblrWhyqPzuFMYE2i",
+          "mode": "list",
+          "cachedResultName": "Watchlist",
+          "cachedResultUrl": "https://airtable.com/app2B609eciRZTUlW/tblrWhyqPzuFMYE2i"
+        },
+        "filterByFormula": "={Active}=TRUE()",
+        "options": {}
+      },
+      "id": "42703be6-ea14-4b19-a381-d80d545904b5",
+      "name": "List All Watchlist Records",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        5856,
+        208
+      ],
+      "alwaysOutputData": false,
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "ZslbtoFZc4mtZGC5",
+          "name": "Airtable Trading System"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "https://financialmodelingprep.com/stable/company-screener",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpQueryAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "marketCapMoreThan",
+              "value": "300000000"
+            },
+            {
+              "name": "volumeMoreThan",
+              "value": "500000"
+            },
+            {
+              "name": "limit",
+              "value": "3000"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "name": "Fetch Stock Screener",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        6528,
+        208
+      ],
+      "id": "ddb54665-203b-4a1a-b56c-f32727626137",
+      "credentials": {
+        "httpQueryAuth": {
+          "id": "JRjtKK0SXO5rFLTD",
+          "name": "Financial Modeling Prep API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// ===== CONFIGURATION (from Config Data Table) =====\nlet configData = {};\ntry { configData = $('Config').first().json; } catch(e) {}\nconst STOCK_LIMIT = configData.stockLimit || 250;\n// ===================================================\n// Filter by fundamentals - STRICTER CRITERIA\nconst items = $input.all();\nconst filtered = [];\n\nfor (const item of items) {\n  const stock = item.json;\n  \n  if (!stock.symbol || !stock.price) continue;\n  \n  const price = stock.price || 0;\n  const marketCap = stock.marketCap || 0;\n  const volume = stock.volume || 0;\n  const sector = stock.sector || '';\n  \n  // STRICTER: Price filter $20 - $500 (avoid penny stocks AND mega caps)\n  if (price < 20 || price > 500) continue;\n  \n  // STRICTER: Market cap $500M - $50B (sweet spot for growth)\n  if (marketCap < 500000000 || marketCap > 50000000000) continue;\n  \n  // STRICTER: Volume > 1M (better liquidity)\n  if (volume < 1000000) continue;\n  \n  // Exclude sectors\n  const excluded = ['Financial Services', 'Real Estate', 'Utilities'];\n  if (excluded.includes(sector)) continue;\n  \n  filtered.push({\n    json: {\n      symbol: stock.symbol,\n      companyName: stock.companyName || stock.symbol,\n      sector: sector,\n      marketCap: marketCap,\n      price: price,\n      volume: volume\n    }\n  });\n}\n\nconsole.log(`Fundamental filter: ${items.length} → ${filtered.length} stocks`);\n\n// HARD LIMIT: Process top 250 by market cap\nconst sorted = filtered.sort((a, b) => b.json.marketCap - a.json.marketCap);\nconst limited = sorted.slice(0, STOCK_LIMIT);\n\nconsole.log(`Hard limit applied: ${limited.length} stocks (top ${STOCK_LIMIT} by market cap)`);\n\nreturn limited.map(s => ({ json: s.json }));"
+      },
+      "name": "Filter Fundamentals",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        6752,
+        208
+      ],
+      "id": "68ff18f5-c792-4c7e-b8fe-eb2dc8768092"
+    },
+    {
+      "parameters": {
+        "batchSize": 5,
+        "options": {}
+      },
+      "name": "Loop Over Items",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        5856,
+        848
+      ],
+      "id": "afddb44a-eb17-41ee-93d8-c1488d241359"
+    },
+    {
+      "parameters": {
+        "chatId": "8287612620",
+        "text": "={{ $json.text }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "Markdown"
+        }
+      },
+      "name": "Send Telegram Summary",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.1,
+      "position": [
+        7200,
+        672
+      ],
+      "id": "dceda3e2-8d32-43a1-94b6-4bad0500b670",
+      "webhookId": "telegram-123",
+      "credentials": {
+        "telegramApi": {
+          "id": "IwgRSl579FvxD9EU",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "=https://financialmodelingprep.com/stable/historical-price-eod/full?symbol={{ $json.symbol }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpQueryAuth",
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 5
+            }
+          },
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        6080,
+        864
+      ],
+      "id": "1adf9a3b-15b9-4d4a-a116-d47d443b3206",
+      "name": "Fetch Price History",
+      "credentials": {
+        "httpQueryAuth": {
+          "id": "JRjtKK0SXO5rFLTD",
+          "name": "Financial Modeling Prep API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "base": {
+          "__rl": true,
+          "value": "app2B609eciRZTUlW",
+          "mode": "list",
+          "cachedResultName": "TrendScout Trading System",
+          "cachedResultUrl": "https://airtable.com/app2B609eciRZTUlW"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblrWhyqPzuFMYE2i",
+          "mode": "list",
+          "cachedResultName": "Watchlist",
+          "cachedResultUrl": "https://airtable.com/app2B609eciRZTUlW/tblrWhyqPzuFMYE2i"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $json.id }}",
+            "Last Run": "={{$now.toISO()}}",
+            "Active": false
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true
+            },
+            {
+              "id": "Ticker",
+              "displayName": "Ticker",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Company Name",
+              "displayName": "Company Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "RS Rating",
+              "displayName": "RS Rating",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Sector",
+              "displayName": "Sector",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Technology",
+                  "value": "Technology"
+                },
+                {
+                  "name": "Healthcare",
+                  "value": "Healthcare"
+                },
+                {
+                  "name": "Consumer Discretionary",
+                  "value": "Consumer Discretionary"
+                },
+                {
+                  "name": "Industrials",
+                  "value": "Industrials"
+                },
+                {
+                  "name": "Financials",
+                  "value": "Financials"
+                },
+                {
+                  "name": "Communication Services",
+                  "value": "Communication Services"
+                },
+                {
+                  "name": "Consumer Staples",
+                  "value": "Consumer Staples"
+                },
+                {
+                  "name": "Energy",
+                  "value": "Energy"
+                },
+                {
+                  "name": "Materials",
+                  "value": "Materials"
+                },
+                {
+                  "name": "Real Estate",
+                  "value": "Real Estate"
+                },
+                {
+                  "name": "Utilities",
+                  "value": "Utilities"
+                }
+              ],
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Sector RS",
+              "displayName": "Sector RS",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Market Cap",
+              "displayName": "Market Cap",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Price",
+              "displayName": "Price",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Volume Ratio",
+              "displayName": "Volume Ratio",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Volume Surge",
+              "displayName": "Volume Surge",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Distance from High %",
+              "displayName": "Distance from High %",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "ATR 20",
+              "displayName": "ATR 20",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Trend Template",
+              "displayName": "Trend Template",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Pass",
+                  "value": "Pass"
+                },
+                {
+                  "name": "Fail",
+                  "value": "Fail"
+                }
+              ],
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Active Trades",
+              "displayName": "Active Trades",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Active",
+              "displayName": "Active",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Weekly MA Alignment",
+              "displayName": "Weekly MA Alignment",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Market Phase",
+              "displayName": "Market Phase",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Contraction",
+                  "value": "Contraction"
+                },
+                {
+                  "name": "Trending",
+                  "value": "Trending"
+                }
+              ],
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Priority Tag",
+              "displayName": "Priority Tag",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Sector ETF",
+              "displayName": "Sector ETF",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Volume",
+              "displayName": "Volume",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Volume Avg",
+              "displayName": "Volume Avg",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Volume Avg 50",
+              "displayName": "Volume Avg 50",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "MA 50",
+              "displayName": "MA 50",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "MA 150",
+              "displayName": "MA 150",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "MA 200",
+              "displayName": "MA 200",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "MA 200 Rising",
+              "displayName": "MA 200 Rising",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "High 52 Week",
+              "displayName": "High 52 Week",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Low 52 Week",
+              "displayName": "Low 52 Week",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Trade ID (from Active Trades)",
+              "displayName": "Trade ID (from Active Trades)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "First Seen",
+              "displayName": "First Seen",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Last Seen",
+              "displayName": "Last Seen",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Weeks on List",
+              "displayName": "Weeks on List",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Last Run",
+              "displayName": "Last Run",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "RS Percentile",
+              "displayName": "RS Percentile",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "RS Benchmark",
+              "displayName": "RS Benchmark",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "RS vs Benchmark (12m)",
+              "displayName": "RS vs Benchmark (12m)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "RS Line Slope",
+              "displayName": "RS Line Slope",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Breakout 20D",
+              "displayName": "Breakout 20D",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Breakout 55D",
+              "displayName": "Breakout 55D",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Exit Low 20D",
+              "displayName": "Exit Low 20D",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Exit Low 10D",
+              "displayName": "Exit Low 10D",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Market Regime OK",
+              "displayName": "Market Regime OK",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Daily Signals",
+              "displayName": "Daily Signals",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Active Trades 2",
+              "displayName": "Active Trades 2",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Stock Portfolio",
+              "displayName": "Stock Portfolio",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "33d218e5-1bbb-42dc-9593-a823ec8fa25d",
+      "name": "Mark Existing Inactive",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        6080,
+        208
+      ],
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "ZslbtoFZc4mtZGC5",
+          "name": "Airtable Trading System"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "/**\n * Init Run Store + Config (ROBUST)\n *\n * Input: output of \"Fetch Benchmark History\"\n * Also reads fundamentals bundle from \"Stash Fundamentals (Single Item)\"\n * Output: fundamentals as individual items (for SplitInBatches)\n */\n\n// ---------- helpers ----------\nfunction safeNum(x) {\n  const n = Number(x);\n  return Number.isFinite(n) ? n : null;\n}\n\nfunction pickBenchmarkRows(inputItems) {\n  const all = [];\n\n  for (const it of inputItems) {\n    const j = it.json;\n\n    if (Array.isArray(j)) {\n      all.push(...j);\n      continue;\n    }\n    if (j && Array.isArray(j.body)) {\n      all.push(...j.body);\n      continue;\n    }\n    if (j && Array.isArray(j.historical)) {\n      all.push(...j.historical);\n      continue;\n    }\n    if (j && j.data && Array.isArray(j.data.historical)) {\n      all.push(...j.data.historical);\n      continue;\n    }\n    if (j && typeof j === \"object\" && (j.date || j.close || j.price)) {\n      all.push(j);\n    }\n  }\n\n  return all;\n}\n\nfunction normalizeDateKey(d) {\n  if (!d) return null;\n  const s = String(d);\n  return s.slice(0, 10);\n}\n\n// ---------- 1) Benchmark rows ----------\nconst rawInput = $items(\"Fetch Benchmark History\");\nconst benchmarkRows = pickBenchmarkRows(rawInput);\n\n// ---------- 2) Fundamentals bundle ----------\nconst stash = $items(\"Stash Fundamentals (Single Item)\")[0]?.json || {};\nconst fundamentals = stash.fundamentals || [];\n\n// ---------- 3) Config ----------\nconst config = {\n  benchmarkSymbol: \"SPY\",\n  rsThreshold: 80,\n  lookbackDays: 260,\n  slopeLookback: 60,\n  ma50Len: 50,\n  ma150Len: 150,\n  ma200Len: 200,\n  ma200SlopeDays: 22,\n  \n  // Sector ETF mapping for Sector RS calculation\n  sectorETFs: {\n    \"Technology\": \"XLK\",\n    \"Healthcare\": \"XLV\",\n    \"Consumer Discretionary\": \"XLY\",\n    \"Consumer Staples\": \"XLP\",\n    \"Industrials\": \"XLI\",\n    \"Financials\": \"XLF\",\n    \"Communication Services\": \"XLC\",\n    \"Energy\": \"XLE\",\n    \"Materials\": \"XLB\",\n    \"Real Estate\": \"XLRE\",\n    \"Utilities\": \"XLU\"\n  }\n};\n\n// ---------- 4) Build benchmark map (date -> close) ----------\nconst benchMap = {};\nlet benchCountUsed = 0;\n\nfor (const r of benchmarkRows) {\n  const dk = normalizeDateKey(r?.date);\n  if (!dk) continue;\n\n  const v =\n    safeNum(r.close) ??\n    safeNum(r.price) ??\n    safeNum(r.adjClose) ??\n    null;\n\n  if (v !== null) {\n    benchMap[dk] = v;\n    benchCountUsed += 1;\n  }\n}\n\n// ---------- 5) Build fundamentals map (symbol -> meta) ----------\nconst fundMap = {};\nfor (const f of fundamentals) {\n  const sym = f?.symbol;\n  if (!sym) continue;\n  fundMap[sym] = {\n    symbol: sym,\n    companyName: f.companyName || sym,\n    sector: f.sector || null,\n    marketCap: f.marketCap ?? null,\n    volume: f.volume ?? null,\n  };\n}\n\n// ---------- 6) Store run context ----------\nif (typeof $getWorkflowStaticData === \"function\") {\n  const store = $getWorkflowStaticData(\"global\");\n  store.trendscout = store.trendscout || {};\n\n  store.trendscout.config = config;\n  store.trendscout.benchMap = benchMap;\n  store.trendscout.fundMap = fundMap;\n  store.trendscout.sectorMaps = store.trendscout.sectorMaps || {};  // Will be populated by Fetch Sector ETFs\n  store.trendscout.results = [];\n\n  store.trendscout.stats = {\n    scannedRaw: null,\n    fundamentalsPassed: fundamentals.length,\n    benchmarkCount: benchmarkRows.length,\n    benchmarkCountUsed: benchCountUsed,\n    historyFetched: 0,\n    metricsComputed: 0,\n    trendPassed: 0,\n    rsEligible: 0,\n    saved: 0,\n    errors: 0,\n  };\n\n  store.trendscout.runStartedIso = $now.toISO();\n}\n\n// ---------- 7) Output fundamentals as items ----------\nif (!fundamentals.length) {\n  return [{\n    json: {\n      ok: false,\n      error: \"No fundamentals to process (fundamentals array empty).\",\n      benchmarkCount: benchmarkRows.length,\n    }\n  }];\n}\n\nreturn fundamentals.map(f => ({ json: f }));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        6752,
+        432
+      ],
+      "id": "89b44b25-6d09-4aa2-8647-f7200cd2f979",
+      "name": "Init Run Store + Config",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "f2a33734-4f45-4345-a828-a84c55bddcb5",
+              "leftValue": "={{ $json.trendPass }}",
+              "rightValue": "Pass",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "7972ccd5-f265-4432-af4b-5142544102f5",
+              "leftValue": "={{ $json.rsRating }}",
+              "rightValue": "={{ 80 }}",
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        6304,
+        672
+      ],
+      "id": "38f4449e-eef5-4d87-b6ad-8000de483c7a",
+      "name": "Filter Pass: Trend + RS"
+    },
+    {
+      "parameters": {
+        "operation": "upsert",
+        "base": {
+          "__rl": true,
+          "value": "app2B609eciRZTUlW",
+          "mode": "list",
+          "cachedResultName": "TrendScout Trading System",
+          "cachedResultUrl": "https://airtable.com/app2B609eciRZTUlW"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblrWhyqPzuFMYE2i",
+          "mode": "list",
+          "cachedResultName": "Watchlist",
+          "cachedResultUrl": "https://airtable.com/app2B609eciRZTUlW/tblrWhyqPzuFMYE2i"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "MA 200 Rising": "={{ $json.ma200Rising }}",
+            "Active": true,
+            "Market Regime OK": true,
+            "Ticker": "={{ $json.symbol }}",
+            "Company Name": "={{ $json.companyName }}",
+            "Sector": "={{ $json.sectorNormalized }}",
+            "RS Rating": "={{ $json.rsRating }}",
+            "Market Cap": "={{ $json.marketCap }}",
+            "Volume": "={{ $json.volume }}",
+            "Price": "={{ $json.price }}",
+            "Volume Avg": "={{ $json.volumeAvg }}",
+            "MA 50": "={{ $json.ma50 }}",
+            "MA 150": "={{ $json.ma150 }}",
+            "MA 200": "={{ $json.ma200 }}",
+            "High 52 Week": "={{ $json.high52w }}",
+            "Low 52 Week": "={{ $json.low52w }}",
+            "Distance from High %": "={{ $json.distanceFromHigh }}",
+            "ATR 20": "={{ $json.atr20 }}",
+            "Trend Template": "={{ $json.trendTemplate }}",
+            "Last Seen": "={{ $now.toISO() }}",
+            "Last Run": "={{ $now.toISO() }}",
+            "RS Percentile": "={{ $json.rsPercentile }}",
+            "RS Benchmark": "={{ $json.rsBenchmark }}",
+            "RS vs Benchmark (12m)": "={{ $json.relStrength12m }}",
+            "RS Line Slope": "={{ $json.rsLineSlope }}",
+            "Breakout 20D": "={{ $json.breakout20d }}",
+            "Breakout 55D": "={{ $json.breakout55d }}",
+            "Exit Low 10D": "={{ $json.exitLow10d }}",
+            "Exit Low 20D": "={{ $json.exitLow20d }}",
+            "Volume Ratio": "={{ $json.volumeRatio }}",
+            "Volume Surge": "={{ $json.volumeSurge }}",
+            "Sector RS": "={{ $json.sectorRS }}",
+            "Sector ETF": "={{ $json.sectorETF }}",
+            "Volume Avg 50": "={{ $json.volumeAvg50 }}",
+            "Weekly MA Alignment": "={{ $json.weeklyMAAligned }}",
+            "Market Phase": "={{ $json.marketPhase }}",
+            "Priority Tag": "={{ $json.priorityTag }}"
+          },
+          "matchingColumns": [
+            "Ticker"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Ticker",
+              "displayName": "Ticker",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Company Name",
+              "displayName": "Company Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "RS Rating",
+              "displayName": "RS Rating",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Sector",
+              "displayName": "Sector",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Technology",
+                  "value": "Technology"
+                },
+                {
+                  "name": "Healthcare",
+                  "value": "Healthcare"
+                },
+                {
+                  "name": "Consumer Discretionary",
+                  "value": "Consumer Discretionary"
+                },
+                {
+                  "name": "Industrials",
+                  "value": "Industrials"
+                },
+                {
+                  "name": "Financials",
+                  "value": "Financials"
+                },
+                {
+                  "name": "Communication Services",
+                  "value": "Communication Services"
+                },
+                {
+                  "name": "Consumer Staples",
+                  "value": "Consumer Staples"
+                },
+                {
+                  "name": "Energy",
+                  "value": "Energy"
+                },
+                {
+                  "name": "Materials",
+                  "value": "Materials"
+                },
+                {
+                  "name": "Real Estate",
+                  "value": "Real Estate"
+                },
+                {
+                  "name": "Utilities",
+                  "value": "Utilities"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Sector RS",
+              "displayName": "Sector RS",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Market Cap",
+              "displayName": "Market Cap",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Price",
+              "displayName": "Price",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Volume Ratio",
+              "displayName": "Volume Ratio",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Volume Surge",
+              "displayName": "Volume Surge",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Distance from High %",
+              "displayName": "Distance from High %",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "ATR 20",
+              "displayName": "ATR 20",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Trend Template",
+              "displayName": "Trend Template",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Pass",
+                  "value": "Pass"
+                },
+                {
+                  "name": "Fail",
+                  "value": "Fail"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Active Trades",
+              "displayName": "Active Trades",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Active",
+              "displayName": "Active",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Sector ETF",
+              "displayName": "Sector ETF",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Volume",
+              "displayName": "Volume",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Volume Avg",
+              "displayName": "Volume Avg",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Volume Avg 50",
+              "displayName": "Volume Avg 50",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "MA 50",
+              "displayName": "MA 50",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "MA 150",
+              "displayName": "MA 150",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "MA 200",
+              "displayName": "MA 200",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "MA 200 Rising",
+              "displayName": "MA 200 Rising",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "High 52 Week",
+              "displayName": "High 52 Week",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Low 52 Week",
+              "displayName": "Low 52 Week",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Trade ID (from Active Trades)",
+              "displayName": "Trade ID (from Active Trades)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "First Seen",
+              "displayName": "First Seen",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Last Seen",
+              "displayName": "Last Seen",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Weeks on List",
+              "displayName": "Weeks on List",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "Last Run",
+              "displayName": "Last Run",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "RS Percentile",
+              "displayName": "RS Percentile",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "RS Benchmark",
+              "displayName": "RS Benchmark",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "RS vs Benchmark (12m)",
+              "displayName": "RS vs Benchmark (12m)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "RS Line Slope",
+              "displayName": "RS Line Slope",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Breakout 20D",
+              "displayName": "Breakout 20D",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Breakout 55D",
+              "displayName": "Breakout 55D",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Exit Low 20D",
+              "displayName": "Exit Low 20D",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Exit Low 10D",
+              "displayName": "Exit Low 10D",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Market Regime OK",
+              "displayName": "Market Regime OK",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Daily Signals",
+              "displayName": "Daily Signals",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Active Trades 2",
+              "displayName": "Active Trades 2",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Stock Portfolio",
+              "displayName": "Stock Portfolio",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Weekly MA Alignment",
+              "displayName": "Weekly MA Alignment",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Market Phase",
+              "displayName": "Market Phase",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Priority Tag",
+              "displayName": "Priority Tag",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "typecast": true
+        }
+      },
+      "name": "Upsert Watchlist",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        6752,
+        672
+      ],
+      "id": "f9737d8f-ba55-4bc5-b23a-8898cb21c03e",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "ZslbtoFZc4mtZGC5",
+          "name": "Airtable Trading System"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "/**\n * Build Telegram Summary (Airtable-output safe)\n * Input: items output by Airtable Upsert (id, createdTime, fields)\n * Output: { text } for Telegram node\n */\n\nconst store = (typeof $getWorkflowStaticData === \"function\") ? $getWorkflowStaticData(\"global\") : null;\nconst ctx = store?.trendscout || { stats: {} };\n\nconst upserted = $input.all();\nconst saved = upserted.length;\n\nif (ctx?.stats) ctx.stats.saved = saved;\n\nfunction getRow(it) {\n  // Airtable nodes usually return { fields: {...} }\n  if (it?.json?.fields) return it.json.fields;\n\n  // Fallback if you ever pass plain objects\n  return it?.json || {};\n}\n\nconst top = upserted\n  .slice()\n  .sort((a, b) => {\n    const ra = getRow(a);\n    const rb = getRow(b);\n    return (Number(rb[\"RS Rating\"]) || 0) - (Number(ra[\"RS Rating\"]) || 0);\n  })\n  .slice(0, 5)\n  .map((it, idx) => {\n    const r = getRow(it);\n\n    const ticker = r[\"Ticker\"] ?? r.symbol ?? \"-\";\n    const name = r[\"Company Name\"] ?? r.companyName ?? \"\";\n    const rs = r[\"RS Rating\"] ?? r.rsRating ?? \"-\";\n\n    const priceNum = Number(r[\"Price\"] ?? r.price);\n    const price = Number.isFinite(priceNum) ? `$${priceNum.toFixed(2)}` : \"-\";\n\n    const sector = r[\"Sector\"] ?? r.sector ?? \"-\";\n\n    return `${idx + 1}. ${ticker}${name ? ` (${name})` : \"\"}\\n   RS: ${rs} | Price: ${price} | ${sector}`;\n  })\n  .join(\"\\n\\n\");\n\nconst s = ctx.stats || {};\n\nconst text =\n`📊 *Weekly Stock Scanner*\n${$now.toFormat(\"EEEE, d MMMM yyyy\")} (NZT)\n\n✅ *Scan Complete*\n\n*RESULTS*\nStocks Scanned (raw): ${s.scannedRaw ?? \"-\"}\nPassed Fundamentals: ${s.fundamentalsPassed ?? \"-\"}\nBenchmark Bars: ${s.benchmarkCount ?? \"-\"}\nHistory Fetched: ${s.historyFetched ?? \"-\"}\nMetrics Computed: ${s.metricsComputed ?? \"-\"}\nPassed Trend Template: ${s.trendPassed ?? \"-\"}\nRS ≥ Threshold: ${s.rsEligible ?? \"-\"}\nSaved to Watchlist (Active): ${saved}\nErrors: ${s.errors ?? 0}\n\n*TOP 5 (by RS Rating)*\n${top || \"(none)\"}\n\nAirtable Watchlist updated ✅`;\n\nreturn [{ json: { text } }];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        6976,
+        672
+      ],
+      "id": "655ff6ae-cfe0-4193-a3af-ea985f48f197",
+      "name": "Build Telegram Summary"
+    },
+    {
+      "parameters": {
+        "url": "=https://financialmodelingprep.com/stable/historical-price-eod/full?symbol=SPY",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpQueryAuth",
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 10
+            }
+          },
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 120000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        5856,
+        432
+      ],
+      "id": "c04ef999-0869-43a7-8665-b548c46371a9",
+      "name": "Fetch Benchmark History",
+      "credentials": {
+        "httpQueryAuth": {
+          "id": "JRjtKK0SXO5rFLTD",
+          "name": "Financial Modeling Prep API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "/**\n * Compute Metrics + Store (WITH RS + Breakouts/Exits + Volume + Sector RS)\n *\n * Input: one or more HTTP responses from \"Fetch Price History\"\n * Output: one debug item per symbol\n * Side-effect: pushes computed result objects into ctx.results[] for later RS ranking\n */\n\nfunction safeNum(x) {\n  const n = Number(x);\n  return Number.isFinite(n) ? n : null;\n}\n\nfunction normalizeDateKey(d) {\n  if (!d) return null;\n  return String(d).slice(0, 10);\n}\n\nfunction sma(values, len) {\n  if (!Array.isArray(values) || values.length < len) return null;\n  let sum = 0;\n  for (let i = 0; i < len; i++) sum += values[i];\n  return sum / len;\n}\n\nfunction atr20(rows) {\n  if (!Array.isArray(rows) || rows.length < 21) return null;\n  let trs = [];\n  for (let i = 1; i < 21; i++) {\n    const today = rows[i - 1];\n    const prev = rows[i];\n    const high = safeNum(today.high);\n    const low = safeNum(today.low);\n    const prevClose = safeNum(prev.close);\n    if (![high, low, prevClose].every(v => v !== null)) return null;\n    const tr = Math.max(high - low, Math.abs(high - prevClose), Math.abs(low - prevClose));\n    trs.push(tr);\n  }\n  return trs.reduce((a, b) => a + b, 0) / trs.length;\n}\n\nfunction highestHigh(rows, n) {\n  const slice = rows.slice(0, n);\n  const highs = slice.map(r => safeNum(r.high)).filter(v => v !== null);\n  return highs.length ? Math.max(...highs) : null;\n}\n\nfunction lowestLow(rows, n) {\n  const slice = rows.slice(0, n);\n  const lows = slice.map(r => safeNum(r.low)).filter(v => v !== null);\n  return lows.length ? Math.min(...lows) : null;\n}\n\n// ---- Load run context ----\nconst store = (typeof $getWorkflowStaticData === \"function\") ? $getWorkflowStaticData(\"global\") : null;\nconst ctx = store?.trendscout;\n\nif (!ctx) {\n  throw new Error(\"Run store not initialized. Ensure Init Run Store + Config runs before the loop.\");\n}\n\nconst config = ctx.config;\nconst benchMap = ctx.benchMap || {};\nconst fundMap = ctx.fundMap || {};\nconst sectorMaps = ctx.sectorMaps || {};\n\n// ---- Process each HTTP response item ----\nconst outputs = [];\n\nfor (const item of $input.all()) {\n  const resp = item.json || {};\n\n  const rows = Array.isArray(resp.body)\n    ? resp.body\n    : (Array.isArray(resp.historical) ? resp.historical\n      : (resp.data && Array.isArray(resp.data.historical) ? resp.data.historical : []));\n\n  if (!rows.length) {\n    ctx.stats.errors += 1;\n    outputs.push({ json: { ok: false, error: \"No historical rows\", statusCode: resp.statusCode ?? null } });\n    continue;\n  }\n\n  const symbol = rows[0]?.symbol || resp.symbol || null;\n  if (!symbol) {\n    ctx.stats.errors += 1;\n    outputs.push({ json: { ok: false, error: \"Could not determine symbol from response\" } });\n    continue;\n  }\n\n  const trimmedRows = rows.slice(0, Math.max(config.lookbackDays, 260) + 10);\n\n  ctx.stats.historyFetched += 1;\n\n  const closes = trimmedRows.map(r => safeNum(r.close)).filter(v => v !== null);\n\n  if (closes.length < Math.max(config.ma200Len, config.lookbackDays)) {\n    ctx.stats.errors += 1;\n    outputs.push({ json: { ok: false, symbol, error: \"Not enough history for MA/RS lookbacks\", bars: closes.length } });\n    continue;\n  }\n\n  const price = closes[0];\n  const ma50 = sma(closes, config.ma50Len);\n  const ma150 = sma(closes, config.ma150Len);\n  const ma200 = sma(closes, config.ma200Len);\n\n  const ma200Past = sma(closes.slice(config.ma200SlopeDays), config.ma200Len);\n  const ma200Rising = (ma200 !== null && ma200Past !== null) ? (ma200 > ma200Past) : null;\n\n  const last252 = closes.slice(0, 252);\n  const high52w = Math.max(...last252);\n  const low52w = Math.min(...last252);\n\n  const within25pctHigh = (price >= high52w * 0.75);\n  const aboveLow30pct = (price >= low52w * 1.30);\n\n  const trendPass = (\n    ma50 && ma150 && ma200 &&\n    price > ma50 &&\n    ma50 > ma150 &&\n    ma150 > ma200 &&\n    (ma200Rising === true) &&\n    within25pctHigh &&\n    aboveLow30pct\n  );\n\n  if (trendPass) ctx.stats.trendPassed += 1;\n\n  const atr = atr20(trimmedRows);\n\n  // ---------- Volume Analysis ----------\n  const volumes = trimmedRows.map(r => safeNum(r.volume)).filter(v => v !== null);\n  const volumeAvg50 = volumes.length >= 50 ? sma(volumes, 50) : null;\n  const volumeToday = volumes.length > 0 ? volumes[0] : null;\n  const volumeRatio = (volumeToday && volumeAvg50) ? (volumeToday / volumeAvg50) : null;\n\n  // ---------- Breakouts + Exit Lows ----------\n  const breakout20d = highestHigh(trimmedRows, 20);\n  const breakout55d = highestHigh(trimmedRows, 55);\n  const exitLow10d = lowestLow(trimmedRows, 10);\n  const exitLow20d = lowestLow(trimmedRows, 20);\n\n  // ---------- Relative Strength vs Benchmark (SPY) ----------\n  const rowNow = trimmedRows[0];\n  const row252 = trimmedRows[251];\n\n  const dNow = normalizeDateKey(rowNow?.date);\n  const d252 = normalizeDateKey(row252?.date);\n\n  const stockNow = safeNum(rowNow?.close);\n  const stock252 = safeNum(row252?.close);\n\n  const benchNow = dNow ? safeNum(benchMap[dNow]) : null;\n  const bench252 = d252 ? safeNum(benchMap[d252]) : null;\n\n  let relStrength12m = null;\n  if (stockNow !== null && stock252 !== null && benchNow !== null && bench252 !== null) {\n    relStrength12m = (stockNow / stock252) / (benchNow / bench252);\n  }\n\n  // RS-line slope over last N days\n  let rsLineSlope = null;\n  const slopeN = config.slopeLookback;\n  const ratios = [];\n\n  for (let i = 0; i < Math.min(slopeN, trimmedRows.length); i++) {\n    const di = normalizeDateKey(trimmedRows[i]?.date);\n    const s = safeNum(trimmedRows[i]?.close);\n    const b = di ? safeNum(benchMap[di]) : null;\n    if (s !== null && b !== null) ratios.push(s / b);\n  }\n\n  if (ratios.length >= 2) {\n    rsLineSlope = (ratios[0] - ratios[ratios.length - 1]) / ratios[ratios.length - 1];\n  }\n\n  // ---------- Sector RS (stock vs sector ETF) ----------\n  const meta = fundMap[symbol] || { symbol, companyName: symbol, sector: null, marketCap: null, volume: null };\nconst sector = meta.sector || null;\nconst sectorMap = sector ? (sectorMaps[sector] || null) : null;\n\n// Sector alias mapping (FMP name → standard name)\nconst sectorToStandard = {\n  \"Basic Materials\": \"Materials\",\n  \"Consumer Cyclical\": \"Consumer Discretionary\",\n  \"Consumer Defensive\": \"Consumer Staples\",\n  \"Financial Services\": \"Financials\",\n  \"Financial\": \"Financials\",\n  \"Communication\": \"Communication Services\"\n};\nconst standardSector = sectorToStandard[sector] || sector;\n\nlet sectorRS = null;\nlet sectorETF = null;\n\nif (sectorMap && stockNow !== null && stock252 !== null) {\n  sectorETF = config.sectorETFs?.[standardSector] || config.sectorETFs?.[sector] || null;\n    \n    const sectorNow = dNow ? safeNum(sectorMap[dNow]) : null;\n    const sector252 = d252 ? safeNum(sectorMap[d252]) : null;\n\n    if (sectorNow !== null && sector252 !== null && sector252 > 0) {\n      // sectorRS > 1 = stock outperforming sector, < 1 = underperforming\n      sectorRS = (stockNow / stock252) / (sectorNow / sector252);\n    }\n  }\n\n  // ---------- E1: Weekly MA Alignment (Livermore HTF) ----------\n  // Price > MA50 > MA150 > MA200 AND MA200 is rising\n  const weeklyMAAligned = (\n    ma50 !== null && ma150 !== null && ma200 !== null &&\n    price > ma50 && ma50 > ma150 && ma150 > ma200 &&\n    ma200Rising === true\n  );\n\n  // ---------- E2: ATS Contraction Check ----------\n  // Last 20 trading days: if price variance < 10%, stock is \"In Contraction\"\n  const last20 = trimmedRows.slice(0, 20);\n  let marketPhase = 'Trending';\n  if (last20.length >= 20) {\n    const highs20 = last20.map(r => safeNum(r.high)).filter(v => v !== null);\n    const lows20 = last20.map(r => safeNum(r.low)).filter(v => v !== null);\n    const closes20 = last20.map(r => safeNum(r.close)).filter(v => v !== null);\n    if (highs20.length && lows20.length && closes20.length) {\n      const highestHigh20 = Math.max(...highs20);\n      const lowestLow20 = Math.min(...lows20);\n      const avgClose20 = closes20.reduce((a, b) => a + b, 0) / closes20.length;\n      const priceVariance = avgClose20 > 0 ? ((highestHigh20 - lowestLow20) / avgClose20) : 1;\n      if (priceVariance < 0.10) {\n        marketPhase = 'Contraction';\n      }\n    }\n  }\n\n  // ---------- E3: Priority Tag ----------\n  const priorityTag = weeklyMAAligned ? 'High Priority - Tide Aligned' : '';\n\n  const result = {\n    symbol,\n    companyName: meta.companyName || symbol,\n    sector: sector,\n    marketCap: meta.marketCap ?? null,\n    volume: meta.volume ?? null,\n\n    price,\n    ma50,\n    ma150,\n    ma200,\n    ma200Rising,\n\n    high52w,\n    low52w,\n    atr20: atr,\n\n    trendPass,\n\n    relStrength12m,\n    rsLineSlope,\n\n    breakout20d,\n    breakout55d,\n    exitLow10d,\n    exitLow20d,\n\n    volumeAvg50,\n    volumeRatio,\n\n    // Sector RS fields\n    sectorRS,\n    sectorETF,\n\n    // Livermore-ATS fields\n    weeklyMAAligned,\n    marketPhase,\n    priorityTag,\n\n    rsPercentile: null,\n    rsRating: null,\n  };\n\n  ctx.stats.metricsComputed += 1;\n  ctx.results.push(result);\n\n  outputs.push({\n    json: {\n      ok: true,\n      symbol,\n      trendPass,\n      relStrength12m,\n      rsLineSlope,\n      sectorRS,\n      sectorETF,\n      breakout20d,\n      breakout55d,\n      exitLow10d,\n      exitLow20d,\n      volumeAvg50,\n      volumeRatio,\n      debugDates: { dNow, d252 },\n      debugBench: {\n        benchNowFound: benchNow !== null,\n        bench252Found: bench252 !== null,\n      },\n      weeklyMAAligned,\n      marketPhase,\n      priorityTag,\n    }\n  });\n}\n\nreturn outputs.length ? outputs : [{ json: { ok: false, error: \"No items processed\" } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        6304,
+        864
+      ],
+      "id": "1a51f8df-36f1-441b-ae70-c209d46390b4",
+      "name": "Compute Metrics + Store"
+    },
+    {
+      "parameters": {
+        "jsCode": "/**\n * Finalize RS Percentiles ✅\n * - Sorts BEST → WORST\n * - Adds fields Upsert expects\n * - rsPercentile: 0–100\n * - rsRating: 1–99\n * - rsBenchmark: stores which benchmark we used (e.g., SPY)\n */\n\nconst store = (typeof $getWorkflowStaticData === \"function\") ? $getWorkflowStaticData(\"global\") : null;\nconst ctx = store?.trendscout;\n\nif (!ctx) throw new Error(\"Run store missing. Init Run Store + Config did not run / persist.\");\n\nconst results = (ctx.results || []).filter(r => r && r.symbol);\n\n// If nothing computed, stop cleanly\nif (!results.length) {\n  return [{ json: { ok: false, error: \"No computed results to rank\" } }];\n}\n\n// Score: primary = 12m relative strength; secondary = RS-line slope\nfunction score(r) {\n  const a = (typeof r.relStrength12m === \"number\") ? r.relStrength12m : -999;\n  const b = (typeof r.rsLineSlope === \"number\") ? r.rsLineSlope : -999;\n  return [a, b];\n}\n\n// ✅ Sort BEST first (descending)\nresults.sort((r1, r2) => {\n  const [a1, b1] = score(r1);\n  const [a2, b2] = score(r2);\n  if (a1 !== a2) return a2 - a1;   // DESC\n  return b2 - b1;                 // DESC\n});\n\nconst n = results.length;\nconst benchmarkSymbol = ctx.config?.benchmarkSymbol ?? \"SPY\";\n\n// Assign percentiles + RS rating + standardize fields expected by Upsert\nfor (let i = 0; i < n; i++) {\n  const percentile = (n === 1) ? 100 : ((n - 1 - i) / (n - 1)) * 100;  // best = 100\n  const rsRating = Math.max(1, Math.min(99, Math.round(percentile)));\n\n  const r = results[i];\n  r.rsPercentile = percentile;\n  r.rsRating = rsRating;\n\n  // ✅ Add RS Benchmark (which benchmark was used)\n  r.rsBenchmark = benchmarkSymbol;\n\n  // ✅ Fields your Upsert expects\n  r.trendTemplate = r.trendPass ? \"Pass\" : \"Fail\";\n  r.volumeAvg = r.volume ?? null;\n\n  r.high52Week = r.high52w ?? null;\n  r.low52Week = r.low52w ?? null;\n\n  // distanceFromHigh: percentage BELOW 52-week high (0 = at high, 0.25 = 25% below)\n  // Minervini wants stocks within 25% of high, so filter for distanceFromHigh <= 0.25\n  r.distanceFromHigh = (typeof r.price === \"number\" && typeof r.high52w === \"number\" && r.high52w > 0)\n    ? ((r.high52w - r.price) / r.high52w)\n    : null;\n\n    // Volume surge flag (50%+ above 50-day average)\n  r.volumeSurge = (typeof r.volumeRatio === \"number\" && r.volumeRatio >= 1.5);\n\n  // Pass through Livermore-ATS fields\n  r.weeklyMAAligned = r.weeklyMAAligned ?? false;\n  r.marketPhase = r.marketPhase ?? 'Trending';\n  r.priorityTag = r.priorityTag ?? '';\n}\n\nconst threshold = ctx.config?.rsThreshold ?? 80;\nctx.stats.rsEligible = results.filter(r => (r.rsRating || 0) >= threshold).length;\n\nreturn results.map(r => ({ json: r }));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        6080,
+        672
+      ],
+      "id": "a780ced7-f055-4f6e-97e3-80c28bd195b4",
+      "name": "Finalize RS Percentiles"
+    },
+    {
+      "parameters": {
+        "jsCode": "/**\n * Stash Fundamentals (Single Item)\n * Purpose:\n * - Filter Fundamentals outputs many items (e.g. 100 tickers).\n * - Downstream HTTP nodes would run once per item unless we bundle.\n * - This bundles fundamentals into ONE item so Benchmark fetch runs once.\n */\n\nconst fundamentals = $input.all().map(i => i.json);\n\nreturn [{\n  json: {\n    fundamentals,\n    fundamentalsCount: fundamentals.length,\n  }\n}];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        6928,
+        208
+      ],
+      "id": "6b8b6f59-3823-4989-8f45-e39acbdae740",
+      "name": "Stash Fundamentals (Single Item)"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Normalize sector strings into your Airtable single-select list\n// IMPORTANT: Works even when node is \"Run Once for All Items\" by returning one output per input item.\n\nfunction normalizeSector(raw) {\n  const s = (raw || \"\").trim();\n\n  const map = {\n    \"Basic Materials\": \"Materials\",\n    \"Materials\": \"Materials\",\n\n    \"Consumer Cyclical\": \"Consumer Discretionary\",\n    \"Consumer Defensive\": \"Consumer Staples\",\n\n    \"Technology\": \"Technology\",\n    \"Healthcare\": \"Healthcare\",\n    \"Industrials\": \"Industrials\",\n\n    \"Financial Services\": \"Financials\",\n    \"Financial\": \"Financials\",\n    \"Financials\": \"Financials\",\n\n    \"Communication Services\": \"Communication Services\",\n    \"Communication\": \"Communication Services\",\n\n    \"Energy\": \"Energy\",\n    \"Real Estate\": \"Real Estate\",\n    \"Utilities\": \"Utilities\"\n  };\n\n  if (map[s]) return map[s];\n\n  // If blank, return null (safer than guessing)\n  if (!s) return null;\n\n  // Unknown sector -> null so Airtable doesn't reject the single-select\n  return null;\n}\n\nconst items = $input.all();\n\nreturn items.map((item) => {\n  const out = { ...(item.json || {}) };\n  const normalized = normalizeSector(out.sector);\n\n  out.sectorRaw = out.sector ?? null;\n  out.sectorNormalized = normalized;\n\n  return { json: out };\n});\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        6528,
+        672
+      ],
+      "id": "6055d7d8-2d7f-4345-8410-f5d76e5f51a8",
+      "name": "Normalize Sector"
+    },
+    {
+      "parameters": {
+        "jsCode": "/**\n * Make Single Item (Gate)\n * Purpose: stop downstream nodes (HTTP screener) running once per incoming Airtable record.\n * This node always outputs exactly ONE item.\n */\nreturn [{\n  json: {\n    ok: true,\n    runStartedIso: $now.toISO(),\n  }\n}];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        6304,
+        208
+      ],
+      "id": "15dd4b3a-0181-4cb9-abf0-20dd5b424534",
+      "name": "Make Single Item (Gate)"
+    },
+    {
+      "parameters": {
+        "jsCode": "/**\n * Generate Sector ETF List\n * Outputs one item per sector ETF for the HTTP node to fetch\n */\n\nconst sectorETFs = [\n  { sector: \"Technology\", etf: \"XLK\" },\n  { sector: \"Healthcare\", etf: \"XLV\" },\n  { sector: \"Consumer Discretionary\", etf: \"XLY\" },\n  { sector: \"Consumer Staples\", etf: \"XLP\" },\n  { sector: \"Industrials\", etf: \"XLI\" },\n  { sector: \"Financials\", etf: \"XLF\" },\n  { sector: \"Communication Services\", etf: \"XLC\" },\n  { sector: \"Energy\", etf: \"XLE\" },\n  { sector: \"Materials\", etf: \"XLB\" },\n  { sector: \"Real Estate\", etf: \"XLRE\" },\n  { sector: \"Utilities\", etf: \"XLU\" }\n];\n\nreturn sectorETFs.map(s => ({ json: s }));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        6080,
+        432
+      ],
+      "id": "bbd0941e-a34b-4ee0-b753-a78bf0fd4626",
+      "name": "Generate Sector ETF List"
+    },
+    {
+      "parameters": {
+        "url": "=https://financialmodelingprep.com/stable/historical-price-eod/full?symbol={{ $json.etf }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpQueryAuth",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        6304,
+        432
+      ],
+      "id": "8b4faca8-ea15-4cd3-a0a7-445bc5da8207",
+      "name": "Fetch Sector ETF History",
+      "credentials": {
+        "httpQueryAuth": {
+          "id": "JRjtKK0SXO5rFLTD",
+          "name": "Financial Modeling Prep API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "/**\n * Build Sector Maps\n * Aggregates all sector ETF history into sectorMaps for later RS calculation\n * Stores under multiple sector name variants for compatibility\n */\n\nfunction safeNum(x) {\n  const n = Number(x);\n  return Number.isFinite(n) ? n : null;\n}\n\nfunction normalizeDateKey(d) {\n  if (!d) return null;\n  return String(d).slice(0, 10);\n}\n\n// ETF → Sector (primary name)\nconst etfToSector = {\n  \"XLK\": \"Technology\",\n  \"XLV\": \"Healthcare\",\n  \"XLY\": \"Consumer Discretionary\",\n  \"XLP\": \"Consumer Staples\",\n  \"XLI\": \"Industrials\",\n  \"XLF\": \"Financials\",\n  \"XLC\": \"Communication Services\",\n  \"XLE\": \"Energy\",\n  \"XLB\": \"Materials\",\n  \"XLRE\": \"Real Estate\",\n  \"XLU\": \"Utilities\"\n};\n\n// Sector aliases (FMP uses different names)\nconst sectorAliases = {\n  \"Materials\": [\"Basic Materials\"],\n  \"Consumer Discretionary\": [\"Consumer Cyclical\"],\n  \"Consumer Staples\": [\"Consumer Defensive\"],\n  \"Financials\": [\"Financial Services\", \"Financial\"],\n  \"Communication Services\": [\"Communication\"]\n};\n\nconst store = $getWorkflowStaticData(\"global\");\nstore.trendscout = store.trendscout || {};\nstore.trendscout.sectorMaps = store.trendscout.sectorMaps || {};\n\nconst inputItems = $input.all();\n\n// Group rows by ETF symbol\nconst etfGroups = {};\n\nfor (const item of inputItems) {\n  const row = item.json || {};\n  const etfSymbol = row.symbol || null;\n  if (!etfSymbol) continue;\n  \n  if (!etfGroups[etfSymbol]) {\n    etfGroups[etfSymbol] = [];\n  }\n  etfGroups[etfSymbol].push(row);\n}\n\n// Build sector maps from grouped ETF data\nfor (const [etfSymbol, rows] of Object.entries(etfGroups)) {\n  const sector = etfToSector[etfSymbol];\n  if (!sector) continue;\n  \n  const sectorMap = {};\n  for (const r of rows) {\n    const dk = normalizeDateKey(r?.date);\n    const v = safeNum(r.close) ?? safeNum(r.price) ?? null;\n    if (dk && v !== null) {\n      sectorMap[dk] = v;\n    }\n  }\n  \n  // Store under primary name\n  store.trendscout.sectorMaps[sector] = sectorMap;\n  \n  // Store under aliases too\n  const aliases = sectorAliases[sector] || [];\n  for (const alias of aliases) {\n    store.trendscout.sectorMaps[alias] = sectorMap;\n  }\n}\n\nconst sectorsLoaded = Object.keys(store.trendscout.sectorMaps);\n\nreturn [{\n  json: {\n    ok: true,\n    sectorsLoaded: sectorsLoaded,\n    count: sectorsLoaded.length\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        6528,
+        432
+      ],
+      "id": "7cf49192-6083-4324-9df0-8b2225cd57c4",
+      "name": "Build Sector Maps"
+    },
+    {
+      "parameters": {
+        "amount": 2
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        6528,
+        896
+      ],
+      "id": "1f7804fb-b887-4c51-b6b4-6d06918c51b8",
+      "name": "Wait",
+      "webhookId": "f6100abd-eb19-4b85-9edb-b642847eead1"
+    },
+    {
+      "parameters": {
+        "content": "# 🔭 Weekly Stock Scout\n\n**PURPOSE:** Scans ~3,000 US stocks weekly to find the best breakout candidates. Populates the Watchlist table in Airtable.\n\n## Schedule\n- Every Sunday at 8pm NZT (before US Monday open)\n\n## What It Does\n1. Marks all existing watchlist stocks as Inactive\n2. Fetches stock screener data from FMP API\n3. Filters by fundamentals (market cap, volume, price)\n4. Fetches 6 months of price history for each stock\n5. Computes Relative Strength (RS), ATR, moving averages\n6. Filters for trend alignment (price > 20 EMA > 50 SMA)\n7. Ranks by RS percentile and upserts to Watchlist\n8. Sends a Telegram summary of how many stocks made the cut\n\n## Key Concepts\n- **RS Percentile**: How strong a stock is relative to all ~3,000 stocks (higher = better)\n- **ATR**: Average True Range — measures daily volatility in dollars\n- **Sector ETF**: Used for relative sector strength comparison\n- **Contraction Score**: Measures how tight price is coiling (lower ATR = more contraction)\n\n## Do's and Don'ts\n✅ DO let this run automatically every Sunday\n✅ DO check the Telegram summary to see how many stocks qualified\n❌ DON'T run mid-week (wastes API calls, data won't be meaningful)\n❌ DON'T modify the RS percentile calculation\n❌ DON'T change the batch size in Loop Over Items\n\n## Troubleshooting\n- **No stocks found?** Market may be in a correction. Check Market Regime.\n- **API errors?** Check FMP API quota (250 calls/day on free tier)\n- **Timeout?** Normal for large scans. May take 10-15 minutes.",
+        "height": 926,
+        "width": 948,
+        "color": 4
+      },
+      "id": "27eec718-9f9d-4edb-9946-3a5fccdcb783",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        4528,
+        64
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks"
+            }
+          ]
+        }
+      },
+      "name": "Sunday Midnight NZT Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        5632,
+        112
+      ],
+      "timezone": "Pacific/Auckland",
+      "id": "3955fe41-2f15-40d6-871a-ef9609539a46"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "List All Watchlist Records": {
+      "main": [
+        [
+          {
+            "node": "Mark Existing Inactive",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Stock Screener": {
+      "main": [
+        [
+          {
+            "node": "Filter Fundamentals",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter Fundamentals": {
+      "main": [
+        [
+          {
+            "node": "Stash Fundamentals (Single Item)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [
+          {
+            "node": "Finalize RS Percentiles",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Fetch Price History",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Price History": {
+      "main": [
+        [
+          {
+            "node": "Compute Metrics + Store",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark Existing Inactive": {
+      "main": [
+        [
+          {
+            "node": "Make Single Item (Gate)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Init Run Store + Config": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter Pass: Trend + RS": {
+      "main": [
+        [
+          {
+            "node": "Normalize Sector",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upsert Watchlist": {
+      "main": [
+        [
+          {
+            "node": "Build Telegram Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Telegram Summary": {
+      "main": [
+        [
+          {
+            "node": "Send Telegram Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Benchmark History": {
+      "main": [
+        [
+          {
+            "node": "Generate Sector ETF List",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Compute Metrics + Store": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Finalize RS Percentiles": {
+      "main": [
+        [
+          {
+            "node": "Filter Pass: Trend + RS",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stash Fundamentals (Single Item)": {
+      "main": [
+        [
+          {
+            "node": "Fetch Benchmark History",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Sector": {
+      "main": [
+        [
+          {
+            "node": "Upsert Watchlist",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Make Single Item (Gate)": {
+      "main": [
+        [
+          {
+            "node": "Fetch Stock Screener",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Sector ETF List": {
+      "main": [
+        [
+          {
+            "node": "Fetch Sector ETF History",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Sector ETF History": {
+      "main": [
+        [
+          {
+            "node": "Build Sector Maps",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Sector Maps": {
+      "main": [
+        [
+          {
+            "node": "Init Run Store + Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Config": {
+      "main": [
+        []
+      ]
+    },
+    "Sunday Midnight NZT Trigger": {
+      "main": [
+        [
+          {
+            "node": "List All Watchlist Records",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false,
+    "timeSavedMode": "fixed",
+    "timezone": "Pacific/Auckland",
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "233ba63b-4690-4f03-932f-12243e4f8724",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "05f57f702bee254b8f5f698f949396755ac336fccc337f2bb686ffe871b140e6"
+  },
+  "id": "5ISBSDGJ_I1fN1XDYowqt",
+  "tags": [
+    {
+      "updatedAt": "2026-02-05T22:57:39.937Z",
+      "createdAt": "2026-02-05T22:57:39.937Z",
+      "id": "zp6wCahVdhDciKtK",
+      "name": "Stocks"
+    }
+  ]
+}

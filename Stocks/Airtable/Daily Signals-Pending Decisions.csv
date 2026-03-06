@@ -1,0 +1,3 @@
+﻿Signal ID,Date,Time,Ticker,Company Name,Signal Type,Action,RS Rating,Volume vs Avg,Strength Score,System,Entry Price,Stop Loss,Stop Loss %,Position Size (Shares),Sector,Reason,Market Condition,Risk ($),ATR,Monitoring Start Date,Age (Calendar Days),Distance To Stop %,Change From Yesterday %,Price History
+20260227-NXT-BUY,2026-02-26,09:30 am,NXT,Nextpower Inc.,BUY,,93,64%,5,System 2 (55-day),,,,,Technology,"No breakout — 21.1% to 20D, 21.1% to 55D",🟢 GREENLIGHT,,8.1,,1,0.00,0.00,No history available
+20260226-NXT-BUY,2026-02-25,12:45 pm,NXT,Nextpower Inc.,BUY,,93,64%,5,System 2 (55-day),$160.02,$149.69,6.5%,15362,Technology,"No breakout — 12.9% to 20D, 12.9% to 55D",🟢 GREENLIGHT,$1000.00,8.1,,2,0.00,0.00,No history available

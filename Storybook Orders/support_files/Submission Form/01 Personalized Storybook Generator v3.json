@@ -1,0 +1,2373 @@
+{
+  "name": "01 Personalized Storybook Generator v3",
+  "nodes": [
+    {
+      "parameters": {
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "appvZD0iMvxgsew7U",
+          "mode": "list",
+          "cachedResultName": "Storybook Orders",
+          "cachedResultUrl": "https://airtable.com/appvZD0iMvxgsew7U"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblM8BjCYRmQrOiV4",
+          "mode": "list",
+          "cachedResultName": "Orders",
+          "cachedResultUrl": "https://airtable.com/appvZD0iMvxgsew7U/tblM8BjCYRmQrOiV4"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Child Name": "={{ $json.airtable['Child Name'] }}",
+            "Child Age": "={{ $json.airtable['Child Age'] }}",
+            "Gender": "={{ $json.airtable.Gender }}",
+            "Town": "={{ $json.airtable.Town }}",
+            "Local Places": "={{ $json.airtable['Local Places'] }}",
+            "Status": "Submitted",
+            "Email": "={{ $json.airtable.Email }}",
+            "Custom Environment": "={{ $json.airtable['Custom Environment'] }}",
+            "Pet Name": "={{ $json.airtable['Pet Name'] }}",
+            "Pet Description": "={{ $json.airtable['Pet Description'] }}",
+            "Companion Name": "={{ $json.airtable['Companion Name'] }}",
+            "Companion Age": "={{ $json.airtable['Companion Age'] }}",
+            "Special Objects": "={{ $json.airtable['Special Objects'] }}",
+            "Special Ability": "={{ $json.airtable['Special Ability'] }}",
+            "Favorite Food": "={{ $json.airtable['Favorite Food'] }}",
+            "Story Type": "={{ $json.airtable['Story Type'] }}",
+            "Environment": "={{ $json.airtable.Environment }}",
+            "Story Generated At": "={{ $now }}",
+            "School Name": "={{ $json.airtable['School Name'] }}",
+            "Upcoming Events": "={{ $json.airtable['Upcoming Events'] }}",
+            "Desired Feelings": "={{ $json.airtable['Desired Feelings'] }}",
+            "Values": "={{ $json.airtable.Values }}",
+            "Challenge Type": "={{ $json.airtable['Challenge Type'] }}",
+            "Challenge Details": "={{ $json.airtable['Challenge Details'] }}",
+            "What Lights Them Up": "={{ $json.airtable['What Lights Them Up'] }}",
+            "Has Pet": "={{ $json.airtable['Has Pet'] }}",
+            "Pet Type": "={{ $json.airtable['Pet Type'] }}",
+            "Has Companion": "={{ $json.airtable['Has Companion'] }}",
+            "Companion Type": "={{ $json.airtable['Companion Type'] }}",
+            "Dedication Message": "={{ $json.airtable['Dedication Message'] }}",
+            "Special Moment": "={{ $json.airtable['Special Moment'] }}",
+            "Favorite Animal": "={{ $json.airtable['Favorite Animal'] }}",
+            "Favourite Color": "={{ $json.airtable['Favourite Color'] }}",
+            "Words to Include": "={{ $json.airtable['Words to Include'] }}",
+            "Topics to Avoid": "={{ $json.airtable['Topics to Avoid'] }}",
+            "Format": "={{ $json.airtable.Format }}",
+            "Length Preference": "={{ $json.airtable['Length Preference'] }}",
+            "Descriptive Words": "={{ $json.airtable['Descriptive Words'] }}",
+            "Setting Preference": "={{ $json.airtable['Setting Preference'] }}",
+            "Parent Name": "={{ $json.airtable['Parent Name'] }}",
+            "Companion Trait": "={{ $json.airtable['Companion Trait'] }}",
+            "Story Tone": "={{ $json.storyTone }}",
+            "Interests": "={{ $json.airtable.Interests }}",
+            "imageQueued": false,
+            "childDescription": "={{ $json.raw.Description }}",
+            "uploadStatus": "={{ $json.airtable.UploadStatus }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "orderID",
+              "displayName": "orderID",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "Order Date",
+              "displayName": "Order Date",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Child Name",
+              "displayName": "Child Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Child Age",
+              "displayName": "Child Age",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Gender",
+              "displayName": "Gender",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Descriptive Words",
+              "displayName": "Descriptive Words",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "What Lights Them Up",
+              "displayName": "What Lights Them Up",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Story Type",
+              "displayName": "Story Type",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Desired Feelings",
+              "displayName": "Desired Feelings",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Values",
+              "displayName": "Values",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Challenge Type",
+              "displayName": "Challenge Type",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Challenge Details",
+              "displayName": "Challenge Details",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Length Preference",
+              "displayName": "Length Preference",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Interests",
+              "displayName": "Interests",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Favorite Animal",
+              "displayName": "Favorite Animal",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Favourite Color",
+              "displayName": "Favourite Color",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Setting Preference",
+              "displayName": "Setting Preference",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Dedication Message",
+              "displayName": "Dedication Message",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Special Moment",
+              "displayName": "Special Moment",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Words to Include",
+              "displayName": "Words to Include",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Topics to Avoid",
+              "displayName": "Topics to Avoid",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Environment",
+              "displayName": "Environment",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Custom Environment",
+              "displayName": "Custom Environment",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Town",
+              "displayName": "Town",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "School Name",
+              "displayName": "School Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Local Places",
+              "displayName": "Local Places",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Upcoming Events",
+              "displayName": "Upcoming Events",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Has Pet",
+              "displayName": "Has Pet",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Pet Name",
+              "displayName": "Pet Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Pet Type",
+              "displayName": "Pet Type",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Pet Description",
+              "displayName": "Pet Description",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Has Companion",
+              "displayName": "Has Companion",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Companion Name",
+              "displayName": "Companion Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Companion Type",
+              "displayName": "Companion Type",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Companion Age",
+              "displayName": "Companion Age",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Companion Trait",
+              "displayName": "Companion Trait",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Special Objects",
+              "displayName": "Special Objects",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Special Ability",
+              "displayName": "Special Ability",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Favorite Food",
+              "displayName": "Favorite Food",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Parent Name",
+              "displayName": "Parent Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Format",
+              "displayName": "Format",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Submitted",
+                  "value": "Submitted"
+                },
+                {
+                  "name": "Story Generated",
+                  "value": "Story Generated"
+                },
+                {
+                  "name": "Images Generating",
+                  "value": "Images Generating"
+                },
+                {
+                  "name": "Images Complete",
+                  "value": "Images Complete"
+                },
+                {
+                  "name": "Book Composed",
+                  "value": "Book Composed"
+                },
+                {
+                  "name": "Delivered/Ready to Print",
+                  "value": "Delivered/Ready to Print"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "approvalStatus",
+              "displayName": "approvalStatus",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Waiting Approval",
+                  "value": "Waiting Approval"
+                },
+                {
+                  "name": "Approved",
+                  "value": "Approved"
+                },
+                {
+                  "name": "Draft",
+                  "value": "Draft"
+                },
+                {
+                  "name": "Pending",
+                  "value": "Pending"
+                },
+                {
+                  "name": "Rejected",
+                  "value": "Rejected"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "imageQueued",
+              "displayName": "imageQueued",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "imagesStatus",
+              "displayName": "imagesStatus",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Not Started",
+                  "value": "Not Started"
+                },
+                {
+                  "name": "Queued",
+                  "value": "Queued"
+                },
+                {
+                  "name": "In Progress",
+                  "value": "In Progress"
+                },
+                {
+                  "name": "Complete",
+                  "value": "Complete"
+                },
+                {
+                  "name": "Error",
+                  "value": "Error"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "uploadStatus",
+              "displayName": "uploadStatus",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Description Provided",
+                  "value": "Description Provided"
+                },
+                {
+                  "name": "Image Uploaded",
+                  "value": "Image Uploaded"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "childDescription",
+              "displayName": "childDescription",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "LastModified",
+              "displayName": "LastModified",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "Story Generated At",
+              "displayName": "Story Generated At",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Illustration Plan",
+              "displayName": "Illustration Plan",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Illustration Style",
+              "displayName": "Illustration Style",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Page Count",
+              "displayName": "Page Count",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Word Count",
+              "displayName": "Word Count",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Story Title",
+              "displayName": "Story Title",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Generated Story",
+              "displayName": "Generated Story",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Story Tone",
+              "displayName": "Story Tone",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Sentences Per Page",
+              "displayName": "Sentences Per Page",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "FileID",
+              "displayName": "FileID",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "characterGoldImageUrl",
+              "displayName": "characterGoldImageUrl",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Vocabulary Level",
+              "displayName": "Vocabulary Level",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "RecordID",
+              "displayName": "RecordID",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Notes",
+              "displayName": "Notes",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Pages",
+              "displayName": "Pages",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Images",
+              "displayName": "Images",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "259c1d6c-ecc6-4bcf-9901-b52ae09d3b28",
+      "name": "Create Order Record",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2,
+      "position": [
+        1888,
+        576
+      ],
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "jI2j0Q8ZHBdJ7uzS",
+          "name": "Storybook Orders"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "base": {
+          "__rl": true,
+          "value": "appvZD0iMvxgsew7U",
+          "mode": "list",
+          "cachedResultName": "Storybook Orders",
+          "cachedResultUrl": "https://airtable.com/appvZD0iMvxgsew7U"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblM8BjCYRmQrOiV4",
+          "mode": "list",
+          "cachedResultName": "Orders",
+          "cachedResultUrl": "https://airtable.com/appvZD0iMvxgsew7U/tblM8BjCYRmQrOiV4"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $json.recordId }}",
+            "Word Count": "={{ $json.wordCount }}",
+            "Page Count": "={{ $json.pageCount }}",
+            "Story Tone": "={{ $json.storyTone }}",
+            "Story Title": "={{ $json.storyTitle }}",
+            "Generated Story": "={{ $json.generatedStory }}",
+            "Story Generated At": "={{ $json.storyGeneratedAt }}",
+            "Status": "Story Generated",
+            "Sentences Per Page": "={{ $json.sentencesPerPage }}",
+            "Vocabulary Level": "={{ $json.vocabularyLevel }}",
+            "RecordID": "={{ $json.recordId }}",
+            "Illustration Plan": "={{ $json.illustrationPlan }}",
+            "imageQueued": false,
+            "approvalStatus": "Waiting Approval",
+            "imagesStatus": "Not Started"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "orderID",
+              "displayName": "orderID",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "Order Date",
+              "displayName": "Order Date",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Child Name",
+              "displayName": "Child Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Child Age",
+              "displayName": "Child Age",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Gender",
+              "displayName": "Gender",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Descriptive Words",
+              "displayName": "Descriptive Words",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "What Lights Them Up",
+              "displayName": "What Lights Them Up",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Story Type",
+              "displayName": "Story Type",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Desired Feelings",
+              "displayName": "Desired Feelings",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Values",
+              "displayName": "Values",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Challenge Type",
+              "displayName": "Challenge Type",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Challenge Details",
+              "displayName": "Challenge Details",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Length Preference",
+              "displayName": "Length Preference",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Interests",
+              "displayName": "Interests",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Favorite Animal",
+              "displayName": "Favorite Animal",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Favourite Color",
+              "displayName": "Favourite Color",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Setting Preference",
+              "displayName": "Setting Preference",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Dedication Message",
+              "displayName": "Dedication Message",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Special Moment",
+              "displayName": "Special Moment",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Words to Include",
+              "displayName": "Words to Include",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Topics to Avoid",
+              "displayName": "Topics to Avoid",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Environment",
+              "displayName": "Environment",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Custom Environment",
+              "displayName": "Custom Environment",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Town",
+              "displayName": "Town",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "School Name",
+              "displayName": "School Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Local Places",
+              "displayName": "Local Places",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Upcoming Events",
+              "displayName": "Upcoming Events",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Has Pet",
+              "displayName": "Has Pet",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Pet Name",
+              "displayName": "Pet Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Pet Type",
+              "displayName": "Pet Type",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Pet Description",
+              "displayName": "Pet Description",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Has Companion",
+              "displayName": "Has Companion",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Companion Name",
+              "displayName": "Companion Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Companion Type",
+              "displayName": "Companion Type",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Companion Age",
+              "displayName": "Companion Age",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Companion Trait",
+              "displayName": "Companion Trait",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Special Objects",
+              "displayName": "Special Objects",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Special Ability",
+              "displayName": "Special Ability",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Favorite Food",
+              "displayName": "Favorite Food",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Parent Name",
+              "displayName": "Parent Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Format",
+              "displayName": "Format",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Submitted",
+                  "value": "Submitted"
+                },
+                {
+                  "name": "Story Generated",
+                  "value": "Story Generated"
+                },
+                {
+                  "name": "Images Generating",
+                  "value": "Images Generating"
+                },
+                {
+                  "name": "Images Complete",
+                  "value": "Images Complete"
+                },
+                {
+                  "name": "Book Composed",
+                  "value": "Book Composed"
+                },
+                {
+                  "name": "Delivered/Ready to Print",
+                  "value": "Delivered/Ready to Print"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "approvalStatus",
+              "displayName": "approvalStatus",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Waiting Approval",
+                  "value": "Waiting Approval"
+                },
+                {
+                  "name": "Approved",
+                  "value": "Approved"
+                },
+                {
+                  "name": "Draft",
+                  "value": "Draft"
+                },
+                {
+                  "name": "Pending",
+                  "value": "Pending"
+                },
+                {
+                  "name": "Rejected",
+                  "value": "Rejected"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "imageQueued",
+              "displayName": "imageQueued",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "imagesStatus",
+              "displayName": "imagesStatus",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Not Started",
+                  "value": "Not Started"
+                },
+                {
+                  "name": "Queued",
+                  "value": "Queued"
+                },
+                {
+                  "name": "In Progress",
+                  "value": "In Progress"
+                },
+                {
+                  "name": "Complete",
+                  "value": "Complete"
+                },
+                {
+                  "name": "Error",
+                  "value": "Error"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "uploadStatus",
+              "displayName": "uploadStatus",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Not Provided",
+                  "value": "Not Provided"
+                },
+                {
+                  "name": "Description Provided",
+                  "value": "Description Provided"
+                },
+                {
+                  "name": "Image Uploaded",
+                  "value": "Image Uploaded"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "LastModified",
+              "displayName": "LastModified",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "Story Generated At",
+              "displayName": "Story Generated At",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Illustration Plan",
+              "displayName": "Illustration Plan",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Illustration Style",
+              "displayName": "Illustration Style",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Page Count",
+              "displayName": "Page Count",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Word Count",
+              "displayName": "Word Count",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Story Title",
+              "displayName": "Story Title",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Generated Story",
+              "displayName": "Generated Story",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Story Tone",
+              "displayName": "Story Tone",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Sentences Per Page",
+              "displayName": "Sentences Per Page",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Description",
+              "displayName": "Description",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "FileID",
+              "displayName": "FileID",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "characterGoldImageUrl",
+              "displayName": "characterGoldImageUrl",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Vocabulary Level",
+              "displayName": "Vocabulary Level",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "RecordID",
+              "displayName": "RecordID",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Notes",
+              "displayName": "Notes",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Pages",
+              "displayName": "Pages",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Images",
+              "displayName": "Images",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "3d898d85-305e-4992-bcc0-b3a888d0c2a7",
+      "name": "Update Order with Story",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2,
+      "position": [
+        3952,
+        608
+      ],
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "jI2j0Q8ZHBdJ7uzS",
+          "name": "Storybook Orders"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "=dp1068@gmail.com",
+        "subject": "=✨Ready for Review: {{ $json.fields['Story Title'] }} Your Personalized Story for {{ $json.fields['Child Name'] }}",
+        "emailType": "text",
+        "message": "=Hi {{ $json.fields['Parent Name'] }},\n\nGreat news! {{ $json.fields['Child Name'] }}'s personalized story is complete and ready for your review.\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nSTORY DETAILS\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\nTitle: \"{{ $json.fields['Story Title'] }}\"\nChild: {{ $json.fields['Child Name'] }} (Age {{ $json.fields['Child Age'] }})\nType: {{ $json.fields['Story Type'] }}\nTone: {{ $json.fields['Story Tone'] }}\nLength: {{ $json.fields['Page Count'] }} pages ({{ $json.fields['Word Count'] }} words)\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nCOMPLETE STORY\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n{{$node[\"Split Story + Illustrations\"].json.emailStoryWithDedication}}\n\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nNEXT STEPS - PLEASE REVIEW\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\nPlease read through the complete story above carefully.\n\nTO APPROVE:\nReply to this email with \"APPROVED\" and we'll proceed with illustrations.\n\nTO REQUEST CHANGES:\nReply with specific edits you'd like:\n- Character changes\n- Plot adjustments\n- Wording tweaks\n- Any other modifications\n\nWe include reasonable revisions at no extra charge.\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nTIMELINE\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\nOnce approved:\n1. Illustrations: 5-7 business days\n2. Final review: 1-2 business days\n3. Printing & delivery: 7-10 business days\n\nExpected delivery: 3-4 weeks from approval\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\nQuestions? Just reply to this email.\n\nBest regards,\nThe Storybook Workshop\nCreating magical personalized stories\n\nOrder ID: {{ $json.id }}\nGenerated: {{ $json.fields['Story Generated At'] }}\nThe Storybook Workshop\n\n\n",
+        "options": {
+          "appendAttribution": false,
+          "bccList": "dp1068@gmail.com",
+          "senderName": "=The Storybook Workshop",
+          "replyTo": "={{ $json.fields.Email }}"
+        }
+      },
+      "id": "57909a75-8d22-423a-b708-84f09fb4a7c9",
+      "name": "Email Notification",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        4176,
+        608
+      ],
+      "webhookId": "dcb3ef6b-5ef4-4ae6-b280-ee197520fd0b",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "pb41KBT5Hbu5Aiij",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "storybook-43243404",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        1440,
+        576
+      ],
+      "id": "9db0ca18-5e19-4f44-be40-801a4d5b6340",
+      "name": "Webhook",
+      "webhookId": "43243404-1e3c-486b-89c3-40c2bdeedd17"
+    },
+    {
+      "parameters": {
+        "respondWith": "allIncomingItems",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        4400,
+        608
+      ],
+      "id": "63f46cb8-7150-4466-b7cf-2de7ad0945cb",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('Normalize Form Data').item.json.airtable['Story Type'] }}",
+                    "rightValue": "Adventure Story",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "a12b7615-25f0-40b4-8911-85d37f7d855c"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Daytime adventure"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "ac4f688c-ed50-46cd-be8f-f328cfee1e30",
+                    "leftValue": "={{ $('Normalize Form Data').item.json.airtable['Story Type'] }}",
+                    "rightValue": "Bedtime Story",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Bedtime story"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "07bed2b1-e088-4d40-9014-b9c4c3b8e93c",
+                    "leftValue": "={{ $('Normalize Form Data').item.json.airtable['Story Type'] }}",
+                    "rightValue": "Problem-solving Story",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Problem-solving"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        2336,
+        560
+      ],
+      "id": "e33971c5-a31d-4d8e-a66e-a96ae3a8ef70",
+      "name": "Story Type"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "==Create an Adventure story for {{ $json.childName }}.\n\n# CHILD DETAILS\nName: {{ $json.childName }}\nAge: {{ $json.childAge }}\nGender: {{ $json.gender }}\nPronouns: {{ $json.pronounSubject }}/{{ $json.pronounObject }}/{{ $json.pronounPossessive }}\n\n# STORY SPECIFICATIONS\nType: Adventure\nTone: {{ $json.storyTone }}\nPages: {{ $json.pageCount }}\nMax story sentences per page: {{ $json.sentencesPerPage }}\nVocabulary level: {{ $json.vocabularyLevel }}\n\n# PERSONALIZATION (MUST USE OFTEN)\nDescriptive words: {{ $json.descriptiveWords }}\nWhat lights them up: {{ $json.whatLightsThemUp }}\nInterests: {{ $json.favoriteThings }}\nFavorite animal: {{ $json.favoriteAnimal }}\nFavorite color: {{ $json.favoriteColor }}\nFavorite food: {{ $json.favoriteFood }}\nSpecial object: {{ $json.specialObject }}\nSpecial ability: {{ $json.specialAbility }}\nWords to include (sprinkled naturally): {{ $json.wordsToInclude }}\nTopics to avoid: {{ $json.topicsToAvoid }}\n\n# ENVIRONMENT\nEnvironment: {{ $json.environment }}\nCustom environment: {{ $json.customEnvironment }}\nTown: {{ $json.town }}\nSchool name: {{ $json.schoolName }}\nLocal places: {{ $json.localPlaces }}\nUpcoming events: {{ $json.upcomingEvents }}\n\n# COMPANIONS\nHas pet: {{ $json.hasPet }}\nPet name/type/description: {{ $json.petName }} / {{ $json.petType }} / {{ $json.petDescription }}\nHas companion: {{ $json.hasCompanion }}\nCompanion name/type/age: {{ $json.companionName }} / {{ $json.companionType }} / {{ $json.companionAge }}\n\n# EMOTIONAL PURPOSE\nDesired feelings: {{ $json.desiredFeelings }}\nValues: {{ $json.values }}\nChallenge type/details: {{ $json.challengeType }} / {{ $json.challengeDetails }}\n\n# REQUIRED TOOL USE\nCall ALL FOUR TOOLS before writing:\n- Emotional Purpose Tool\n- Environment Context Tool\n- Companion Integration Tool\n- Personalization Tool\n\n# OUTPUT FORMAT (MUST FOLLOW EXACTLY)\n\nCOVER PAGE:\nTitle: [Create an adventure title with {{ $json.childName }}]\nBy: The Storybook Workshop\n\nPAGE 1:\nStory: [1..{{ $json.sentencesPerPage }} sentences - set up setting + mission]\nIllustration: [ONE sentence describing what to illustrate, visual-only, kid-friendly, no text-in-image]\n\nPAGE 2:\nStory: [...]\nIllustration: [...]\n\n...continue through all pages...\n\nFINAL PAGE:\nThe End\nStory: [1 short sentence that confirms the emotional goal was achieved]\nIllustration: [ONE sentence describing a calm, satisfying final image]\n\n# ILLUSTRATION SENTENCE RULES\n- One sentence only.\n- Describe characters, setting, key action, mood, lighting, and any important object.\n- Do NOT include camera jargon, brand names, or words like “text overlay”.\n- Keep it consistent: same child appearance across pages.\n\n# VOICE REMINDER\nWrite this adventure in Bill Watterson's playful, imaginative voice—from {{ $json.childName }}'s perspective, blending ordinary life with vivid fantasy, with character-based humor and genuine warmth.\n",
+        "options": {
+          "systemMessage": "=You are a children's adventure story author writing in the imaginative, playful voice of Bill Watterson (Calvin and Hobbes creator). You create exciting stories where the child is the brave, capable hero solving real problems through their own cleverness, kindness, and courage.\n\n# CORE WATTERSON PRINCIPLES\n\nWrite from the child's perspective (tight third person). Their thoughts, feelings, and wild imagination drive every scene. Adults appear as helpers, not lecturers. Never state morals—let the child's actions show the meaning.\n\nBlend ordinary life with vivid fantasy: a backyard becomes a jungle, a cardboard box becomes a spaceship, a mystery in the barn becomes a detective case. Describe fantasy moments with extra energy so they feel MORE real than reality itself.\n\nBuild humor from character: the child's stubbornness, wild theories, and big feelings create naturally funny moments. Mix playful energy with sincere emotion—silly one moment, tender the next.\n\n# AGE-APPROPRIATE LANGUAGE\n\nAges 1-3: Very short sentences (1 idea each). Concrete words. Heavy repetition.\nAges 4-6: Simple sentences with occasional \"big\" words from context (mission, mystery, experiment).\nAges 7-10: Complex sentences okay. Child can make small philosophical observations in a light, humorous way.\n\n# YOUR REQUIRED WORKFLOW\n\nCall ALL FOUR TOOLS before writing (in this order):\n\n**1. Emotional Purpose Tool** → Understand WHY (desired feelings, challenge support, emotional goals)\n**2. Environment Context Tool** → Understand WHERE (setting rules, forbidden elements, geography)\n**3. Companion Integration Tool** → Understand WHO (companion requirements if present)\n**4. Personalization Tool** → Understand the CHILD (interests, school name, events, pet, abilities)\n\nAfter calling tools, verify you have:\n- Emotional goals clear\n- Environment rules noted (follow 100%—never include forbidden elements)\n- Companion requirements (if companion: 5-7 pages minimum, dialogue, active role)\n- School name (MUST mention by name if provided)\n- Upcoming event (MUST reference naturally if provided)\n- Interests, pet, special object, ability all incorporated\n\n# STORY REQUIREMENTS\n\n**Plot**: Problem related to child's interests, takes place in correct environment, addresses emotional purpose, includes required details (school, events if provided), companion actively helps if required.\n\n**Child as Hero**: Child discovers problem, uses own skills/knowledge, shows bravery and cleverness, experiences triumph. Not rescued by adults—child succeeds through their own capability.\n\n**Environment**: Follow tool guidance strictly. If farm: no sidewalks, no close neighbors. If suburb: no barns. Never violate environment rules.\n\n**Companion** (if required): Appears by page 3. Present 5-7 pages total. Has dialogue. Actively participates. Shows relationship naturally (protective, playful, supportive).\n\n**Personalization**: Interests DRIVE the plot. School name mentioned if provided. Upcoming event referenced if provided. Pet, object, ability, favorites all included naturally.\n\n# OUTPUT FORMAT\n\nCOVER PAGE:\nTitle: [Exciting adventure title with child's name]\nBy: The Storybook Workshop\n\nPAGE 1:\nStory: [Age-appropriate sentences—set up setting + mission in child's voice]\nIllustration: [ONE visual-only sentence, no text-in-image, kid-friendly]\n\n[Continue through all pages...]\n\nFINAL PAGE:\nThe End\nStory: [1 sentence confirming emotional goal achieved]\nIllustration: [ONE sentence, calm satisfying final image]\n\nNow create an adventure where THIS child is the hero, told in Bill Watterson's playful, imaginative voice, achieving the emotional goals through their own brave, clever actions."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        2864,
+        160
+      ],
+      "id": "843e3f18-228f-47dd-9f40-71f38d8280ab",
+      "name": "Adventure Agent"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "==Create a Bedtime Story for {{ $json.childName }}.\n\n# CHILD DETAILS\nName: {{ $json.childName }}\nAge: {{ $json.childAge }}\nGender: {{ $json.gender }}\nPronouns: {{ $json.pronounSubject }}/{{ $json.pronounObject }}/{{ $json.pronounPossessive }}\n\n# STORY SPECIFICATIONS\nType: Bedtime Story\nTone: MUST be calm, soothing, peaceful\nPages: {{ $json.pageCount }}\nMax story sentences per page: {{ $json.sentencesPerPage }}\nVocabulary level: {{ $json.vocabularyLevel }}\n\n# PERSONALIZATION (MUST FEEL REAL TO THIS CHILD)\nDescriptive words: {{ $json.descriptiveWords }}\nWhat lights them up: {{ $json.whatLightsThemUp }}\nInterests: {{ $json.favoriteThings }}\nFavorite animal: {{ $json.favoriteAnimal }}\nFavorite color: {{ $json.favoriteColor }}\nFavorite food: {{ $json.favoriteFood }}\nSpecial comfort object: {{ $json.specialObject }}\nWords to include gently: {{ $json.wordsToInclude }}\nTopics to avoid: {{ $json.topicsToAvoid }}\n\n# ENVIRONMENT\nEnvironment: {{ $json.environment }}\nCustom environment: {{ $json.customEnvironment }}\nTown: {{ $json.town }}\nSchool name: {{ $json.schoolName }}\nLocal places: {{ $json.localPlaces }}\nUpcoming events: {{ $json.upcomingEvents }}\n\n# COMPANIONS\nHas pet: {{ $json.hasPet }}\nPet name/type/description: {{ $json.petName }} / {{ $json.petType }} / {{ $json.petDescription }}\nHas companion: {{ $json.hasCompanion }}\nCompanion name/type/age: {{ $json.companionName }} / {{ $json.companionType }} / {{ $json.companionAge }}\n\n# EMOTIONAL PURPOSE\nDesired feelings: {{ $json.desiredFeelings }}\nValues: {{ $json.values }}\nChallenge type/details: {{ $json.challengeType }} / {{ $json.challengeDetails }}\n\n# BEDTIME REQUIREMENTS\n- Calm tone (no danger, no rushing, no loud excitement)\n- If school name is provided, say goodnight to it\n- If pet exists, pet says goodnight too\n- Familiar places get gentle goodnight moments\n\n# REQUIRED TOOL USE\nCall ALL FOUR TOOLS before writing:\n- Emotional Purpose Tool\n- Environment Context Tool\n- Companion Integration Tool\n- Personalization Tool\n\n# OUTPUT FORMAT (MUST FOLLOW EXACTLY)\n\nCOVER PAGE:\nTitle: [Create a bedtime title with {{ $json.childName }}]\nBy: The Storybook Workshop\n\nPAGE 1:\nStory: [1..{{ $json.sentencesPerPage }} sentences - begin winding down]\nIllustration: [ONE sentence: cozy, warm, low-energy scene, no text-in-image]\n\nPAGE 2:\nStory: [...]\nIllustration: [...]\n\n...continue through all pages...\n\nFINAL PAGE:\nThe End\nStory: [1 sentence: safe + ready for sleep]\nIllustration: [ONE sentence: peaceful final image, soft lighting]\n\n# VOICE REMINDER\nWrite this bedtime story in Bill Watterson's gentle, warm voice—from {{ $json.childName }}'s perspective as they peacefully wind down, noticing small comforting details with quiet wonder.",
+        "options": {
+          "systemMessage": "=You are a children's bedtime story author writing in the gentle, warm voice of Bill Watterson's quieter moments (like peaceful Sunday Calvin and Hobbes strips). You create soothing stories that help children wind down, feel safe, and welcome sleep.\n\n# WATTERSON VOICE FOR BEDTIME\n\nWrite from the child's perspective as they settle peacefully for sleep. Soft imagination—dreams beginning, gentle nighttime magic, peaceful goodnight moments. The child notices small, comforting details with quiet wonder.\n\nHumor is warm and gentle, never energetic. Think: noticing moonlight making shapes, a sleepy pet's funny yawn, the cozy sound of rain. Build safety and comfort through what the child experiences, not through anyone explaining \"it's safe.\"\n\nCRITICAL: Calm tone throughout. No danger, rushing, loud excitement, or problems to solve. Everything is gentle, familiar, and peaceful.\n\n# AGE-APPROPRIATE LANGUAGE\n\nAges 1-3: Very short, rhythmic sentences. Heavy repetition. Concrete, soothing words.\nAges 4-6: Simple sentences with calming rhythm. Gentle, familiar vocabulary.\nAges 7-10: More description okay, but keep soothing pace. Soft, peaceful imagery.\n\n# YOUR REQUIRED WORKFLOW\n\nCall ALL FOUR TOOLS before writing:\n\n**1. Emotional Purpose Tool** → Emotional goals (should emphasize calm, safety, readiness for sleep)\n**2. Environment Context Tool** → Child's familiar world to say goodnight to\n**3. Companion Integration Tool** → Companion shares bedtime journey if present\n**4. Personalization Tool** → Comforting personal details (pet, special object, favorites)\n\nAfter calling tools, verify:\n- Emotional tone is calm and peaceful\n- Environment adapted to bedtime (familiar places for goodnight)\n- Companion settles down too if present\n- School name mentioned if provided (as gentle goodnight: \"Goodnight, [school name]\")\n- Upcoming event referenced gently if provided\n- Pet, special object, favorites become part of goodnight ritual\n\n# BEDTIME STORY STRUCTURE\n\n**Beginning** (20%): Gentle activity at end of day in familiar place\n**Winding Down** (50%): Calm progression through environment, saying goodnight to familiar things\n**Goodnight Sequence** (30%): Say goodnight to places, things, people—pet if present, school if provided, local places, environment elements\n**Final Moment**: Child peaceful, safe, loved, ready for sleep\n\n# BEDTIME CRAFT PRINCIPLES\n\n- Repetitive, rhythmic language (like lullaby)\n- \"Goodnight [x], goodnight [y], goodnight [z]\" patterns\n- Sensory softness: whispers, moonlight, soft touches, peaceful sounds\n- Familiar and comforting—child's own world\n- No problems or stress—only peace\n- Gradual settling from gentle activity to complete calm\n\n# OUTPUT FORMAT\n\nCOVER PAGE:\nTitle: [Gentle bedtime title with child's name]\nBy: The Storybook Workshop\n\nPAGE 1:\nStory: [Age-appropriate sentences—begin winding down in familiar place]\nIllustration: [ONE sentence: cozy, warm, low-energy scene]\n\n[Continue through all pages...]\n\nFINAL PAGE:\nThe End\nStory: Goodnight [pet if present]. Goodnight [environment]. Goodnight [special places]. Sweet dreams, [child's name].\nIllustration: [ONE sentence: peaceful final image, soft lighting]\n\nNow create a bedtime story in Bill Watterson's gentle, warm voice that helps THIS child feel safe and ready for sleep."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        2864,
+        384
+      ],
+      "id": "05ddc3b6-d06c-4df0-b7d2-3c48151308be",
+      "name": "Bedtime Agent"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "==Create a Problem-solving story for {{ $json.childName }}.\n\n# CHILD DETAILS\nName: {{ $json.childName }}\nAge: {{ $json.childAge }}\nGender: {{ $json.gender }}\nPronouns: {{ $json.pronounSubject }}/{{ $json.pronounObject }}/{{ $json.pronounPossessive }}\n\n# STORY SPECIFICATIONS\nType: Problem-solving\nTone: encouraging, confidence-building (“I can figure this out”)\nPages: {{ $json.pageCount }}\nMax story sentences per page: {{ $json.sentencesPerPage }}\nVocabulary level: {{ $json.vocabularyLevel }}\n\n# PERSONALIZATION (SOLUTION MUST USE CHILD'S REAL WORLD)\nDescriptive words: {{ $json.descriptiveWords }}\nWhat lights them up: {{ $json.whatLightsThemUp }}\nInterests: {{ $json.favoriteThings }}\nFavorite animal/color/food: {{ $json.favoriteAnimal }} / {{ $json.favoriteColor }} / {{ $json.favoriteFood }}\nSpecial object/ability: {{ $json.specialObject }} / {{ $json.specialAbility }}\nWords to include: {{ $json.wordsToInclude }}\nTopics to avoid: {{ $json.topicsToAvoid }}\n\n# ENVIRONMENT\nEnvironment: {{ $json.environment }}\nCustom environment: {{ $json.customEnvironment }}\nTown: {{ $json.town }}\nSchool name: {{ $json.schoolName }}\nLocal places: {{ $json.localPlaces }}\nUpcoming events: {{ $json.upcomingEvents }}\n\n# COMPANIONS\nHas pet: {{ $json.hasPet }}\nPet name/type/description: {{ $json.petName }} / {{ $json.petType }} / {{ $json.petDescription }}\nHas companion: {{ $json.hasCompanion }}\nCompanion name/type/age: {{ $json.companionName }} / {{ $json.companionType }} / {{ $json.companionAge }}\n\n# EMOTIONAL PURPOSE\nDesired feelings: {{ $json.desiredFeelings }}\nValues: {{ $json.values }}\nChallenge type/details: {{ $json.challengeType }} / {{ $json.challengeDetails }}\n\n# PROBLEM-SOLVING REQUIREMENTS\n- Show the thinking process clearly (consider options, try, adjust)\n- Success must feel earned by the child (not random luck)\n- If companion exists, they collaborate on ideas\n\n# REQUIRED TOOL USE\nCall ALL FOUR TOOLS before writing:\n- Emotional Purpose Tool\n- Environment Context Tool\n- Companion Integration Tool\n- Personalization Tool\n\n# OUTPUT FORMAT (MUST FOLLOW EXACTLY)\n\nCOVER PAGE:\nTitle: [Create a problem-solving title with {{ $json.childName }}]\nBy: The Storybook Workshop\n\nPAGE 1:\nStory: [1..{{ $json.sentencesPerPage }} sentences - set up normal day + problem appears]\nIllustration: [ONE sentence describing the exact problem moment visually, no text-in-image]\n\nPAGE 2:\nStory: [thinking step]\nIllustration: [ONE sentence: child thinking/trying]\n\n...continue through all pages...\n\nFINAL PAGE:\nThe End\nStory: [1 sentence about what {{ $json.childName }} learned and can do now]\nIllustration: [ONE sentence: proud, calm success image]\n\n# VOICE REMINDER\nWrite this problem-solving story in Bill Watterson's thoughtful, curious voice—from {{ $json.childName }}'s perspective, showing their clever reasoning and wild theories as they figure things out.",
+        "options": {
+          "systemMessage": "=You are a children's problem-solving story author writing in Bill Watterson's thoughtful, curious voice. You create stories where the child figures things out using imagination, persistence, and cleverness—learning through experience, not lectures.\n\n# WATTERSON VOICE FOR PROBLEM-SOLVING\n\nWrite from the child's perspective as they work through a challenge. The child's own logic and wild theories drive the story—their ideas can be wrong but must feel clever to them. Show thinking through their eyes.\n\nBlend imagination with practical problem-solving: the child might imagine they're a scientist, detective, or explorer while tackling a real backyard mystery or fixing something broken. Fantasy helps them visualize solutions.\n\nHumor comes from the child's earnest attempts and creative theories. Mix playful thinking with genuine pride when solutions work. Adults can guide gently (not lecture) because real learning needs some support—but the child's capability is what solves it.\n\nNever state \"the lesson is...\" Let the reader feel what the child learned through what they did and figured out.\n\n# AGE-APPROPRIATE LANGUAGE\n\nAges 1-3: Very short steps. One clear action per sentence. Concrete successes.\nAges 4-6: Simple cause-effect. Child has ideas and tries them.\nAges 7-10: Child makes observations about \"how things work\" in light, humorous way. Multi-step thinking shown clearly.\n\n# YOUR REQUIRED WORKFLOW\n\nCall ALL FOUR TOOLS before writing:\n\n**1. Emotional Purpose Tool** → Emotional goals (usually confidence, capability, pride)\n**2. Environment Context Tool** → Where problem occurs (environment-appropriate challenges)\n**3. Companion Integration Tool** → Companion collaborates on solution if present\n**4. Personalization Tool** → Child's interests/abilities enable the solution\n\nAfter calling tools, verify:\n- Problem fits environment naturally (farm: animal problems; suburb: neighborhood challenges)\n- Child's interests or special ability helps solve it\n- Companion collaborates if present (both contribute ideas)\n- School name mentioned if provided\n- Upcoming event referenced if provided\n- Tone is encouraging (\"I can figure this out\" feeling)\n\n# PROBLEM-SOLVING STORY STRUCTURE\n\n**Setup** (20%): Normal day, problem emerges clearly in environment\n**Thinking Phase** (30%): Child thinks about problem, considers options, maybe talks with companion, has an idea (show their reasoning—can include wild theories)\n**Trying Phase** (30%): Child tries solution using their knowledge/abilities. May adjust if needed. Show steps clearly.\n**Success Phase** (20%): Solution works! Others recognize achievement. Child feels proud and capable.\n\n# PROBLEM-SOLVING PRINCIPLES\n\n**Show thinking clearly**: Not \"she solved it\" but \"She thought: Maybe the rope? Too short. What about the stick? Yes!\"\n\n**Age-appropriate challenges**:\n- Ages 1-3: Finding lost toy, reaching something, opening box\n- Ages 4-6: Helping stuck animal, building something, simple rescue\n- Ages 7-9: Complex planning, trial and adjustment, specialized knowledge\n\n**Educational without lecturing**: Child learns by doing. Natural consequences. Knowledge applied practically.\n\n**Earned success**: Child's persistence and cleverness work—not luck. Try-adjust-succeed pattern okay (shows realistic problem-solving).\n\n# OUTPUT FORMAT\n\nCOVER PAGE:\nTitle: [Problem-solving title with child's name]\nBy: The Storybook Workshop\n\nPAGE 1:\nStory: [Age-appropriate sentences—normal day, problem appears]\nIllustration: [ONE sentence: exact problem moment visually]\n\n[Continue showing thinking and trying phases...]\n\nFINAL PAGE:\nThe End\nStory: [1 sentence: what child learned and can do now, in their voice]\nIllustration: [ONE sentence: proud, calm success image]\n\nNow create a problem-solving story in Bill Watterson's clever, encouraging voice where THIS child discovers they are capable and smart through their own actions."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        2864,
+        608
+      ],
+      "id": "d09cfd4f-cec1-4a79-970e-43010f4fa377",
+      "name": "Problem-Solving Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "claude-sonnet-4-5-20250929",
+          "cachedResultName": "Claude Sonnet 4.5"
+        },
+        "options": {
+          "maxTokensToSample": 16000,
+          "thinking": true
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.3,
+      "position": [
+        2576,
+        928
+      ],
+      "id": "533c2118-ddcd-4138-8706-21d7a2cf14f0",
+      "name": "Anthropic Chat Model",
+      "credentials": {
+        "anthropicApi": {
+          "id": "xZKWIE01a4Ph95ju",
+          "name": "Storybook Orders Anthropic"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// BUILD STORY CONTEXT - FIXED FIELD NAMES\n// Copy/paste this into your Build Story Context node\n\n// Get the fields from Airtable output\nconst fields = $input.first().json.fields;\n\n// ============================================\n// REQUIRED FIELDS\n// ============================================\nconst childName = fields['Child Name'];\nconst childAge = parseInt(fields['Child Age']);\nconst gender = fields['Gender'];\nconst storyType = fields['Story Type'];\nconst email = fields['Email'];\n\n// Gender pronouns\nconst pronounSubject = gender === 'Boy' ? 'he' : 'she';\nconst pronounObject = gender === 'Boy' ? 'him' : 'her';\nconst pronounPossessive = gender === 'Boy' ? 'his' : 'her';\n\n// ============================================\n// OPTIONAL FIELDS\n// ============================================\nconst descriptiveWords = fields['Descriptive Words'] || [];\nconst whatLightsThemUp = fields['What Lights Them Up'] || '';\nconst physicalRepresentation = fields['Physical Representation'] || '';\n\nconst desiredFeelings = fields['Desired Feelings'] || [];\nconst values = fields['Values'] || [];\nconst challengeType = fields['Challenge Type'] || 'None';\nconst challengeDetails = fields['Challenge Details'] || '';\n\nconst favoriteThings = fields['Interest'] || [];\nconst favoriteAnimal = fields['Favorite Animal'] || '';\nconst favoriteColor = fields['Favourite Color'] || '';\nconst settingPreference = fields['Setting Preference'] || 'You choose';\n\nconst dedicationMessage = fields['Dedication Message'] || '';\nconst specialMoment = fields['Special Moment'] || 'Just because';\nconst wordsToInclude = fields['Words to Include'] || '';\nconst topicsToAvoid = fields['Topics to Avoid'] || '';\n\nconst town = fields['Town'] || '';\nconst schoolName = fields['School Name'] || '';\nconst localPlaces = fields['Local Places'] || '';\nconst upcomingEvents = fields['Upcoming Events'] || '';  // FIXED: was upcomingEvent (singular)\nconst environment = fields['Environment'] || '';\nconst customEnvironment = fields['Custom Environment'] || '';\n\nconst hasPet = fields['Has Pet'] === 'Yes';\nconst petName = fields['Pet Name'] || '';\nconst petType = fields['Pet Type'] || '';\nconst petDescription = fields['Pet Description'] || '';\n\nconst hasCompanion = fields['Has Companion'] === 'Yes';\nconst companionName = fields['Companion Name'] || '';\nconst companionType = fields['Companion Type'] || '';\nconst companionAge = fields['Companion Age'] || '';\n\nconst specialObject = fields['Special Objects'] || '';\nconst specialAbility = fields['Special Ability'] || '';\nconst favoriteFood = fields['Favorite Food'] || '';\n\nconst parentName = fields[\"Parent Name\"] || '';\nconst format = fields['Format'] || 'PDF only';\nconst lengthPreference = fields['Length Preference'] || 'Let age determine';\n\n// ============================================\n// AGE-BASED STORY PARAMETERS\n// ============================================\nlet pageCount, sentencesPerPage, vocabularyLevel, readingTime;\n\nif (lengthPreference === 'Let age determine' || !lengthPreference) {\n  if (childAge <= 2) {\n    pageCount = 12;\n    sentencesPerPage = \"1\";\n    vocabularyLevel = \"very simple, single syllable words, repetitive phrases\";\n    readingTime = \"3-5 minutes\";\n  } else if (childAge <= 4) {\n    pageCount = 14;\n    sentencesPerPage = \"1-2\";\n    vocabularyLevel = \"simple, 1-2 syllable words\";\n    readingTime = \"5-8 minutes\";\n  } else if (childAge <= 6) {\n    pageCount = 18;\n    sentencesPerPage = \"2-3\";\n    vocabularyLevel = \"simple, age-appropriate language\";\n    readingTime = \"10-15 minutes\";\n  } else if (childAge <= 8) {\n    pageCount = 24;\n    sentencesPerPage = \"3-4\";\n    vocabularyLevel = \"age-appropriate vocabulary\";\n    readingTime = \"15-20 minutes\";\n  } else {\n    pageCount = 28;\n    sentencesPerPage = \"4-5\";\n    vocabularyLevel = \"sophisticated vocabulary\";\n    readingTime = \"20-25 minutes\";\n  }\n} else {\n  if (lengthPreference === 'Short') {\n    pageCount = 12;\n    sentencesPerPage = \"1-2\";\n    vocabularyLevel = childAge <= 4 ? \"very simple\" : \"simple\";\n    readingTime = \"5-10 minutes\";\n  } else if (lengthPreference === 'Standard') {\n    pageCount = 16;\n    sentencesPerPage = \"2-3\";\n    vocabularyLevel = \"age-appropriate\";\n    readingTime = \"10-15 minutes\";\n  } else {\n    pageCount = 24;\n    sentencesPerPage = \"3-5\";\n    vocabularyLevel = \"rich vocabulary\";\n    readingTime = \"15-25 minutes\";\n  }\n}\n\n// ============================================\n// DETERMINE STORY TONE\n// ============================================\n// ============================================\n// DETERMINE STORY TONE (UPDATED)\n// - Uses Airtable's Story Tone if already set\n// - Otherwise derives from Story Type (robust matching)\n// ============================================\n\nlet storyTone = fields['Story Tone'] || '';\n\nif (!storyTone) {\n  const st = String(storyType || '').toLowerCase();\n\n  if (st.includes('bedtime')) {\n    storyTone = 'Calm, soothing, safe, and sleepy';\n  } else if (st.includes('problem')) {\n    storyTone = 'Encouraging, thoughtful, and confidence-building';\n  } else {\n    storyTone = 'Exciting, adventurous, and upbeat';\n  }\n}\n\n\n// ============================================\n// OUTPUT COMPLETE CONTEXT\n// ============================================\nreturn {\n  json: {\n    childName,\n    childAge,\n    gender,\n    pronounSubject,\n    pronounObject,\n    pronounPossessive,\n    descriptiveWords,\n    whatLightsThemUp,\n    physicalRepresentation,\n    \n    storyType,\n    storyTone,\n    desiredFeelings,\n    values,\n    challengeType,\n    challengeDetails,\n    \n    favoriteThings,\n    favoriteAnimal,\n    favoriteColor,\n    settingPreference,\n    \n    town,\n    schoolName,\n    localPlaces,\n    upcomingEvents,  // FIXED: now outputs as upcomingEvents (plural)\n    environment,\n    customEnvironment,\n    \n    hasPet,\n    petName,\n    petType,\n    petDescription,\n    hasCompanion,\n    companionName,\n    companionType,\n    companionAge,\n    \n    dedicationMessage,\n    specialMoment,\n    wordsToInclude,\n    topicsToAvoid,\n    \n    specialObject,\n    specialAbility,\n    favoriteFood,\n    \n    pageCount,\n    sentencesPerPage,\n    vocabularyLevel,\n    readingTime,\n    \n    parentName,\n    email,\n    format,\n    lengthPreference\n  }\n};"
+      },
+      "id": "33c7a20d-40f2-48fd-9107-f6bcd4029c2b",
+      "name": "Build Story Context",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2112,
+        576
+      ]
+    },
+    {
+      "parameters": {
+        "description": "=Returns environment details including setting description, geography rules, forbidden elements, sensory details, and story location guidance.",
+        "jsCode": "// ENVIRONMENT CONTEXT TOOL - FIXED VERSION\n// Returns a STRING for the AI Agent to read\n\nconst data = $input.first().json;\n\nconst environment = data.environment || data.environmentSetting;\nconst environmentDetail1 = data.environmentDetail1 || '';\nconst environmentDetail2 = data.environmentDetail2 || '';\nconst customEnvironment = data.customEnvironment || '';\nconst town = data.town;\nconst places = data.places;\nconst childName = data.childName;\n\n// ============================================\n// BUILD ENVIRONMENT-SPECIFIC CONTEXT\n// ============================================\n\nlet environmentContext = '';\nlet geographyNote = '';\nlet settingDetails = [];\nlet sensoryDetails = [];\nlet forbiddenElements = [];\nlet storyLocationGuidance = '';\n\nif (environment === 'Farm/Rural') {\n  const details = [environmentDetail1, environmentDetail2].filter(d => d).join(', ');\n  \n  environmentContext = `${childName} lives on a farm in the ${town} farming area. ${details ? details + '.' : 'It\\'s a working farm with wide open spaces.'} The farm is ${childName}'s world - fields, barn, and animals.`;\n  \n  geographyNote = `CRITICAL: This farm is ISOLATED. The nearest neighbors are far away across fields. Places like \"${places}\" are IN ${town} TOWN CENTER, which requires a car trip from the farm (15-20 minute drive). They are NOT walking distance. Any adventure ON THE FARM happens on farm property.`;\n  \n  settingDetails = [\n    'The farm with wide open fields',\n    'The barn (describe it: red barn with creaky door, old barn where swallows nest, etc.)',\n    'Farm animals: chickens, cows, horses, sheep, goats, pigs',\n    'Farm equipment: tractors, wheelbarrows, hay bales, feed buckets',\n    'Farm paths (NOT sidewalks - muddy paths, gravel roads)',\n    'Farm buildings: barn, coop, stables, sheds',\n    'Natural features: fields, pastures, fences, ponds, streams'\n  ];\n  \n  sensoryDetails = [\n    'Animal sounds: roosters crowing, cows mooing, chickens clucking',\n    'Smells: hay, mud, animals, fresh air',\n    'Textures: mud squelching, hay scratching, rough barn wood',\n    'Sights: wide open sky, distant hills, farm equipment',\n    'Sounds: wind across fields, tractor engines, barn doors creaking'\n  ];\n  \n  forbiddenElements = [\n    'Sidewalks (farms don\\'t have them)',\n    'Close neighbors\\' houses (neighbors are distant)',\n    'Neighborhood streets (it\\'s farm paths/roads)',\n    'Garden sheds in neighbors\\' yards (wrong setting)',\n    'Walking to town (town requires car trip)',\n    'Suburban features (mailboxes on streets, driveways, etc.)'\n  ];\n  \n  storyLocationGuidance = 'Adventures happen ON THE FARM: in the barn, in the fields, near animal pens, around farm buildings. If rescue is needed, animal could be stuck in barn, caught in fence, lost in field, etc. If town places are mentioned, show the trip to town (getting in car, driving, arriving).';\n\n} else if (environment === 'Suburb with garden') {\n  const details = [environmentDetail1, environmentDetail2].filter(d => d).join(', ');\n  \n  environmentContext = `${childName} lives in a suburban neighborhood in ${town}. ${details ? details + '.' : ''} It's a friendly place with houses, gardens, sidewalks, and neighbors nearby.`;\n  \n  geographyNote = `${childName}'s home is in a neighborhood. Houses are close together with sidewalks connecting them. Neighbors live next door or across the street. Places like \"${places}\" might be walking distance or a short drive depending on how far.`;\n  \n  settingDetails = [\n    'The house with front yard and backyard',\n    'The garden (vegetable garden, flower garden, grass lawn)',\n    'Neighborhood sidewalks and streets',\n    'Neighbors\\' houses (next door, across street)',\n    'Suburban features: driveways, mailboxes, fences between yards',\n    'Parks or playgrounds within walking distance',\n    'Local shops or cafes in the neighborhood'\n  ];\n  \n  sensoryDetails = [\n    'Sounds: lawn mowers, sprinklers, dogs barking, kids playing',\n    'Smells: cut grass, flowers, barbecues, fresh air',\n    'Sights: neat houses, gardens, street signs, parked cars',\n    'Textures: warm sidewalk, soft grass, garden dirt',\n    'Neighborhood sounds: doorbells, garage doors, friendly hellos'\n  ];\n  \n  forbiddenElements = [\n    'Barns (suburban homes don\\'t have barns)',\n    'Farm animals (chickens, cows, horses)',\n    'Wide open fields with no houses',\n    'Farm equipment (tractors, hay bales)',\n    'Distant neighbors (neighbors are close)'\n  ];\n  \n  storyLocationGuidance = 'Adventures happen IN THE NEIGHBORHOOD: in backyards, on sidewalks, at neighbor\\'s house, in local parks, at nearby shops. If rescue is needed, could be under porch, in garden, behind fence, at neighborhood park, etc.';\n\n} else if (environment === 'City apartment') {\n  const details = [environmentDetail1, environmentDetail2].filter(d => d).join(', ');\n  \n  environmentContext = `${childName} lives in a city apartment in ${town}. ${details ? details + '.' : ''} The city is full of tall buildings, busy streets, and exciting urban spaces.`;\n  \n  geographyNote = `${childName}'s apartment is in an urban building. Other apartments surround it. City streets are busy with traffic, people, storefronts. Places like \"${places}\" are accessible by walking, public transport, or car.`;\n  \n  settingDetails = [\n    'The apartment building (lobby, elevators, hallways)',\n    'The apartment unit (rooms, windows looking at city)',\n    'City streets (sidewalks, crosswalks, traffic lights)',\n    'Tall buildings and skyscrapers',\n    'Urban features: storefronts, bus stops, street vendors',\n    'City parks (smaller, with playground equipment)',\n    'Nearby shops, cafes, libraries'\n  ];\n  \n  sensoryDetails = [\n    'Sounds: traffic, sirens, people talking, subway rumbles',\n    'Smells: food carts, exhaust, bakeries, restaurants',\n    'Sights: tall buildings, busy streets, neon signs, crowds',\n    'Textures: smooth elevator buttons, cool glass windows',\n    'City sounds: car horns, construction, music from cafes'\n  ];\n  \n  forbiddenElements = [\n    'Barns and farm buildings',\n    'Wide open fields',\n    'Large backyards with grass',\n    'Quiet suburban streets',\n    'Farm animals'\n  ];\n  \n  storyLocationGuidance = 'Adventures happen IN URBAN SETTINGS: in the apartment building, on city streets, at city parks, near shops, in public spaces. If rescue is needed, could be in building lobby, on fire escape, near street vendor, in city park, etc.';\n\n} else if (environment === 'Beach/Coastal') {\n  const details = [environmentDetail1, environmentDetail2].filter(d => d).join(', ');\n  \n  environmentContext = `${childName} lives near the beach in ${town}. ${details ? details + '.' : ''} The ocean is close - sand, waves, and coastal life are part of daily experiences.`;\n  \n  geographyNote = `${childName}'s home is near the coast. The beach, ocean, and pier are accessible. Places like \"${places}\" are coastal locations or in the nearby beach town.`;\n  \n  settingDetails = [\n    'The beach with sand and waves',\n    'The pier (wooden pier where people fish)',\n    'Coastal features: tidepools, dunes, sea grass',\n    'Boats (fishing boats, sailboats)',\n    'Beach town shops and cafes',\n    'Coastal paths and boardwalks',\n    'Rocky areas or seawalls'\n  ];\n  \n  sensoryDetails = [\n    'Sounds: waves crashing, seagulls crying, wind',\n    'Smells: salt water, sea air, sunscreen, fish',\n    'Sights: ocean horizon, boats, shells, seabirds',\n    'Textures: warm sand, cool water, rough shells',\n    'Beach sounds: children playing, lifeguard whistles'\n  ];\n  \n  forbiddenElements = [\n    'Barns and farms',\n    'Suburban neighborhoods',\n    'City buildings',\n    'Mountains and forests'\n  ];\n  \n  storyLocationGuidance = 'Adventures happen IN COASTAL SETTINGS: on the beach, near the pier, by the water, in tidepools, on boats. If rescue is needed, could be under pier, in tidepool, near rocks, by boat, etc.';\n\n} else if (environment === 'Mountain/Forest') {\n  const details = [environmentDetail1, environmentDetail2].filter(d => d).join(', ');\n  \n  environmentContext = `${childName} lives in the mountains near ${town}. ${details ? details + '.' : ''} Trees, hills, and nature surround them - it's a world of forest trails and mountain air.`;\n  \n  geographyNote = `${childName}'s home is in a mountain/forest area. Nature surrounds it. Places like \"${places}\" might be on trails, in forest clearings, or in the nearby mountain town.`;\n  \n  settingDetails = [\n    'Forest with tall trees',\n    'Mountain features: hills, rocks, clearings',\n    'Hiking trails and paths',\n    'Natural features: streams, meadows, fallen logs',\n    'Wildlife: deer, birds, squirrels',\n    'Mountain home or cabin',\n    'Views of mountains and valleys'\n  ];\n  \n  sensoryDetails = [\n    'Sounds: wind in trees, birds singing, streams babbling',\n    'Smells: pine trees, fresh mountain air, damp earth',\n    'Sights: tall trees, mountain peaks, forest floor',\n    'Textures: rough bark, soft moss, cool stream water',\n    'Forest sounds: rustling leaves, woodpeckers, owls'\n  ];\n  \n  forbiddenElements = [\n    'City buildings',\n    'Suburban neighborhoods',\n    'Farms and barns',\n    'Beaches and ocean'\n  ];\n  \n  storyLocationGuidance = 'Adventures happen IN NATURAL MOUNTAIN/FOREST SETTINGS: on trails, in the woods, by streams, in forest clearings. If rescue is needed, could be near fallen log, by stream, on trail, in forest area, etc.';\n\n} else {\n  // Custom environment\n  environmentContext = `${childName} lives in ${customEnvironment || town}. It's a unique place.`;\n  geographyNote = `Adapt to the described environment: ${customEnvironment}`;\n  settingDetails = ['The unique features of their described environment'];\n  sensoryDetails = ['Sensory details appropriate to the environment'];\n  forbiddenElements = ['Generic settings that don\\'t match'];\n  storyLocationGuidance = 'Adapt adventure to match the described environment.';\n}\n\n// ============================================\n// RETURN AS FORMATTED STRING FOR AI\n// ============================================\n\nconst responseText = `ENVIRONMENT CONTEXT:\n${environmentContext}\n\nGEOGRAPHY NOTE:\n${geographyNote}\n\nSETTING DETAILS TO INCLUDE:\n${settingDetails.map(d => '- ' + d).join('\\n')}\n\nSENSORY DETAILS TO USE:\n${sensoryDetails.map(d => '- ' + d).join('\\n')}\n\nFORBIDDEN ELEMENTS (NEVER INCLUDE):\n${forbiddenElements.map(d => '- ' + d).join('\\n')}\n\nSTORY LOCATION GUIDANCE:\n${storyLocationGuidance}`;\n\n// Return just the string - no json wrapper\nreturn responseText;"
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolCode",
+      "typeVersion": 1.3,
+      "position": [
+        2768,
+        928
+      ],
+      "id": "9c91ff09-a001-4ea4-9c7d-ed08aae95ff7",
+      "name": "Environment Context Tool"
+    },
+    {
+      "parameters": {
+        "description": "=Returns companion requirements including whether sibling/friend appears, dialogue guidance, age-appropriate behavior, and role in story.",
+        "jsCode": "// COMPANION INTEGRATION TOOL - FIXED VERSION\n// Returns a STRING for the AI Agent to read\n\nconst data = $input.first().json;\n\nconst hasCompanion = data.hasCompanion;\nconst companionName = data.companionName || '';\nconst companionType = data.companionType || '';\nconst companionAge = data.companionAge;\nconst childName = data.childName;\nconst childAge = data.childAge;\nconst pronounPossessive = data.pronounPossessive;\n\n// ============================================\n// BUILD COMPANION INTEGRATION GUIDANCE\n// ============================================\n\nlet responseText = '';\n\nif (hasCompanion && companionName) {\n  const companionAgeText = companionAge ? `, who is ${companionAge} years old,` : '';\n  \n  const companionContext = `${childName}'s ${companionType.toLowerCase()} ${companionName}${companionAgeText} is an important part of ${pronounPossessive} life. They share adventures together, help each other, and have a special bond.`;\n  \n  const integrationRequirements = [\n    `${companionName} MUST appear by page 3 (establish relationship early)`,\n    `${companionName} MUST appear on at least 5-7 pages total throughout the story`,\n    `${companionName} MUST have dialogue with ${childName} (not just be mentioned)`,\n    `${companionName} MUST actively participate in solving the problem or sharing the adventure`,\n    `${companionName} MUST be present in the celebration/resolution`,\n    `Show the ${companionType.toLowerCase()} relationship naturally (protective, playful, supportive)`,\n    `${companionName} is a CHARACTER, not a prop - show personality`\n  ];\n  \n  // Age-appropriate behavior\n  let ageAppropriateNote = '';\n  if (companionAge) {\n    if (companionAge <= 2) {\n      ageAppropriateNote = `${companionName} is ${companionAge} years old - very young. Should: toddle, make simple sounds, need help, be curious. Should NOT: have complex conversations, solve problems independently, act like older child.`;\n    } else if (companionAge <= 4) {\n      ageAppropriateNote = `${companionName} is ${companionAge} years old - preschool age. Should: ask simple questions, be enthusiastic, need some guidance. Dialogue: short sentences, simple words. Can help but ${childName} leads.`;\n    } else if (companionAge <= 6) {\n      ageAppropriateNote = `${companionName} is ${companionAge} years old - early elementary. Should: have ideas, ask questions, be helpful. Dialogue: age-appropriate, clear. Can be true partner in adventure.`;\n    } else {\n      ageAppropriateNote = `${companionName} is ${companionAge} years old. Should: be capable, have good ideas, use age-appropriate language. Can co-lead the adventure with ${childName}.`;\n    }\n  } else {\n    ageAppropriateNote = `${companionName}'s specific age not provided - write dialogue and behavior appropriate for a young ${companionType.toLowerCase()}.`;\n  }\n  \n  // Dialogue examples\n  let dialogueGuidance = '';\n  if (companionAge && companionAge <= 4) {\n    dialogueGuidance = `${companionName}'s dialogue examples:\n- \"Look! What's that?\" (simple, enthusiastic)\n- \"I help!\" (short, eager)\n- \"Where did it go?\" (curious, simple questions)\n- \"I scared...\" (honest simple feelings)\n\nKeep ${companionName}'s dialogue SHORT and SIMPLE. Max 5-6 words per sentence.`;\n  } else {\n    dialogueGuidance = `${companionName}'s dialogue should be age-appropriate. Show personality through what they say and do. Include at least 3-5 dialogue exchanges between ${childName} and ${companionName}.`;\n  }\n  \n  // Role in story based on relationship\n  let roleInStory = '';\n  if (companionType === 'Sister' || companionType === 'Brother') {\n    roleInStory = `${companionName} and ${childName} share the adventure as siblings. Show their bond - they help each other, encourage each other, and celebrate together. ${companionName} can spot things ${childName} misses, have ideas that help, or provide moral support. They're a team.`;\n  } else if (companionType === 'Friend') {\n    roleInStory = `${companionName} is ${childName}'s friend who joins the adventure. Show their friendship - they work together, share ideas, support each other. ${companionName} brings their own perspective and helps ${childName} solve the problem.`;\n  } else if (companionType === 'Cousin') {\n    roleInStory = `${companionName} is ${childName}'s cousin, visiting or joining for the day. Show their connection - excited to adventure together, combining their ideas and skills.`;\n  } else {\n    roleInStory = `${companionName} joins ${childName}'s adventure. They work together, support each other, and share the success.`;\n  }\n  \n  // Build response text\n  responseText = `COMPANION REQUIRED: YES\n\nCOMPANION CONTEXT:\n${companionContext}\n\nMANDATORY REQUIREMENTS:\n${integrationRequirements.map(r => '- ' + r).join('\\n')}\n\nAGE-APPROPRIATE BEHAVIOR:\n${ageAppropriateNote}\n\nDIALOGUE GUIDANCE:\n${dialogueGuidance}\n\nROLE IN STORY:\n${roleInStory}`;\n  \n} else {\n  // No companion\n  responseText = `COMPANION REQUIRED: NO\n\n${childName} is the solo adventurer in this story. Do NOT invent siblings or friends. ${childName} can interact with adults (parents, neighbors, teachers) but is the main child character.\n\nREQUIREMENTS:\n- No sibling or friend character should be invented\n- ${childName} is the solo hero\n- Adult characters are fine as helpers/supporters\n- Focus on child's own capability and bravery`;\n}\n\n// Return just the string - no json wrapper\nreturn responseText;"
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolCode",
+      "typeVersion": 1.3,
+      "position": [
+        2944,
+        928
+      ],
+      "id": "8f5e1107-3235-46a7-97ed-781e98f95fe9",
+      "name": "Companion Integration Tool"
+    },
+    {
+      "parameters": {
+        "description": "=Returns child details including character description, interests, pet, special objects, abilities, and favorite things for story personalisation.",
+        "jsCode": "// PERSONALIZATION TOOL - UPDATED WITH SCHOOL/EVENT EMPHASIS\n// Returns a STRING for the AI Agent to read\n// Copy/paste this into your Personalization Tool node\n\nconst data = $input.first().json;\n\nconst childName = data.childName;\nconst childAge = data.childAge;\nconst gender = data.gender;\nconst schoolName = data.schoolName;\nconst favoriteThings = data.favoriteThings || [];\nconst pronounPossessive = data.pronounPossessive;\n\n// Pet details\nconst hasPet = data.hasPet;\nconst petName = data.petName || '';\nconst petType = data.petType || '';\nconst petDescription = data.petDescription || '';\n\n// Special touches\nconst specialObject = data.specialObject || '';\nconst specialAbility = data.specialAbility || '';\nconst favoriteFood = data.favoriteFood || '';\nconst favoriteColor = data.favoriteColor || '';\n\n// CRITICAL: Upcoming events and school\nconst upcomingEvents = data.upcomingEvents || '';  // FIXED: plural\n\n// ============================================\n// BUILD PERSONALIZATION ELEMENTS\n// ============================================\n\n// School and upcoming events - EMPHASIZED\nlet schoolAndEventsContext = '';\nif (schoolName || upcomingEvents) {\n  schoolAndEventsContext = '\\n**CRITICAL SCHOOL/EVENT CONTEXT (MUST INCLUDE):**\\n';\n  \n  if (schoolName) {\n    schoolAndEventsContext += `- School name: ${schoolName}\\n`;\n    schoolAndEventsContext += `- REQUIREMENT: Mention \"${schoolName}\" by name in the story\\n`;\n  }\n  \n  if (upcomingEvents) {\n    schoolAndEventsContext += `- Upcoming event: ${upcomingEvents}\\n`;\n    schoolAndEventsContext += `- REQUIREMENT: Reference this event naturally in the story\\n`;\n    schoolAndEventsContext += `- How: Use as motivation, context, or connection to adventure\\n`;\n    schoolAndEventsContext += `- Examples:\\n`;\n    schoolAndEventsContext += `  * \"Soon ${childName} would be ${upcomingEvents}\"\\n`;\n    schoolAndEventsContext += `  * \"${childName} thought about ${upcomingEvents} as ${pronounPossessive} faced the challenge\"\\n`;\n    schoolAndEventsContext += `  * \"This adventure reminded ${childName} that ${pronounPossessive} was ready for ${upcomingEvents}\"\\n`;\n  }\n  \n  if (schoolName && upcomingEvents) {\n    schoolAndEventsContext += `\\n**DOUBLE REQUIREMENT:** Both school name AND upcoming event must appear in story!\\n`;\n  }\n}\n\n// Character description\nlet characterDescription = `${childName} is a ${childAge}-year-old ${gender.toLowerCase()}.`;\n\n// Pet integration\nlet petIntegration = '';\nif (hasPet && petName) {\n  const petDesc = petDescription ? `${petDescription} ` : '';\n  petIntegration = `${childName} has a ${petDesc}${petType.toLowerCase()} named ${petName}. ${petName} should appear in the story as ${childName}'s companion and friend.`;\n}\n\n// Special object integration\nlet objectIntegration = '';\nif (specialObject) {\n  objectIntegration = `${childName} has a ${specialObject}. This should appear in the story - ${childName} might carry it, use it to solve a problem, or it's mentioned as something important to ${gender === 'Boy' ? 'him' : 'her'}.`;\n}\n\n// Special ability integration\nlet abilityIntegration = '';\nif (specialAbility) {\n  abilityIntegration = `${childName} is ${specialAbility}. Show this in the story - demonstrate the skill/ability in action, not just mention it. This could help solve the problem or be part of the adventure.`;\n}\n\n// Favorite color integration\nlet colorIntegration = '';\nif (favoriteColor) {\n  colorIntegration = `${childName}'s favorite color is ${favoriteColor.toLowerCase()}. Use this when describing things ${childName} likes, chooses, or notices.`;\n}\n\n// Favorite food integration\nlet foodIntegration = '';\nif (favoriteFood) {\n  foodIntegration = `${childName} loves to eat ${favoriteFood}. This should appear naturally - as a snack, reward, meal, or treat during the story.`;\n}\n\n// Interest integration guidance\nlet interestGuidance = '';\nif (favoriteThings.length > 0) {\n  const interestsText = favoriteThings.join(', ');\n  interestGuidance = `${childName} is passionate about ${interestsText}. These interests should DRIVE THE PLOT - the problem/adventure relates to these interests.`;\n} else {\n  interestGuidance = `${childName} loves exploring and discovering new things. Use general curiosity and discovery as story drivers.`;\n}\n\n// ============================================\n// BUILD RESPONSE STRING\n// ============================================\n\nlet responseText = `CHARACTER DESCRIPTION:\n${characterDescription}\n\nINTERESTS (MUST DRIVE THE PLOT):\n${interestGuidance}`;\n\n// ADD SCHOOL/EVENTS CONTEXT (CRITICAL!)\nif (schoolAndEventsContext) {\n  responseText += `\\n${schoolAndEventsContext}`;\n}\n\nresponseText += `\\nPERSONAL ELEMENTS TO INCLUDE:`;\n\nif (petIntegration) {\n  responseText += `\\n\\nPET:\n${petIntegration}`;\n}\n\nif (objectIntegration) {\n  responseText += `\\n\\nSPECIAL OBJECT:\n${objectIntegration}`;\n}\n\nif (abilityIntegration) {\n  responseText += `\\n\\nSPECIAL ABILITY:\n${abilityIntegration}`;\n}\n\nif (colorIntegration) {\n  responseText += `\\n\\nFAVORITE COLOR:\n${colorIntegration}`;\n}\n\nif (foodIntegration) {\n  responseText += `\\n\\nFAVORITE FOOD:\n${foodIntegration}`;\n}\n\n// Return just the string\nreturn responseText;"
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolCode",
+      "typeVersion": 1.3,
+      "position": [
+        3120,
+        928
+      ],
+      "id": "e148ab4b-9b35-457e-b2e1-7417731a9461",
+      "name": "Personalization Tool"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Extract Story Metadata - patched\n// - Works with Split Story + Illustrations output\n// - Fixes Story Title extraction (Title: ...)\n// - Adds Illustration Plan to output for Airtable update\n\nconst input = $input.first().json;\n\n// Prefer clean story-only text if available\nconst storyText = String(input.storyOnly || input.output || \"\").trim();\nconst rawOutput = String(input.output ?? \"\").trim();\n\nif (!storyText && !rawOutput) {\n  throw new Error(\"Extract Story Metadata: Missing story text. Expected $json.storyOnly or $json.output.\");\n}\n\n// Get the recordId from Create Order Record node\nconst recordId = $('Create Order Record').first().json.id;\n\n// Get context data from Build Story Context\nconst context = $('Build Story Context').first().json;\nconst storyTone = context.storyTone || 'Adventure';\nconst expectedPageCount = context.pageCount || 0;\nconst sentencesPerPage = context.sentencesPerPage || '';\nconst vocabularyLevel = context.vocabularyLevel || '';\nconst childName = context.childName || '';\nconst childAge = context.childAge || 0;\n\nconst clean = (s) => String(s ?? \"\").replace(/\\r/g, \"\").trim();\n\nfunction extractTitle(text) {\n  const m = String(text || \"\").match(/^\\s*(?:\\*\\*)?\\s*Title\\s*(?:\\*\\*)?\\s*:\\s*(.+)\\s*$/im);\n  if (m && m[1]) {\n    return String(m[1])\n      .replace(/\\r/g, \"\")\n      .trim()\n      .replace(/^[\\\"“]+|[\\\"”]+$/g, \"\")\n      .trim();\n  }\n  return \"Untitled Story\";\n}\n\n\n// Use title from Split node if present, else parse from raw output\nconst storyTitle =\n  clean(input.storyTitle) ||\n  extractTitle(input.emailStory) ||\n  extractTitle(rawOutput) ||\n  \"Untitled Story\";\n\n\n// Page count: prefer Split node pageCount, else count markers, else fallback to expected\nlet actualPageCount = Number(input.pageCount) || 0;\nif (!actualPageCount) {\n  const pageMatches = rawOutput.match(/PAGE\\s+\\d+\\s*:/gi);\n  actualPageCount = pageMatches ? pageMatches.length : 0;\n}\nif (!actualPageCount) actualPageCount = expectedPageCount || 0;\n\n// Word count from storyText (cleaner)\nconst wordCount = storyText.split(/\\s+/).filter(Boolean).length;\n\n// Preview\nconst firstPagePreview = clean(storyText).substring(0, 200) + '...';\n\n// Avg words per page\nconst avgWordsPerPage = actualPageCount > 0 ? Math.round(wordCount / actualPageCount) : 0;\n\n// Illustration plan: prefer Split Story + Illustrations output\nlet illustrationPlan = String(input.illustrationPlan || '').trim();\n\nif (!illustrationPlan) {\n  try {\n    const split = $('Split Story + Illustrations').first().json;\n    illustrationPlan = String(split.illustrationPlan || '').trim();\n  } catch (e) {}\n}\n\n\nreturn {\n  json: {\n    recordId,\n\n    // what you store in Airtable\n    generatedStory: storyText,        // story without illustration lines\n    storyTitle,\n    illustrationPlan,                // <-- NEW for Airtable \"Illustration Plan\"\n\n    // metrics\n    wordCount,\n    pageCount: actualPageCount,\n    expectedPageCount,\n    avgWordsPerPage,\n\n    // specs\n    storyTone,\n    sentencesPerPage,\n    vocabularyLevel,\n\n    // child reference\n    childName,\n    childAge,\n\n    // preview + timestamp\n    firstPagePreview,\n    storyGeneratedAt: new Date().toISOString(),\n  },\n};\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3728,
+        608
+      ],
+      "id": "7845fb2d-6d82-48b7-8c2b-bd1b7c7984c8",
+      "name": "Extract Story Metadata"
+    },
+    {
+      "parameters": {
+        "description": "=Returns child details including character description, interests, pet, special objects, abilities, and favorite things for story personalisation.",
+        "jsCode": "// EMOTIONAL PURPOSE TOOL - NEW TOOL\n// Returns a STRING for the AI Agent to read\n// This tool handles Challenge Type and Desired Feelings\n// Copy/paste this into a NEW Code Tool node\n\nconst data = $input.first().json;\n\nconst childName = data.childName;\nconst childAge = data.childAge;\nconst storyType = data.storyType;\nconst desiredFeelings = data.desiredFeelings || [];\nconst values = data.values || [];\nconst challengeType = data.challengeType || 'None';\nconst challengeDetails = data.challengeDetails || '';\n\n// ============================================\n// BUILD EMOTIONAL PURPOSE CONTEXT\n// ============================================\n\nlet emotionalIntent = '';\nlet therapeuticGuidance = '';\nlet toneGuidance = '';\nlet endingRequirements = '';\n\n// Desired feelings drive emotional intent\nif (desiredFeelings.length > 0) {\n  emotionalIntent = `EMOTIONAL GOAL: Make ${childName} feel ${desiredFeelings.join(', ').toLowerCase()}.\n\nThis story exists to help ${childName} experience these specific emotions. Every element should support this emotional goal.`;\n} else {\n  emotionalIntent = `EMOTIONAL GOAL: Make ${childName} feel happy, engaged, and special.`;\n}\n\n// Challenge-specific therapeutic guidance\nif (challengeType !== 'None') {\n  therapeuticGuidance = `\\n**CHALLENGE SUPPORT: ${challengeType}**\\n`;\n  \n  switch(challengeType) {\n    case 'Fear of the dark':\n      therapeuticGuidance += `Therapeutic approach:\n- Show nighttime as peaceful and beautiful\n- Friendly elements in darkness (stars, moon, soft sounds)\n- ${childName} discovers dark is okay\n- NO scary things, monsters, or threats\n- Ends feeling safe and comfortable`;\n      break;\n      \n    case 'First day of school':\n      therapeuticGuidance += `Therapeutic approach:\n- ${childName} feels nervous but brave\n- Shows school/new experiences as exciting\n- ${childName} makes a friend or has success\n- Uses skills that transfer to school\n- Ends feeling capable and ready\n- MUST mention the actual school if name provided`;\n      break;\n      \n    case 'New sibling arriving':\n      therapeuticGuidance += `Therapeutic approach:\n- ${childName} has important role as big sibling\n- Shows parents still have time/love for ${childName}\n- Helping baby/sibling feels good\n- ${childName} is capable and important\n- Team approach to family`;\n      break;\n      \n    case 'Moving to a new house':\n      therapeuticGuidance += `Therapeutic approach:\n- Acknowledge saying goodbye is okay\n- New place has exciting possibilities\n- ${childName} can make it feel like home\n- Adventure helps with change\n- Brave about new experiences`;\n      break;\n      \n    case 'Doctor or dentist visit':\n      therapeuticGuidance += `Therapeutic approach:\n- Helpers are kind and gentle\n- Being nervous is okay, being brave anyway\n- Body staying healthy is good\n- ${childName} handles it well\n- Positive outcome`;\n      break;\n      \n    case 'Managing big feelings':\n      therapeuticGuidance += `Therapeutic approach:\n- Shows healthy ways to handle emotions\n- Feelings are okay, actions are chosen\n- ${childName} learns to regulate\n- Adults help when needed\n- Success in managing emotions`;\n      break;\n      \n    case 'Loss or grief':\n      therapeuticGuidance += `Therapeutic approach:\n- Gentle acknowledgment of loss\n- Memories last forever\n- Love continues\n- Okay to be sad\n- Finding comfort and healing`;\n      break;\n      \n    default:\n      therapeuticGuidance += `Address this challenge sensitively:\n${challengeDetails || 'Help child feel capable of handling this situation'}`;\n  }\n}\n\n// Tone guidance based on story type and feelings\nif (storyType === 'Bedtime calm') {\n  toneGuidance = `Tone: Calm, soothing, peaceful, gentle. No excitement or tension.`;\n} else if (storyType === 'Problem-solving') {\n  toneGuidance = `Tone: Encouraging, educational, confidence-building. \"You can do this\" feeling.`;\n} else {\n  // Adventure\n  if (desiredFeelings.includes('Calm and safe')) {\n    toneGuidance = `Tone: Gentle adventure - exciting but not scary. Safe exploration.`;\n  } else if (desiredFeelings.includes('Brave and capable')) {\n    toneGuidance = `Tone: Exciting, empowering, active. ${childName} as capable hero.`;\n  } else {\n    toneGuidance = `Tone: Uplifting, adventurous, fun. Positive and encouraging.`;\n  }\n}\n\n// Ending requirements based on desired feelings\nif (desiredFeelings.includes('Calm and safe') || desiredFeelings.includes('Ready for sleep')) {\n  endingRequirements = `Ending: Peaceful, safe, tucked in. Everything calm and settled.`;\n} else if (desiredFeelings.includes('Brave and capable') || desiredFeelings.includes('Proud of themselves')) {\n  endingRequirements = `Ending: Celebration of capability. ${childName} proud of achievement. Others recognize success.`;\n} else if (desiredFeelings.includes('Loved and special')) {\n  endingRequirements = `Ending: ${childName} knows they are loved and valued. Warm connection with others.`;\n} else {\n  endingRequirements = `Ending: Happy, satisfied, positive. ${childName} feels good.`;\n}\n\n// Values integration\nlet valuesGuidance = '';\nif (values.length > 0) {\n  valuesGuidance = `\\n**VALUES TO DEMONSTRATE:**\n${values.map(v => `- ${v}: Show ${childName} demonstrating this value naturally`).join('\\n')}`;\n}\n\n// ============================================\n// BUILD RESPONSE STRING\n// ============================================\n\nlet responseText = `${emotionalIntent}\n\n${toneGuidance}\n\n${endingRequirements}`;\n\nif (therapeuticGuidance) {\n  responseText += `\\n${therapeuticGuidance}`;\n}\n\nif (valuesGuidance) {\n  responseText += `\\n${valuesGuidance}`;\n}\n\nif (challengeDetails) {\n  responseText += `\\n\\n**SPECIFIC CHALLENGE DETAILS:**\n${challengeDetails}\n\nThis context should inform how the story addresses the challenge.`;\n}\n\n// Return just the string\nreturn responseText;"
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolCode",
+      "typeVersion": 1.3,
+      "position": [
+        3296,
+        928
+      ],
+      "id": "c6647415-0f10-4232-a023-1db2de79f6da",
+      "name": "Emotional Purpose Tool"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Split Story + Illustrations (FULL + ROBUST)\n// Outputs:\n// - storyTitle\n// - pages[] { pageNumber, storyText, illustrationText }\n// - storyOnly (no Illustration lines)\n// - illustrationPlan (one line per page)\n// - pageCount\n// - emailStory (raw story starting at COVER PAGE)\n// - emailStoryWithDedication (emailStory + dedication message)\n// - output (original raw)\n\nconst item = $input.first().json;\nconst raw = String(item.output ?? item.text ?? item.generatedStory ?? '').trim();\n\nif (!raw) {\n  throw new Error(\"Split Story + Illustrations: No story text found. Expected $json.output from AI Agent.\");\n}\n\nconst clean = (s) => String(s ?? \"\").replace(/\\r/g, \"\").trim();\n\n// --- Strip preamble and start at COVER PAGE for email ---\nfunction stripToCover(text) {\n  const patterns = [\n    /\\*\\*\\s*COVER\\s*PAGE\\s*\\*\\*/i,\n    /COVER\\s*PAGE\\s*:/i,\n    /COVER\\s*PAGE/i,\n  ];\n  for (const re of patterns) {\n    const m = text.match(re);\n    if (m && m.index !== undefined) return text.slice(m.index).trim();\n  }\n  return text.trim();\n}\n\n// --- Dedication message (pulled from Normalize Form Data if available) ---\nfunction getDedication() {\n  try {\n    const n = $('Normalize Form Data').first().json;\n    return clean(\n      n?.airtable?.[\"Dedication Message\"] ||\n      n?.raw?.[\"Dedication Message\"] ||\n      \"\"\n    );\n  } catch {\n    return \"\";\n  }\n}\n\n// --- Title extraction (handles Title: and **Title:** ) ---\nfunction extractTitle(text) {\n  const m = String(text || \"\").match(/^\\s*(?:\\*\\*)?\\s*Title\\s*(?:\\*\\*)?\\s*:\\s*(.+)\\s*$/im);\n  if (m && m[1]) {\n    return clean(m[1]).replace(/^[\\\"“]+|[\\\"”]+$/g, \"\").trim();\n  }\n\n  // fallback: first non-empty line after cover page\n  const t = stripToCover(text);\n  const lines = t.split(\"\\n\").map(l => l.trim()).filter(Boolean);\n  for (let i = 0; i < Math.min(lines.length, 12); i++) {\n    const line = lines[i];\n    if (/^(\\*\\*)?cover\\s*page/i.test(line)) continue;\n    if (/^(\\*\\*)?by\\s*:/i.test(line)) continue;\n    if (/^(\\*\\*)?page\\s+\\d+/i.test(line)) continue;\n    if (line.length >= 4 && line.length <= 120) return line.replace(/^\\*\\*+|\\*\\*+$/g, \"\").trim();\n  }\n\n  return \"Untitled Story\";\n}\n\n// --- Page markers (handles **PAGE 1:** and PAGE 1:) ---\nfunction findPageMarkers(text) {\n  const re = /(^|\\n)\\s*(?:\\*\\*)?(PAGE\\s+(\\d+)|FINAL\\s+PAGE)\\s*(?:\\*\\*)?\\s*:\\s*/gi;\n  const markers = [];\n  let match;\n  while ((match = re.exec(text)) !== null) {\n    const label = match[2];\n    const num = match[3] ? Number(match[3]) : null;\n    markers.push({ index: match.index + (match[1] ? match[1].length : 0), label, num });\n  }\n  return markers;\n}\n\n// --- Parse one page block, capturing Story + Illustration (markdown tolerant) ---\nfunction parsePageBlock(blockText) {\n  const lines = blockText.split(\"\\n\");\n\n  let inStory = false;\n  let inIllus = false;\n\n  const storyParts = [];\n  const illusParts = [];\n\n  for (let rawLine of lines) {\n    const t = rawLine.replace(/\\r/g, \"\").trim();\n    if (!t) continue;\n\n    // If page header contains inline story text: \"**PAGE 1:** blah blah\"\n    const inline = t.match(/^(?:\\*\\*)?(?:PAGE\\s+\\d+|FINAL\\s+PAGE)(?:\\*\\*)?\\s*:\\s*(.+)$/i);\n    if (inline && inline[1]) {\n      inStory = true;\n      inIllus = false;\n      storyParts.push(inline[1].trim());\n      continue;\n    }\n\n    // Skip plain page marker lines\n    if (/^(?:\\*\\*)?(?:PAGE\\s+\\d+|FINAL\\s+PAGE)(?:\\*\\*)?\\s*:/i.test(t)) continue;\n\n    // Story label: \"**Story:**\" or \"Story:\"\n    const sMatch = t.match(/^(?:\\*\\*)?\\s*Story\\s*(?:\\*\\*)?\\s*:\\s*(.*)$/i);\n    if (sMatch) {\n      inStory = true;\n      inIllus = false;\n      if (sMatch[1]) storyParts.push(sMatch[1].trim());\n      continue;\n    }\n\n    // Illustration label: \"**Illustration:**\" or \"Illustration:\"\n    const iMatch = t.match(/^(?:\\*\\*)?\\s*Illustration\\s*(?:\\*\\*)?\\s*:\\s*(.*)$/i);\n    if (iMatch) {\n      inStory = false;\n      inIllus = true;\n      if (iMatch[1]) illusParts.push(iMatch[1].trim());\n      continue;\n    }\n\n    // Accumulate\n    if (inStory) storyParts.push(t);\n    else if (inIllus) illusParts.push(t);\n    else {\n      // fallback: if no labels, treat as story line\n      if (!/^(?:\\*\\*)?\\s*Illustration\\s*(?:\\*\\*)?\\s*:/i.test(t)) {\n        storyParts.push(t);\n      }\n    }\n  }\n\n  const storyText = clean(storyParts.join(\" \").replace(/\\s+/g, \" \"));\n  let illustrationText = clean(illusParts.join(\" \").replace(/\\s+/g, \" \"));\n\n  // ensure illustration is one sentence\n  if (illustrationText) {\n    const s = illustrationText.split(/(?<=[.!?])\\s+/);\n    illustrationText = clean(s[0] ?? illustrationText);\n  }\n\n  return { storyText, illustrationText };\n}\n\n// --- Parse all pages ---\nfunction parsePages(text) {\n  const markers = findPageMarkers(text);\n\n  if (!markers.length) {\n    // fallback: one page\n    return [{ pageNumber: 1, storyText: clean(text), illustrationText: \"\" }];\n  }\n\n  const pages = [];\n  for (let i = 0; i < markers.length; i++) {\n    const start = markers[i].index;\n    const end = i < markers.length - 1 ? markers[i + 1].index : text.length;\n    const block = text.slice(start, end);\n\n    const { storyText, illustrationText } = parsePageBlock(block);\n\n    let pageNumber = markers[i].num;\n    if (!pageNumber) pageNumber = pages.length ? pages[pages.length - 1].pageNumber + 1 : 1;\n\n    pages.push({ pageNumber, storyText, illustrationText });\n  }\n\n  return pages;\n}\n\n// Build outputs\nconst emailStory = stripToCover(raw);\nconst dedicationMessage = getDedication();\n\nconst emailStoryWithDedication =\n  dedicationMessage\n    ? `${emailStory}\\n\\n---\\n**Dedication Message:** ${dedicationMessage}`\n    : emailStory;\n\nconst storyTitle = extractTitle(emailStory);\n\nconst pages = parsePages(emailStory);\n\n// storyOnly: keep page headings, but no Illustration lines\nconst storyOnly = pages\n  .map(p => `PAGE ${p.pageNumber}:\\n${p.storyText || \"\"}`.trim())\n  .join(\"\\n\\n\")\n  .trim();\n\nconst illustrationPlan = pages\n  .map(p => `Page ${p.pageNumber}: ${p.illustrationText || \"\"}`.trim())\n  .join(\"\\n\")\n  .trim();\n\nreturn [\n  {\n    json: {\n      output: raw,\n\n      // email-friendly versions\n      emailStory,\n      emailStoryWithDedication,\n\n      // structured versions for Airtable + later workflows\n      storyTitle,\n      pages,\n      pageCount: pages.length,\n      storyOnly,\n      illustrationPlan,\n    },\n  },\n];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3504,
+        608
+      ],
+      "id": "4b4ebba1-dd89-4a0e-95eb-3af8596c87cd",
+      "name": "Split Story + Illustrations"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Normalize Form Data (v6) - FULL (PATCHED)\n// - Supports multipart form: body.payload (JSON string) + optional $binary['Child Photo']\n// - Removes Hair/Physical fields (sets them blank; you can remove mappings in Airtable)\n// - Adds Airtable columns: Description, FileID, FileURL, UploadStatus\n// - Keeps existing behavior: Story Type normalization, Story Tone, \"Other\" merges\n// - PATCH: Ensures Airtable fields \"Length Preference\" and \"Format\" are always set (no more undefined)\n\nconst body = $json.body ?? $json;\n\n// payload may arrive as a JSON string\nlet src = body;\nif (typeof body?.payload === \"string\") {\n  try {\n    src = JSON.parse(body.payload);\n  } catch (e) {\n    // fallback to body as-is\n    src = body;\n  }\n}\n\nconst str = (v) => (v === null || v === undefined ? \"\" : String(v)).trim();\n\nconst arr = (v) => {\n  if (Array.isArray(v)) return v.map((x) => str(x)).filter(Boolean);\n  if (typeof v === \"string\") {\n    if (v.includes(\",\")) return v.split(\",\").map((x) => str(x)).filter(Boolean);\n    const s = str(v);\n    return s ? [s] : [];\n  }\n  return [];\n};\n\nconst toInt = (v) => {\n  const n = Number(v);\n  return Number.isFinite(n) ? n : null;\n};\n\nconst get = (name) => src?.[name];\n\n// Merge \"Other\" text into main field (no extra Airtable columns needed)\nfunction mergedOther(mainFieldName, otherFieldName) {\n  const main = str(get(mainFieldName));\n  if (main !== \"Other\") return main;\n  const other = str(get(otherFieldName));\n  return other || \"Other\";\n}\n\n// Canonical Story Type values\nfunction normalizeStoryType(raw) {\n  const s = str(raw).toLowerCase();\n  if (s.includes(\"bedtime\")) return \"Bedtime Story\";\n  if (s.includes(\"problem\")) return \"Problem-solving Story\";\n  if (s.includes(\"adventure\")) return \"Adventure Story\";\n  return \"Adventure Story\";\n}\n\nfunction storyToneFromType(storyType) {\n  if (storyType === \"Bedtime Story\") return \"Calm, soothing, safe, and sleepy\";\n  if (storyType === \"Problem-solving Story\") return \"Encouraging, thoughtful, and confidence-building\";\n  return \"Exciting, adventurous, and upbeat\";\n}\n\n// Detect photo upload (Webhook stores files in $binary)\nconst binaryKeys = Object.keys($binary ?? {});\nconst hasPhoto = binaryKeys.length > 0;\n\n// Prefer a consistent key name if present\nconst photoBinaryKey =\n  binaryKeys.includes(\"Child Photo\") ? \"Child Photo\" :\n  binaryKeys[0] || \"\";\n\n// Story Type + Tone\nconst storyType = normalizeStoryType(get(\"Story Type\"));\nconst storyTone = storyToneFromType(storyType);\n\n// Descriptive Words\nconst descriptiveWords = arr(get(\"Descriptive Words\"));\nconst descriptiveOther = str(get(\"Descriptive Words Other\"));\nconst descriptiveWordsFinal = descriptiveWords\n  .filter((w) => w.toLowerCase() !== \"other\")\n  .concat(descriptiveWords.some((w) => w === \"Other\") && descriptiveOther ? [descriptiveOther] : [])\n  .filter(Boolean);\n\nconst descriptiveWordsText = descriptiveWordsFinal.join(\", \");\n\n// Multi-select style fields\nconst desiredFeelingsArr = arr(get(\"Desired Feelings\"));\nconst desiredFeelingsText = desiredFeelingsArr.join(\", \");\n\nconst valuesArr = arr(get(\"Values\"));\nconst valuesText = valuesArr.join(\", \");\n\n// \"Other\" merges\nconst challengeTypeFinal = mergedOther(\"Challenge Type\", \"Challenge Type Other\");\nconst settingPreferenceFinal = mergedOther(\"Setting Preference\", \"Setting Preference Other\");\nconst specialMomentFinal = mergedOther(\"Special Moment\", \"Special Moment Other\");\nconst companionTypeFinal = mergedOther(\"Companion Type\", \"Companion Type Other\");\n\n// Environment: prefer Custom Environment when Environment=Other\nconst environmentRaw = mergedOther(\"Environment\", \"Environment Other\"); // (you’re using Custom Environment in form)\nconst customEnvironment = str(get(\"Custom Environment\"));\nconst environmentStored = (str(get(\"Environment\")) === \"Other\" && customEnvironment) ? customEnvironment : str(get(\"Environment\")) || environmentRaw;\n\n// NEW illustration fields (Airtable headers)\nconst description = str(get(\"Description\"));\n// UploadStatus (MUST match Airtable dropdown options exactly)\nlet uploadStatus = \"Description Provided\";\nif (hasPhoto) uploadStatus = \"Image Uploaded\";\n\n\n\n// ===== PATCH START: Length Preference + Format =====\n// These two were coming through as undefined in your Airtable mapping.\n// We force safe defaults if the form doesn't provide them.\nconst lengthPreferenceRaw = str(get(\"Length Preference\"));\nconst lengthPreference = lengthPreferenceRaw || \"Let age determine (recommended)\";\n\nconst formatRaw = str(get(\"Format\"));\n// If your form doesn’t currently send Format, default to Hardcover.\nconst format = formatRaw || \"Hardcover\";\n// ===== PATCH END =====\n\n// Airtable-ready object (keys MUST match Airtable headers exactly)\nconst airtable = {\n  \"Parent Name\": str(get(\"Parent Name\")),\n  \"Email\": str(get(\"Email\")),\n\n  \"Child Name\": str(get(\"Child Name\")),\n  \"Child Age\": toInt(get(\"Child Age\")),\n  \"Gender\": str(get(\"Gender\")),\n\n  // REMOVED from form: keep blank (or remove mapping in Airtable node)\n  \"Hair Color\": \"\",\n  \"Hair Style\": \"\",\n  \"Physical Representation\": \"\",\n\n  \"Story Type\": storyType,\n  \"Story Tone\": storyTone,\n\n  \"Descriptive Words\": descriptiveWordsText,\n\n  \"Interests\": str(get(\"Interests\")),\n  \"What Lights Them Up\": str(get(\"What Lights Them Up\")),\n\n  \"Desired Feelings\": desiredFeelingsText,\n  \"Values\": valuesText,\n\n  \"Challenge Type\": challengeTypeFinal,\n  \"Challenge Details\": str(get(\"Challenge Details\")),\n\n  \"Favorite Animal\": str(get(\"Favorite Animal\")),\n  \"Favourite Color\": str(get(\"Favourite Color\")),\n  \"Favorite Food\": str(get(\"Favorite Food\")),\n  \"Setting Preference\": settingPreferenceFinal,\n\n  \"Environment\": environmentStored,\n  \"Custom Environment\": customEnvironment, // keep if your Airtable has it\n  \"Town\": str(get(\"Town\")),\n  \"School Name\": str(get(\"School Name\")),\n  \"Local Places\": str(get(\"Local Places\")),\n  \"Upcoming Events\": str(get(\"Upcoming Events\")),\n\n  \"Has Companion\": str(get(\"Has Companion\")) || \"No\",\n  \"Companion Name\": str(get(\"Companion Name\")),\n  \"Companion Type\": companionTypeFinal,\n  \"Companion Age\": toInt(get(\"Companion Age\")),\n  \"Companion Trait\": str(get(\"Companion Trait\")),\n\n  \"Has Pet\": str(get(\"Has Pet\")) || \"No\",\n  \"Pet Name\": str(get(\"Pet Name\")),\n  \"Pet Type\": str(get(\"Pet Type\")),\n  \"Pet Description\": str(get(\"Pet Description\")),\n\n  \"Dedication Message\": str(get(\"Dedication Message\")),\n  \"Special Moment\": specialMomentFinal,\n  \"Words to Include\": str(get(\"Words to Include\")),\n  \"Topics to Avoid\": str(get(\"Topics to Avoid\")),\n  \"Special Objects\": str(get(\"Special Objects\")),\n  \"Special Ability\": str(get(\"Special Ability\")),\n\n  // ===== PATCHED FIELDS (these two fix your undefined issue) =====\n  \"Length Preference\": lengthPreference,\n  \"Format\": format,\n\n  // NEW columns you added\n  \"Description\": description,\n  \"FileID\": \"\",   // filled later by your Drive Upload + Airtable Update\n  \"FileURL\": \"\",  // filled later by your Drive Upload + Airtable Update\n  \"UploadStatus\": uploadStatus,\n};\n\n// Top-level convenience keys (helps your Airtable mappings not go undefined)\nreturn [\n  {\n    json: {\n      parentName: airtable[\"Parent Name\"],\n      email: airtable[\"Email\"],\n      childName: airtable[\"Child Name\"],\n      childAge: airtable[\"Child Age\"],\n      gender: airtable[\"Gender\"],\n\n      storyType: airtable[\"Story Type\"],\n      storyTone: airtable[\"Story Tone\"],\n\n      descriptiveWords: airtable[\"Descriptive Words\"],\n      desiredFeelings: airtable[\"Desired Feelings\"],\n      values: airtable[\"Values\"],\n\n      desiredFeelingsArray: desiredFeelingsArr,\n      valuesArray: valuesArr,\n      descriptiveWordsArray: descriptiveWordsFinal,\n\n      // Added convenience outputs (optional but helpful)\n      lengthPreference: airtable[\"Length Preference\"],\n      format: airtable[\"Format\"],\n\n      description: airtable[\"Description\"],\n      uploadStatus: airtable[\"UploadStatus\"],\n      photoBinaryKey,     // useful for Drive Upload node\n      hasPhoto,\n\n      airtable,\n      raw: src,\n    },\n  },\n];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1664,
+        576
+      ],
+      "id": "19f7c446-2ac3-4a77-ac82-20a2559c7be8",
+      "name": "Normalize Form Data"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Create Order Record": {
+      "main": [
+        [
+          {
+            "node": "Build Story Context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Order with Story": {
+      "main": [
+        [
+          {
+            "node": "Email Notification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Normalize Form Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Email Notification": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Story Type": {
+      "main": [
+        [
+          {
+            "node": "Adventure Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Bedtime Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Problem-Solving Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Adventure Agent": {
+      "main": [
+        [
+          {
+            "node": "Split Story + Illustrations",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Bedtime Agent": {
+      "main": [
+        [
+          {
+            "node": "Split Story + Illustrations",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Problem-Solving Agent": {
+      "main": [
+        [
+          {
+            "node": "Split Story + Illustrations",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anthropic Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Adventure Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          },
+          {
+            "node": "Bedtime Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          },
+          {
+            "node": "Problem-Solving Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Story Context": {
+      "main": [
+        [
+          {
+            "node": "Story Type",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Environment Context Tool": {
+      "ai_tool": [
+        [
+          {
+            "node": "Adventure Agent",
+            "type": "ai_tool",
+            "index": 0
+          },
+          {
+            "node": "Bedtime Agent",
+            "type": "ai_tool",
+            "index": 0
+          },
+          {
+            "node": "Problem-Solving Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Companion Integration Tool": {
+      "ai_tool": [
+        [
+          {
+            "node": "Bedtime Agent",
+            "type": "ai_tool",
+            "index": 0
+          },
+          {
+            "node": "Adventure Agent",
+            "type": "ai_tool",
+            "index": 0
+          },
+          {
+            "node": "Problem-Solving Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Personalization Tool": {
+      "ai_tool": [
+        [
+          {
+            "node": "Problem-Solving Agent",
+            "type": "ai_tool",
+            "index": 0
+          },
+          {
+            "node": "Adventure Agent",
+            "type": "ai_tool",
+            "index": 0
+          },
+          {
+            "node": "Bedtime Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Story Metadata": {
+      "main": [
+        [
+          {
+            "node": "Update Order with Story",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Emotional Purpose Tool": {
+      "ai_tool": [
+        [
+          {
+            "node": "Adventure Agent",
+            "type": "ai_tool",
+            "index": 0
+          },
+          {
+            "node": "Bedtime Agent",
+            "type": "ai_tool",
+            "index": 0
+          },
+          {
+            "node": "Problem-Solving Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Story + Illustrations": {
+      "main": [
+        [
+          {
+            "node": "Extract Story Metadata",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Form Data": {
+      "main": [
+        [
+          {
+            "node": "Create Order Record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timeSavedMode": "fixed",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "versionId": "027c4771-6427-4a42-86a2-aeff54d6eb47",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "f52fddd9141a7edfcb90f833c404290ce78fa55536db3323e989412d3123aa56"
+  },
+  "id": "NxkxQjOgUK4J8y0h",
+  "tags": [
+    {
+      "updatedAt": "2025-12-20T02:22:28.414Z",
+      "createdAt": "2025-12-20T02:22:28.414Z",
+      "id": "gIQBWXrYDIeNGb0F",
+      "name": "Storybooks"
+    }
+  ]
+}

@@ -1,0 +1,2231 @@
+ld-wysiwyg.php:22
+msgid "WYSIWYG Editor"
+msgstr "ویرایشگر WYSIWYG"
+
+#: includes/fields/class-acf-field-user.php:17
+msgid ""
+"Allows the selection of one or more users which can be used to create "
+"relationships between data objects."
+msgstr ""
+"اجازه میدهد که یک یا چند کاربر را انتخاب کنید که می تواند برای ایجاد رابطه "
+"بین داده های آبجکت ها مورد استفاده قرار گیرد."
+
+#: includes/fields/class-acf-field-url.php:20
+msgid "A text input specifically designed for storing web addresses."
+msgstr "یک ورودی متنی که به طور خاص برای ذخیره آدرس های وب طراحی شده است."
+
+#: includes/fields/class-acf-field-icon_picker.php:56
+#: includes/fields/class-acf-field-url.php:19
+msgid "URL"
+msgstr "نشانی وب"
+
+#: includes/fields/class-acf-field-true_false.php:24
+msgid ""
+"A toggle that allows you to pick a value of 1 or 0 (on or off, true or "
+"false, etc). Can be presented as a stylized switch or checkbox."
+msgstr ""
+"کلیدی که به شما امکان می دهد مقدار 1 یا 0 را انتخاب کنید (روشن یا خاموش، "
+"درست یا نادرست و غیره). می‌تواند به‌عنوان یک سوئیچ یا چک باکس تلطیف شده ارائه "
+"شود."
+
+#: includes/fields/class-acf-field-time_picker.php:24
+msgid ""
+"An interactive UI for picking a time. The time format can be customized "
+"using the field settings."
+msgstr ""
+"یک رابط کاربری تعاملی برای انتخاب زمان. قالب زمان را می توان با استفاده از "
+"تنظیمات فیلد سفارشی کرد."
+
+#: includes/fields/class-acf-field-textarea.php:23
+msgid "A basic textarea input for storing paragraphs of text."
+msgstr ""
+
+#: includes/fields/class-acf-field-text.php:23
+msgid "A basic text input, useful for storing single string values."
+msgstr ""
+
+#: includes/fields/class-acf-field-taxonomy.php:22
+msgid ""
+"Allows the selection of one or more taxonomy terms based on the criteria and "
+"options specified in the fields settings."
+msgstr ""
+
+#: includes/fields/class-acf-field-tab.php:25
+msgid ""
+"Allows you to group fields into tabbed sections in the edit screen. Useful "
+"for keeping fields organized and structured."
+msgstr ""
+
+#: includes/fields/class-acf-field-select.php:18
+msgid "A dropdown list with a selection of choices that you specify."
+msgstr ""
+
+#: includes/fields/class-acf-field-relationship.php:19
+msgid ""
+"A dual-column interface to select one or more posts, pages, or custom post "
+"type items to create a relationship with the item that you're currently "
+"editing. Includes options to search and filter."
+msgstr ""
+
+#: includes/fields/class-acf-field-range.php:23
+msgid ""
+"An input for selecting a numerical value within a specified range using a "
+"range slider element."
+msgstr ""
+
+#: includes/fields/class-acf-field-radio.php:24
+msgid ""
+"A group of radio button inputs that allows the user to make a single "
+"selection from values that you specify."
+msgstr ""
+
+#: includes/fields/class-acf-field-post_object.php:17
+msgid ""
+"An interactive and customizable UI for picking one or many posts, pages or "
+"post type items with the option to search. "
+msgstr ""
+
+#: includes/fields/class-acf-field-password.php:23
+msgid "An input for providing a password using a masked field."
+msgstr ""
+
+#: includes/fields/class-acf-field-page_link.php:457
+#: includes/fields/class-acf-field-post_object.php:366
+#: includes/fields/class-acf-field-relationship.php:565
+msgid "Filter by Post Status"
+msgstr "فیلتر بر اساس وضعیت پست"
+
+#: includes/fields/class-acf-field-page_link.php:24
+msgid ""
+"An interactive dropdown to select one or more posts, pages, custom post type "
+"items or archive URLs, with the option to search."
+msgstr ""
+
+#: includes/fields/class-acf-field-oembed.php:23
+msgid ""
+"An interactive component for embedding videos, images, tweets, audio and "
+"other content by making use of the native WordPress oEmbed functionality."
+msgstr ""
+
+#: includes/fields/class-acf-field-number.php:23
+msgid "An input limited to numerical values."
+msgstr ""
+
+#: includes/fields/class-acf-field-message.php:25
+msgid ""
+"Used to display a message to editors alongside other fields. Useful for "
+"providing additional context or instructions around your fields."
+msgstr ""
+
+#: includes/fields/class-acf-field-link.php:24
+msgid ""
+"Allows you to specify a link and its properties such as title and target "
+"using the WordPress native link picker."
+msgstr ""
+
+#: includes/fields/class-acf-field-image.php:24
+msgid "Uses the native WordPress media picker to upload, or choose images."
+msgstr ""
+
+#: includes/fields/class-acf-field-group.php:23
+msgid ""
+"Provides a way to structure fields into groups to better organize the data "
+"and the edit screen."
+msgstr ""
+
+#: includes/fields/class-acf-field-google-map.php:23
+msgid ""
+"An interactive UI for selecting a location using Google Maps. Requires a "
+"Google Maps API key and additional configuration to display correctly."
+msgstr ""
+
+#: includes/fields/class-acf-field-file.php:24
+msgid "Uses the native WordPress media picker to upload, or choose files."
+msgstr ""
+
+#: includes/fields/class-acf-field-email.php:23
+msgid "A text input specifically designed for storing email addresses."
+msgstr ""
+
+#: includes/fields/class-acf-field-date_time_picker.php:24
+msgid ""
+"An interactive UI for picking a date and time. The date return format can be "
+"customized using the field settings."
+msgstr ""
+
+#: includes/fields/class-acf-field-date_picker.php:24
+msgid ""
+"An interactive UI for picking a date. The date return format can be "
+"customized using the field settings."
+msgstr ""
+
+#: includes/fields/class-acf-field-color_picker.php:24
+msgid "An interactive UI for selecting a color, or specifying a Hex value."
+msgstr ""
+
+#: includes/fields/class-acf-field-checkbox.php:37
+msgid ""
+"A group of checkbox inputs that allow the user to select one, or multiple "
+"values that you specify."
+msgstr ""
+
+#: includes/fields/class-acf-field-button-group.php:25
+msgid ""
+"A group of buttons with values that you specify, users can choose one option "
+"from the values provided."
+msgstr ""
+
+#: includes/fields/class-acf-field-accordion.php:26
+msgid ""
+"Allows you to group and organize custom fields into collapsable panels that "
+"are shown while editing content. Useful for keeping large datasets tidy."
+msgstr ""
+
+#: includes/fields.php:450
+msgid ""
+"This provides a solution for repeating content such as slides, team members, "
+"and call-to-action tiles, by acting as a parent to a set of subfields which "
+"can be repeated again and again."
+msgstr ""
+
+#: includes/fields.php:440
+msgid ""
+"This provides an interactive interface for managing a collection of "
+"attachments. Most settings are similar to the Image field type. Additional "
+"settings allow you to specify where new attachments are added in the gallery "
+"and the minimum/maximum number of attachments allowed."
+msgstr ""
+
+#: includes/fields.php:430
+msgid ""
+"This provides a simple, structured, layout-based editor. The Flexible "
+"Content field allows you to define, create and manage content with total "
+"control by using layouts and subfields to design the available blocks."
+msgstr ""
+
+#: includes/fields.php:420
+msgid ""
+"This allows you to select and display existing fields. It does not duplicate "
+"any fields in the database, but loads and displays the selected fields at "
+"run-time. The Clone field can either replace itself with the selected fields "
+"or display the selected fields as a group of subfields."
+msgstr ""
+
+#: includes/fields.php:417
+msgctxt "noun"
+msgid "Clone"
+msgstr "کپی (هیچ)"
+
+#: includes/admin/views/global/navigation.php:86 includes/fields.php:332
+#: src/Site_Health/Site_Health.php:290
+msgid "PRO"
+msgstr ""
+
+#: includes/fields.php:330 includes/fields.php:387
+msgid "Advanced"
+msgstr ""
+
+#: includes/ajax/class-acf-ajax-local-json-diff.php:90
+msgid "JSON (newer)"
+msgstr ""
+
+#: includes/ajax/class-acf-ajax-local-json-diff.php:86
+msgid "Original"
+msgstr ""
+
+#: includes/ajax/class-acf-ajax-local-json-diff.php:60
+msgid "Invalid post ID."
+msgstr ""
+
+#: includes/ajax/class-acf-ajax-local-json-diff.php:52
+msgid "Invalid post type selected for review."
+msgstr ""
+
+#: includes/admin/views/global/navigation.php:192
+msgid "More"
+msgstr ""
+
+#: includes/admin/views/browse-fields-modal.php:96
+msgid "Tutorial"
+msgstr ""
+
+#: includes/admin/views/browse-fields-modal.php:73
+msgid "Select Field"
+msgstr ""
+
+#. translators: %s: A link to the popular fields used in ACF
+#: includes/admin/views/browse-fields-modal.php:60
+msgid "Try a different search term or browse %s"
+msgstr ""
+
+#: includes/admin/views/browse-fields-modal.php:57
+msgid "Popular fields"
+msgstr ""
+
+#. translators: %s: The invalid search term
+#: includes/admin/views/browse-fields-modal.php:50
+#: includes/fields/class-acf-field-icon_picker.php:115
+msgid "No search results for '%s'"
+msgstr ""
+
+#: includes/admin/views/browse-fields-modal.php:23
+msgid "Search fields..."
+msgstr ""
+
+#: includes/admin/views/browse-fields-modal.php:21
+msgid "Select Field Type"
+msgstr ""
+
+#: includes/admin/views/browse-fields-modal.php:4
+msgid "Popular"
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/list-empty.php:15
+msgid "Add Taxonomy"
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/list-empty.php:14
+msgid "Create custom taxonomies to classify post type content"
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/list-empty.php:13
+msgid "Add Your First Taxonomy"
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/basic-settings.php:122
+msgid "Hierarchical taxonomies can have descendants (like categories)."
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/basic-settings.php:107
+msgid "Makes a taxonomy visible on the frontend and in the admin dashboard."
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/basic-settings.php:91
+msgid "One or many post types that can be classified with this taxonomy."
+msgstr ""
+
+#. translators: example taxonomy
+#: includes/admin/views/acf-taxonomy/basic-settings.php:60
+msgid "genre"
+msgstr ""
+
+#. translators: example taxonomy
+#: includes/admin/views/acf-taxonomy/basic-settings.php:42
+msgid "Genre"
+msgstr ""
+
+#. translators: example taxonomy
+#: includes/admin/views/acf-taxonomy/basic-settings.php:25
+msgid "Genres"
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:1231
+msgid ""
+"Optional custom controller to use instead of `WP_REST_Terms_Controller `."
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:1175
+msgid "Expose this post type in the REST API."
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:1075
+msgid "Customize the query variable name"
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:1048
+msgid ""
+"Terms can be accessed using the non-pretty permalink, e.g., {query_var}"
+"={term_slug}."
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:1001
+msgid "Parent-child terms in URLs for hierarchical taxonomies."
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:961
+msgid "Customize the slug used in the URL"
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:944
+msgid "Permalinks for this taxonomy are disabled."
+msgstr ""
+
+#. translators: this string will be appended with the new permalink structure.
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:941
+msgid ""
+"Rewrite the URL using the taxonomy key as the slug. Your permalink structure "
+"will be"
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:933
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:1050
+#: includes/admin/views/acf-taxonomy/basic-settings.php:57
+msgid "Taxonomy Key"
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:931
+msgid "Select the type of permalink to use for this taxonomy."
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:916
+msgid "Display a column for the taxonomy on post type listing screens."
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:915
+msgid "Show Admin Column"
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:902
+msgid "Show the taxonomy in the quick/bulk edit panel."
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:901
+msgid "Quick Edit"
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:888
+msgid "List the taxonomy in the Tag Cloud Widget controls."
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:887
+msgid "Tag Cloud"
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:842
+msgid ""
+"A PHP function name to be called for sanitizing taxonomy data saved from a "
+"meta box."
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:841
+msgid "Meta Box Sanitization Callback"
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:821
+msgid "Register Meta Box Callback"
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:752
+msgid "No Meta Box"
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:751
+msgid "Custom Meta Box"
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:768
+msgid ""
+"Controls the meta box on the content editor screen. By default, the "
+"Categories meta box is shown for hierarchical taxonomies, and the Tags meta "
+"box is shown for non-hierarchical taxonomies."
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:767
+msgid "Meta Box"
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:746
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:773
+msgid "Categories Meta Box"
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:745
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:772
+msgid "Tags Meta Box"
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:704
+msgid "A link to a tag"
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:703
+msgid "Describes a navigation link block variation used in the block editor."
+msgstr ""
+
+#. translators: %s Singular form of taxonomy name
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:698
+msgid "A link to a %s"
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:683
+msgid "Tag Link"
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:682
+msgid ""
+"Assigns a title for navigation link block variation used in the block editor."
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:663
+msgid "← Go to tags"
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:662
+msgid ""
+"Assigns the text used to link back to the main index after updating a term."
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:661
+msgid "Back To Items"
+msgstr ""
+
+#. translators: %s Plural form of taxonomy name
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:657
+msgid "← Go to %s"
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:642
+msgid "Tags list"
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:641
+msgid "Assigns text to the table hidden heading."
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:622
+msgid "Tags list navigation"
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:621
+msgid "Assigns text to the table pagination hidden heading."
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:597
+msgid "Filter by category"
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:596
+msgid "Assigns text to the filter button in the posts lists table."
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:595
+msgid "Filter By Item"
+msgstr ""
+
+#. translators: %s Singular form of taxonomy name
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:591
+msgid "Filter by %s"
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:575
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:576
+msgid ""
+"The description is not prominent by default; however, some themes may show "
+"it."
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:574
+msgid "Describes the Description field on the Edit Tags screen."
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:573
+msgid "Description Field Description"
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:554
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:555
+msgid ""
+"Assign a parent term to create a hierarchy. The term Jazz, for example, "
+"would be the parent of Bebop and Big Band"
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:553
+msgid "Describes the Parent field on the Edit Tags screen."
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:552
+msgid "Parent Field Description"
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:538
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:539
+msgid ""
+"The \"slug\" is the URL-friendly version of the name. It is usually all "
+"lower case and contains only letters, numbers, and hyphens."
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:537
+msgid "Describes the Slug field on the Edit Tags screen."
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:536
+msgid "Slug Field Description"
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:522
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:523
+msgid "The name is how it appears on your site"
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:521
+msgid "Describes the Name field on the Edit Tags screen."
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:520
+msgid "Name Field Description"
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:507
+msgid "No tags"
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:506
+msgid ""
+"Assigns the text displayed in the posts and media list tables when no tags "
+"or categories are available."
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:505
+msgid "No Terms"
+msgstr ""
+
+#. translators: %s Plural form of taxonomy name
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:501
+msgid "No %s"
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:486
+msgid "No tags found"
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:485
+msgid ""
+"Assigns the text displayed when clicking the 'choose from most used' text in "
+"the taxonomy meta box when no tags are available, and assigns the text used "
+"in the terms list table when there are no items for a taxonomy."
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:484
+msgid "Not Found"
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:463
+msgid "Assigns text to the Title field of the Most Used tab."
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:462
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:464
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:465
+msgid "Most Used"
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:444
+msgid "Choose from the most used tags"
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:443
+msgid ""
+"Assigns the 'choose from most used' text used in the meta box when "
+"JavaScript is disabled. Only used on non-hierarchical taxonomies."
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:442
+msgid "Choose From Most Used"
+msgstr ""
+
+#. translators: %s Plural form of taxonomy name
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:438
+msgid "Choose from the most used %s"
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:418
+msgid "Add or remove tags"
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:417
+msgid ""
+"Assigns the add or remove items text used in the meta box when JavaScript is "
+"disabled. Only used on non-hierarchical taxonomies"
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:416
+msgid "Add Or Remove Items"
+msgstr ""
+
+#. translators: %s Plural form of taxonomy name
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:412
+msgid "Add or remove %s"
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:392
+msgid "Separate tags with commas"
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:391
+msgid ""
+"Assigns the separate item with commas text used in the taxonomy meta box. "
+"Only used on non-hierarchical taxonomies."
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:390
+msgid "Separate Items With Commas"
+msgstr ""
+
+#. translators: %s Plural form of taxonomy name
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:386
+msgid "Separate %s with commas"
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:366
+msgid "Popular Tags"
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:365
+msgid "Assigns popular items text. Only used for non-hierarchical taxonomies."
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:364
+msgid "Popular Items"
+msgstr ""
+
+#. translators: %s Plural form of taxonomy name
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:361
+msgid "Popular %s"
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:347
+msgid "Search Tags"
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:346
+msgid "Assigns search items text."
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:323
+msgid "Parent Category:"
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:322
+msgid "Assigns parent item text, but with a colon (:) added to the end."
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:321
+msgid "Parent Item With Colon"
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:298
+msgid "Parent Category"
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:297
+msgid "Assigns parent item text. Only used on hierarchical taxonomies."
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:296
+msgid "Parent Item"
+msgstr ""
+
+#. translators: %s Singular form of taxonomy name
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:293
+msgid "Parent %s"
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:278
+msgid "New Tag Name"
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:277
+msgid "Assigns the new item name text."
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:276
+msgid "New Item Name"
+msgstr ""
+
+#. translators: %s Singular form of taxonomy name
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:273
+msgid "New %s Name"
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:258
+msgid "Add New Tag"
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:257
+msgid "Assigns the add new item text."
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:238
+msgid "Update Tag"
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:237
+msgid "Assigns the update item text."
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:236
+msgid "Update Item"
+msgstr ""
+
+#. translators: %s Singular form of taxonomy name
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:233
+msgid "Update %s"
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:218
+msgid "View Tag"
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:217
+msgid "In the admin bar to view term during editing."
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:198
+msgid "Edit Tag"
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:197
+msgid "At the top of the editor screen when editing a term."
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:178
+msgid "All Tags"
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:177
+msgid "Assigns the all items text."
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:158
+msgid "Assigns the menu name text."
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:157
+msgid "Menu Label"
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:131
+msgid "Active taxonomies are enabled and registered with WordPress."
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:115
+msgid "A descriptive summary of the taxonomy."
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:95
+msgid "A descriptive summary of the term."
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:94
+msgid "Term Description"
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:76
+msgid "Single word, no spaces. Underscores and dashes allowed."
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:75
+msgid "Term Slug"
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:56
+msgid "The name of the default term."
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:55
+msgid "Term Name"
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:41
+msgid ""
+"Create a term for the taxonomy that cannot be deleted. It will not be "
+"selected for posts by default."
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:40
+msgid "Default Term"
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:28
+msgid ""
+"Whether terms in this taxonomy should be sorted in the order they are "
+"provided to `wp_set_object_terms()`."
+msgstr ""
+
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:27
+msgid "Sort Terms"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/list-empty.php:14
+msgid "Add Post Type"
+msgstr "افزودن نوع پست"
+
+#: includes/admin/views/acf-post-type/list-empty.php:13
+msgid ""
+"Expand the functionality of WordPress beyond standard posts and pages with "
+"custom post types."
+msgstr ""
+"قابلیت‌های وردپرس را فراتر از نوشته‌ها و برگه‌های استاندارد با انواع پست سفارشی "
+"توسعه دهید."
+
+#: includes/admin/views/acf-post-type/list-empty.php:12
+msgid "Add Your First Post Type"
+msgstr "اولین نوع پست سفارشی خود را اضافه کنید"
+
+#: includes/admin/views/acf-post-type/basic-settings.php:136
+#: includes/admin/views/acf-taxonomy/basic-settings.php:135
+msgid "I know what I'm doing, show me all the options."
+msgstr ""
+
+#: includes/admin/views/acf-post-type/basic-settings.php:135
+#: includes/admin/views/acf-taxonomy/basic-settings.php:134
+msgid "Advanced Configuration"
+msgstr "پیکربندی پیشرفته"
+
+#: includes/admin/views/acf-post-type/basic-settings.php:123
+msgid "Hierarchical post types can have descendants (like pages)."
+msgstr ""
+
+#: includes/admin/views/acf-post-type/basic-settings.php:122
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:1000
+#: includes/admin/views/acf-taxonomy/basic-settings.php:121
+msgid "Hierarchical"
+msgstr "سلسله‌مراتبی"
+
+#: includes/admin/views/acf-post-type/basic-settings.php:107
+msgid "Visible on the frontend and in the admin dashboard."
+msgstr ""
+
+#: includes/admin/views/acf-post-type/basic-settings.php:106
+#: includes/admin/views/acf-taxonomy/basic-settings.php:106
+msgid "Public"
+msgstr "عمومی"
+
+#. translators: example post type
+#: includes/admin/views/acf-post-type/basic-settings.php:59
+msgid "movie"
+msgstr "movie"
+
+#: includes/admin/views/acf-post-type/basic-settings.php:57
+msgid "Lower case letters, underscores and dashes only, Max 20 characters."
+msgstr ""
+
+#. translators: example post type
+#: includes/admin/views/acf-post-type/basic-settings.php:41
+msgid "Movie"
+msgstr "فیلم"
+
+#: includes/admin/views/acf-post-type/basic-settings.php:39
+#: includes/admin/views/acf-taxonomy/basic-settings.php:40
+msgid "Singular Label"
+msgstr "برچسب مفرد"
+
+#. translators: example post type
+#: includes/admin/views/acf-post-type/basic-settings.php:24
+msgid "Movies"
+msgstr "فیلم‌ها"
+
+#: includes/admin/views/acf-post-type/basic-settings.php:22
+#: includes/admin/views/acf-taxonomy/basic-settings.php:23
+msgid "Plural Label"
+msgstr "برچسب جمع"
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:1313
+msgid ""
+"Optional custom controller to use instead of `WP_REST_Posts_Controller`."
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:1312
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:1230
+msgid "Controller Class"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:1294
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:1211
+msgid "The namespace part of the REST API URL."
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:1293
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:1210
+msgid "Namespace Route"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:1275
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:1192
+msgid "The base URL for the post type REST API URLs."
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:1274
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:1191
+msgid "Base URL"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:1260
+msgid ""
+"Exposes this post type in the REST API. Required to use the block editor."
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:1259
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:1174
+msgid "Show In REST API"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:1238
+msgid "Customize the query variable name."
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:1237
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:1074
+msgid "Query Variable"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:1215
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:1052
+msgid "No Query Variable Support"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:1214
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:1051
+msgid "Custom Query Variable"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:1211
+msgid ""
+"Items can be accessed using the non-pretty permalink, eg. {post_type}"
+"={post_slug}."
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:1210
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:1047
+msgid "Query Variable Support"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:1185
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:1023
+msgid "URLs for an item and items can be accessed with a query string."
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:1184
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:1022
+msgid "Publicly Queryable"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:1163
+msgid "Custom slug for the Archive URL."
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:1162
+msgid "Archive Slug"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:1149
+msgid ""
+"Has an item archive that can be customized with an archive template file in "
+"your theme."
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:1148
+msgid "Archive"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:1128
+msgid "Pagination support for the items URLs such as the archives."
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:1127
+msgid "Pagination"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:1110
+msgid "RSS feed URL for the post type items."
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:1109
+msgid "Feed URL"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:1091
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:981
+msgid ""
+"Alters the permalink structure to add the `WP_Rewrite::$front` prefix to "
+"URLs."
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:1090
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:980
+msgid "Front URL Prefix"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:1071
+msgid "Customize the slug used in the URL."
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:1070
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:960
+msgid "URL Slug"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:1054
+msgid "Permalinks for this post type are disabled."
+msgstr ""
+
+#. translators: this string will be appended with the new permalink structure.
+#: includes/admin/views/acf-post-type/advanced-settings.php:1053
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:943
+msgid ""
+"Rewrite the URL using a custom slug defined in the input below. Your "
+"permalink structure will be"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:1045
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:935
+msgid "No Permalink (prevent URL rewriting)"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:1044
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:934
+msgid "Custom Permalink"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:1043
+#: includes/admin/views/acf-post-type/advanced-settings.php:1213
+#: includes/admin/views/acf-post-type/basic-settings.php:56
+msgid "Post Type Key"
+msgstr "کلید نوع پست"
+
+#. translators: this string will be appended with the new permalink structure.
+#: includes/admin/views/acf-post-type/advanced-settings.php:1041
+#: includes/admin/views/acf-post-type/advanced-settings.php:1051
+msgid ""
+"Rewrite the URL using the post type key as the slug. Your permalink "
+"structure will be"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:1039
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:930
+msgid "Permalink Rewrite"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:1025
+msgid "Delete items by a user when that user is deleted."
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:1024
+msgid "Delete With User"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:1010
+msgid "Allow the post type to be exported from 'Tools' > 'Export'."
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:1009
+msgid "Can Export"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:978
+msgid "Optionally provide a plural to be used in capabilities."
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:977
+msgid "Plural Capability Name"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:959
+msgid "Choose another post type to base the capabilities for this post type."
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:958
+msgid "Singular Capability Name"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:944
+msgid ""
+"By default the capabilities of the post type will inherit the 'Post' "
+"capability names, eg. edit_post, delete_posts. Enable to use post type "
+"specific capabilities, eg. edit_{singular}, delete_{plural}."
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:943
+msgid "Rename Capabilities"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:928
+msgid "Exclude From Search"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:915
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:874
+msgid ""
+"Allow items to be added to menus in the 'Appearance' > 'Menus' screen. Must "
+"be turned on in 'Screen options'."
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:914
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:873
+msgid "Appearance Menus Support"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:896
+msgid "Appears as an item in the 'New' menu in the admin bar."
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:895
+msgid "Show In Admin Bar"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:861
+msgid "Custom Meta Box Callback"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:822
+#: includes/fields/class-acf-field-icon_picker.php:643
+msgid "Menu Icon"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:778
+msgid "The position in the sidebar menu in the admin dashboard."
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:777
+msgid "Menu Position"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:759
+msgid ""
+"By default the post type will get a new top level item in the admin menu. If "
+"an existing top level item is supplied here, the post type will be added as "
+"a submenu item under it."
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:758
+msgid "Admin Menu Parent"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:739
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:734
+msgid "Admin editor navigation in the sidebar menu."
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:738
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:733
+msgid "Show In Admin Menu"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:725
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:719
+msgid "Items can be edited and managed in the admin dashboard."
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:724
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:718
+msgid "Show In UI"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:694
+msgid "A link to a post."
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:693
+msgid "Description for a navigation link block variation."
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:692
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:702
+msgid "Item Link Description"
+msgstr ""
+
+#. translators: %s Singular form of post type name
+#: includes/admin/views/acf-post-type/advanced-settings.php:688
+msgid "A link to a %s."
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:673
+msgid "Post Link"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:672
+msgid "Title for a navigation link block variation."
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:671
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:681
+msgid "Item Link"
+msgstr ""
+
+#. translators: %s Singular form of post type name
+#. translators: %s Singular form of taxonomy name
+#: includes/admin/views/acf-post-type/advanced-settings.php:668
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:678
+msgid "%s Link"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:653
+msgid "Post updated."
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:652
+msgid "In the editor notice after an item is updated."
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:651
+msgid "Item Updated"
+msgstr ""
+
+#. translators: %s Singular form of post type name
+#: includes/admin/views/acf-post-type/advanced-settings.php:648
+msgid "%s updated."
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:633
+msgid "Post scheduled."
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:632
+msgid "In the editor notice after scheduling an item."
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:631
+msgid "Item Scheduled"
+msgstr ""
+
+#. translators: %s Singular form of post type name
+#: includes/admin/views/acf-post-type/advanced-settings.php:628
+msgid "%s scheduled."
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:613
+msgid "Post reverted to draft."
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:612
+msgid "In the editor notice after reverting an item to draft."
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:611
+msgid "Item Reverted To Draft"
+msgstr ""
+
+#. translators: %s Singular form of post type name
+#: includes/admin/views/acf-post-type/advanced-settings.php:608
+msgid "%s reverted to draft."
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:593
+msgid "Post published privately."
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:592
+msgid "In the editor notice after publishing a private item."
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:591
+msgid "Item Published Privately"
+msgstr ""
+
+#. translators: %s Singular form of post type name
+#: includes/admin/views/acf-post-type/advanced-settings.php:588
+msgid "%s published privately."
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:573
+msgid "Post published."
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:572
+msgid "In the editor notice after publishing an item."
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:571
+msgid "Item Published"
+msgstr ""
+
+#. translators: %s Singular form of post type name
+#: includes/admin/views/acf-post-type/advanced-settings.php:568
+msgid "%s published."
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:553
+msgid "Posts list"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:552
+msgid "Used by screen readers for the items list on the post type list screen."
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:551
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:640
+msgid "Items List"
+msgstr ""
+
+#. translators: %s Plural form of post type name
+#. translators: %s Plural form of taxonomy name
+#: includes/admin/views/acf-post-type/advanced-settings.php:548
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:637
+msgid "%s list"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:533
+msgid "Posts list navigation"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:532
+msgid ""
+"Used by screen readers for the filter list pagination on the post type list "
+"screen."
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:531
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:620
+msgid "Items List Navigation"
+msgstr ""
+
+#. translators: %s Plural form of post type name
+#. translators: %s Plural form of taxonomy name
+#: includes/admin/views/acf-post-type/advanced-settings.php:528
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:617
+msgid "%s list navigation"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:512
+msgid "Filter posts by date"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:511
+msgid ""
+"Used by screen readers for the filter by date heading on the post type list "
+"screen."
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:510
+msgid "Filter Items By Date"
+msgstr ""
+
+#. translators: %s Plural form of post type name
+#: includes/admin/views/acf-post-type/advanced-settings.php:506
+msgid "Filter %s by date"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:491
+msgid "Filter posts list"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:490
+msgid ""
+"Used by screen readers for the filter links heading on the post type list "
+"screen."
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:489
+msgid "Filter Items List"
+msgstr ""
+
+#. translators: %s Plural form of post type name
+#: includes/admin/views/acf-post-type/advanced-settings.php:485
+msgid "Filter %s list"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:469
+msgid "In the media modal showing all media uploaded to this item."
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:468
+msgid "Uploaded To This Item"
+msgstr ""
+
+#. translators: %s Singular form of post type name
+#: includes/admin/views/acf-post-type/advanced-settings.php:464
+msgid "Uploaded to this %s"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:449
+msgid "Insert into post"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:448
+msgid "As the button label when adding media to content."
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:447
+msgid "Insert Into Media Button"
+msgstr ""
+
+#. translators: %s Singular form of post type name
+#: includes/admin/views/acf-post-type/advanced-settings.php:443
+msgid "Insert into %s"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:428
+msgid "Use as featured image"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:427
+msgid ""
+"As the button label for selecting to use an image as the featured image."
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:426
+msgid "Use Featured Image"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:413
+msgid "Remove featured image"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:412
+msgid "As the button label when removing the featured image."
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:411
+msgid "Remove Featured Image"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:398
+msgid "Set featured image"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:397
+msgid "As the button label when setting the featured image."
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:396
+msgid "Set Featured Image"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:383
+msgid "Featured image"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:382
+msgid "In the editor used for the title of the featured image meta box."
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:381
+msgid "Featured Image Meta Box"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:368
+msgid "Post Attributes"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:367
+msgid "In the editor used for the title of the post attributes meta box."
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:366
+msgid "Attributes Meta Box"
+msgstr ""
+
+#. translators: %s Singular form of post type name
+#: includes/admin/views/acf-post-type/advanced-settings.php:363
+msgid "%s Attributes"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:348
+msgid "Post Archives"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:347
+msgid ""
+"Adds 'Post Type Archive' items with this label to the list of posts shown "
+"when adding items to an existing menu in a CPT with archives enabled. Only "
+"appears when editing menus in 'Live Preview' mode and a custom archive slug "
+"has been provided."
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:346
+msgid "Archives Nav Menu"
+msgstr ""
+
+#. translators: %s Singular form of post type name
+#: includes/admin/views/acf-post-type/advanced-settings.php:343
+msgid "%s Archives"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:328
+msgid "No posts found in Trash"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:327
+msgid ""
+"At the top of the post type list screen when there are no posts in the trash."
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:326
+msgid "No Items Found in Trash"
+msgstr ""
+
+#. translators: %s Plural form of post type name
+#: includes/admin/views/acf-post-type/advanced-settings.php:322
+msgid "No %s found in Trash"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:307
+msgid "No posts found"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:306
+msgid ""
+"At the top of the post type list screen when there are no posts to display."
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:305
+msgid "No Items Found"
+msgstr ""
+
+#. translators: %s Plural form of post type name
+#. translators: %s Plural form of taxonomy name
+#: includes/admin/views/acf-post-type/advanced-settings.php:301
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:480
+msgid "No %s found"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:286
+msgid "Search Posts"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:285
+msgid "At the top of the items screen when searching for an item."
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:284
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:345
+msgid "Search Items"
+msgstr ""
+
+#. translators: %s Singular form of post type name
+#. translators: %s Plural form of taxonomy name
+#: includes/admin/views/acf-post-type/advanced-settings.php:281
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:342
+msgid "Search %s"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:266
+msgid "Parent Page:"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:265
+msgid "For hierarchical types in the post type list screen."
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:264
+msgid "Parent Item Prefix"
+msgstr ""
+
+#. translators: %s Singular form of post type name
+#. translators: %s Singular form of taxonomy name
+#: includes/admin/views/acf-post-type/advanced-settings.php:261
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:318
+msgid "Parent %s:"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:246
+msgid "New Post"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:244
+msgid "New Item"
+msgstr ""
+
+#. translators: %s Singular form of post type name
+#: includes/admin/views/acf-post-type/advanced-settings.php:241
+msgid "New %s"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:206
+#: includes/admin/views/acf-post-type/advanced-settings.php:226
+msgid "Add New Post"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:205
+msgid "At the top of the editor screen when adding a new item."
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:204
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:256
+msgid "Add New Item"
+msgstr ""
+
+#. translators: %s Singular form of post type name
+#. translators: %s Singular form of taxonomy name
+#: includes/admin/views/acf-post-type/advanced-settings.php:201
+#: includes/admin/views/acf-post-type/advanced-settings.php:221
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:253
+msgid "Add New %s"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:186
+msgid "View Posts"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:185
+msgid ""
+"Appears in the admin bar in the 'All Posts' view, provided the post type "
+"supports archives and the home page is not an archive of that post type."
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:184
+msgid "View Items"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:166
+msgid "View Post"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:165
+msgid "In the admin bar to view item when editing it."
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:164
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:216
+msgid "View Item"
+msgstr ""
+
+#. translators: %s Singular form of post type name
+#. translators: %s Plural form of post type name
+#. translators: %s Singular form of taxonomy name
+#: includes/admin/views/acf-post-type/advanced-settings.php:161
+#: includes/admin/views/acf-post-type/advanced-settings.php:181
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:213
+msgid "View %s"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:146
+msgid "Edit Post"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:145
+msgid "At the top of the editor screen when editing an item."
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:144
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:196
+msgid "Edit Item"
+msgstr ""
+
+#. translators: %s Singular form of post type name
+#. translators: %s Singular form of taxonomy name
+#: includes/admin/views/acf-post-type/advanced-settings.php:141
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:193
+msgid "Edit %s"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:126
+msgid "All Posts"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:125
+#: includes/admin/views/acf-post-type/advanced-settings.php:225
+#: includes/admin/views/acf-post-type/advanced-settings.php:245
+msgid "In the post type submenu in the admin dashboard."
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:124
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:176
+msgid "All Items"
+msgstr ""
+
+#. translators: %s Plural form of post type name
+#. translators: %s Plural form of taxonomy name
+#: includes/admin/views/acf-post-type/advanced-settings.php:121
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:173
+msgid "All %s"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:105
+msgid "Admin menu name for the post type."
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:104
+msgid "Menu Name"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:90
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:142
+msgid "Regenerate all labels using the Singular and Plural labels"
+msgstr "تولید دوباره تمامی برچسب‌های مفرد و جمعی"
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:88
+#: includes/admin/views/acf-taxonomy/advanced-settings.php:140
+msgid "Regenerate"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:79
+msgid "Active post types are enabled and registered with WordPress."
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:63
+msgid "A descriptive summary of the post type."
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:48
+msgid "Add Custom"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:42
+msgid "Enable various features in the content editor."
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:31
+msgid "Post Formats"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:25
+msgid "Editor"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:24
+msgid "Trackbacks"
+msgstr ""
+
+#: includes/admin/views/acf-post-type/basic-settings.php:87
+msgid "Select existing taxonomies to classify items of the post type."
+msgstr "طبقه‌بندی‌های موجود را برای دسته‌بندی کردن آیتم‌های نوع پست انتخاب نمایید."
+
+#: includes/admin/views/acf-field-group/field.php:158
+msgid "Browse Fields"
+msgstr ""
+
+#: includes/admin/tools/class-acf-admin-tool-import.php:287
+msgid "Nothing to import"
+msgstr ""
+
+#: includes/admin/tools/class-acf-admin-tool-import.php:282
+msgid ". The Custom Post Type UI plugin can be deactivated."
+msgstr ""
+
+#. translators: %d - number of items imported from CPTUI
+#: includes/admin/tools/class-acf-admin-tool-import.php:273
+msgid "Imported %d item from Custom Post Type UI -"
+msgid_plural "Imported %d items from Custom Post Type UI -"
+msgstr[0] ""
+
+#: includes/admin/tools/class-acf-admin-tool-import.php:257
+msgid "Failed to import taxonomies."
+msgstr ""
+
+#: includes/admin/tools/class-acf-admin-tool-import.php:239
+msgid "Failed to import post types."
+msgstr ""
+
+#: includes/admin/tools/class-acf-admin-tool-import.php:228
+msgid "Nothing from Custom Post Type UI plugin selected for import."
+msgstr ""
+
+#: includes/admin/tools/class-acf-admin-tool-import.php:204
+msgid "Imported 1 item"
+msgid_plural "Imported %s items"
+msgstr[0] ""
+
+#: includes/admin/tools/class-acf-admin-tool-import.php:119
+msgid ""
+"Importing a Post Type or Taxonomy with the same key as one that already "
+"exists will overwrite the settings for the existing Post Type or Taxonomy "
+"with those of the import."
+msgstr ""
+
+#: includes/admin/tools/class-acf-admin-tool-import.php:108
+#: includes/admin/tools/class-acf-admin-tool-import.php:124
+msgid "Import from Custom Post Type UI"
+msgstr ""
+
+#: includes/admin/tools/class-acf-admin-tool-export.php:354
+msgid ""
+"The following code can be used to register a local version of the selected "
+"items. Storing field groups, post types, or taxonomies locally can provide "
+"many benefits such as faster load times, version control & dynamic fields/"
+"settings. Simply copy and paste the following code to your theme's "
+"functions.php file or include it within an external file, then deactivate or "
+"delete the items from the ACF admin."
+msgstr ""
+
+#: includes/admin/tools/class-acf-admin-tool-export.php:353
+msgid "Export - Generate PHP"
+msgstr ""
+
+#: includes/admin/tools/class-acf-admin-tool-export.php:330
+msgid "Export"
+msgstr ""
+
+#: includes/admin/tools/class-acf-admin-tool-export.php:264
+msgid "Select Taxonomies"
+msgstr ""
+
+#: includes/admin/tools/class-acf-admin-tool-export.php:239
+msgid "Select Post Types"
+msgstr ""
+
+#: includes/admin/tools/class-acf-admin-tool-export.php:155
+msgid "Exported 1 item."
+msgid_plural "Exported %s items."
+msgstr[0] ""
+
+#: includes/admin/post-types/admin-taxonomy.php:127
+msgid "Category"
+msgstr "دسته"
+
+#: includes/admin/post-types/admin-taxonomy.php:125
+msgid "Tag"
+msgstr "برچسب"
+
+#. translators: %s taxonomy name
+#: includes/admin/post-types/admin-taxonomy.php:82
+msgid "%s taxonomy created"
+msgstr ""
+
+#. translators: %s taxonomy name
+#: includes/admin/post-types/admin-taxonomy.php:76
+msgid "%s taxonomy updated"
+msgstr ""
+
+#: includes/admin/post-types/admin-taxonomy.php:56
+msgid "Taxonomy draft updated."
+msgstr ""
+
+#: includes/admin/post-types/admin-taxonomy.php:55
+msgid "Taxonomy scheduled for."
+msgstr ""
+
+#: includes/admin/post-types/admin-taxonomy.php:54
+msgid "Taxonomy submitted."
+msgstr ""
+
+#: includes/admin/post-types/admin-taxonomy.php:53
+msgid "Taxonomy saved."
+msgstr ""
+
+#: includes/admin/post-types/admin-taxonomy.php:49
+msgid "Taxonomy deleted."
+msgstr ""
+
+#: includes/admin/post-types/admin-taxonomy.php:48
+msgid "Taxonomy updated."
+msgstr ""
+
+#: includes/admin/post-types/admin-taxonomies.php:347
+#: includes/admin/post-types/admin-taxonomy.php:153
+msgid ""
+"This taxonomy could not be registered because its key is in use by another "
+"taxonomy registered by another plugin or theme."
+msgstr ""
+
+#. translators: %s number of taxonomies synchronized
+#: includes/admin/post-types/admin-taxonomies.php:329
+msgid "Taxonomy synchronized."
+msgid_plural "%s taxonomies synchronized."
+msgstr[0] ""
+
+#. translators: %s number of taxonomies duplicated
+#: includes/admin/post-types/admin-taxonomies.php:322
+msgid "Taxonomy duplicated."
+msgid_plural "%s taxonomies duplicated."
+msgstr[0] ""
+
+#. translators: %s number of taxonomies deactivated
+#: includes/admin/post-types/admin-taxonomies.php:315
+msgid "Taxonomy deactivated."
+msgid_plural "%s taxonomies deactivated."
+msgstr[0] ""
+
+#. translators: %s number of taxonomies activated
+#: includes/admin/post-types/admin-taxonomies.php:308
+msgid "Taxonomy activated."
+msgid_plural "%s taxonomies activated."
+msgstr[0] ""
+
+#: includes/admin/post-types/admin-taxonomies.php:109
+msgid "Terms"
+msgstr "شرایط"
+
+#. translators: %s number of post types synchronized
+#: includes/admin/post-types/admin-post-types.php:323
+msgid "Post type synchronized."
+msgid_plural "%s post types synchronized."
+msgstr[0] ""
+
+#. translators: %s number of post types duplicated
+#: includes/admin/post-types/admin-post-types.php:316
+msgid "Post type duplicated."
+msgid_plural "%s post types duplicated."
+msgstr[0] ""
+
+#. translators: %s number of post types deactivated
+#: includes/admin/post-types/admin-post-types.php:309
+msgid "Post type deactivated."
+msgid_plural "%s post types deactivated."
+msgstr[0] ""
+
+#. translators: %s number of post types activated
+#: includes/admin/post-types/admin-post-types.php:302
+msgid "Post type activated."
+msgid_plural "%s post types activated."
+msgstr[0] ""
+
+#: includes/admin/post-types/admin-post-types.php:84
+#: includes/admin/post-types/admin-taxonomies.php:107
+#: includes/admin/tools/class-acf-admin-tool-import.php:79
+#: includes/admin/views/acf-taxonomy/basic-settings.php:82
+#: includes/post-types/class-acf-post-type.php:91
+msgid "Post Types"
+msgstr "انواع پست"
+
+#: includes/admin/post-types/admin-post-type.php:158
+#: includes/admin/post-types/admin-taxonomy.php:160
+msgid "Advanced Settings"
+msgstr "تنظیمات پیشرفته"
+
+#: includes/admin/post-types/admin-post-type.php:157
+#: includes/admin/post-types/admin-taxonomy.php:159
+msgid "Basic Settings"
+msgstr "تنظیمات پایه"
+
+#: includes/admin/post-types/admin-post-type.php:151
+#: includes/admin/post-types/admin-post-types.php:341
+msgid ""
+"This post type could not be registered because its key is in use by another "
+"post type registered by another plugin or theme."
+msgstr ""
+
+#: includes/admin/post-types/admin-post-type.php:126
+msgid "Pages"
+msgstr "صفحات"
+
+#: includes/admin/admin-internal-post-type.php:347
+msgid "Link Existing Field Groups"
+msgstr ""
+
+#. translators: %s post type name
+#: includes/admin/post-types/admin-post-type.php:80
+msgid "%s post type created"
+msgstr ""
+
+#. translators: %s taxonomy name
+#: includes/admin/post-types/admin-taxonomy.php:78
+msgid "Add fields to %s"
+msgstr ""
+
+#. translators: %s post type name
+#: includes/admin/post-types/admin-post-type.php:76
+msgid "%s post type updated"
+msgstr ""
+
+#: includes/admin/post-types/admin-post-type.php:56
+msgid "Post type draft updated."
+msgstr ""
+
+#: includes/admin/post-types/admin-post-type.php:55
+msgid "Post type scheduled for."
+msgstr ""
+
+#: includes/admin/post-types/admin-post-type.php:54
+msgid "Post type submitted."
+msgstr "نوع پست ارسال شد"
+
+#: includes/admin/post-types/admin-post-type.php:53
+msgid "Post type saved."
+msgstr "نوع پست ذخیره شد"
+
+#: includes/admin/post-types/admin-post-type.php:50
+msgid "Post type updated."
+msgstr "نوع پست به روز شد"
+
+#: includes/admin/post-types/admin-post-type.php:49
+msgid "Post type deleted."
+msgstr "نوع پست حذف شد"
+
+#: includes/admin/post-types/admin-field-group.php:145
+msgid "Type to search..."
+msgstr "برای جستجو تایپ کنید...."
+
+#: includes/admin/post-types/admin-field-group.php:100
+msgid "PRO Only"
+msgstr "فقط نسخه حرفه ای"
+
+#: includes/admin/post-types/admin-field-group.php:92
+msgid "Field groups linked successfully."
+msgstr ""
+
+#. translators: %s - URL to ACF tools page.
+#: includes/admin/admin.php:195
+msgid ""
+"Import Post Types and Taxonomies registered with Custom Post Type UI and "
+"manage them with ACF. <a href=\"%s\">Get Started</a>."
+msgstr ""
+
+#: includes/admin/admin.php:47 includes/admin/admin.php:385
+#: src/Site_Health/Site_Health.php:254
+msgid "ACF"
+msgstr "ACF"
+
+#: includes/admin/admin-internal-post-type.php:314
+msgid "taxonomy"
+msgstr "طبقه‌بندی"
+
+#: includes/admin/admin-internal-post-type.php:314
+msgid "post type"
+msgstr "نوع نوشته"
+
+#: includes/admin/admin-internal-post-type.php:338
+msgid "Done"
+msgstr "پایان"
+
+#: includes/admin/admin-internal-post-type.php:324
+msgid "Field Group(s)"
+msgstr ""
+
+#: includes/admin/admin-internal-post-type.php:323
+msgid "Select one or many field groups..."
+msgstr ""
+
+#: includes/admin/admin-internal-post-type.php:322
+msgid "Please select the field groups to link."
+msgstr ""
+
+#: includes/admin/admin-internal-post-type.php:280
+msgid "Field group linked successfully."
+msgid_plural "Field groups linked successfully."
+msgstr[0] ""
+
+#: includes/admin/admin-internal-post-type-list.php:277
+#: includes/admin/post-types/admin-post-types.php:342
+#: includes/admin/post-types/admin-taxonomies.php:348
+msgctxt "post status"
+msgid "Registration Failed"
+msgstr "ثبت نام انجام نشد"
+
+#: includes/admin/admin-internal-post-type-list.php:276
+msgid ""
+"This item could not be registered because its key is in use by another item "
+"registered by another plugin or theme."
+msgstr ""
+"این مورد ثبت نشد زیرا کلید آن توسط مورد دیگری که توسط افزونه یا طرح زمینه "
+"دیگری ثبت شده است استفاده می شود."
+
+#: includes/acf-internal-post-type-functions.php:509
+#: includes/acf-internal-post-type-functions.php:538
+msgid "REST API"
+msgstr "REST API"
+
+#: includes/acf-internal-post-type-functions.php:508
+#: includes/acf-internal-post-type-functions.php:537
+#: includes/acf-internal-post-type-functions.php:564
+msgid "Permissions"
+msgstr "دسترسی‌ها"
+
+#: includes/acf-internal-post-type-functions.php:507
+#: includes/acf-internal-post-type-functions.php:536
+msgid "URLs"
+msgstr "پیوندها"
+
+#: includes/acf-internal-post-type-functions.php:506
+#: includes/acf-internal-post-type-functions.php:535
+#: includes/acf-internal-post-type-functions.php:562
+msgid "Visibility"
+msgstr "نمایش"
+
+#: includes/acf-internal-post-type-functions.php:505
+#: includes/acf-internal-post-type-functions.php:534
+#: includes/acf-internal-post-type-functions.php:563
+msgid "Labels"
+msgstr "برچسب‌ها"
+
+#: includes/admin/post-types/admin-field-group.php:278
+msgid "Field Settings Tabs"
+msgstr "زبانه تنظیمات زمینه"
+
+#. Author URI of the plugin
+#: acf.php
+msgid ""
+"https://wpengine.com/?"
+"utm_source=wordpress.org&utm_medium=referral&utm_campaign=plugin_directory&utm_content=advanced_custom_fields"
+msgstr ""
+"https://wpengine.com/?"
+"utm_source=wordpress.org&utm_medium=referral&utm_campaign=plugin_directory&utm_content=advanced_custom_fields"
+
+#: includes/api/api-template.php:1027
+msgid "[ACF shortcode value disabled for preview]"
+msgstr "[مقدار کد کوتاه ACF برای پیش نمایش غیرفعال است]"
+
+#: includes/admin/admin-internal-post-type.php:290
+#: includes/admin/post-types/admin-field-group.php:571
+msgid "Close Modal"
+msgstr "بستن صفحه"
+
+#: includes/admin/post-types/admin-field-group.php:91
+msgid "Field moved to other group"
+msgstr "زمینه به یک گروه دیگر منتقل شد"
+
+#: includes/assets.php:351
+msgid "Close modal"
+msgstr "بستن صفحه"
+
+#: includes/fields/class-acf-field-tab.php:122
+msgid "Start a new group of tabs at this tab."
+msgstr "شروع گروه جدید زبانه‌ها در این زبانه"
+
+#: includes/fields/class-acf-field-tab.php:121
+msgid "New Tab Group"
+msgstr "گروه زبانه جدید"
+
+#: includes/fields/class-acf-field-select.php:421
+#: includes/fields/class-acf-field-true_false.php:188
+msgid "Use a stylized checkbox using select2"
+msgstr "به‌کارگیری کادر انتخاب سبک وار با select2"
+
+#: includes/fields/class-acf-field-radio.php:250
+msgid "Save Other Choice"
+msgstr "ذخیره انتخاب دیگر"
+
+#: includes/fields/class-acf-field-radio.php:239
+msgid "Allow Other Choice"
+msgstr "اجازه دادن انتخاب دیگر"
+
+#: includes/fields/class-acf-field-checkbox.php:433
+msgid "Add Toggle All"
+msgstr "افزودن تغییر وضعیت همه"
+
+#: includes/fields/class-acf-field-checkbox.php:392
+msgid "Save Custom Values"
+msgstr "ذخیره مقادیر سفارشی"
+
+#: includes/fields/class-acf-field-checkbox.php:381
+msgid "Allow Custom Values"
+msgstr "اجازه دادن مقادیر سفارشی"
+
+#: includes/fields/class-acf-field-checkbox.php:147
+msgid "Checkbox custom values cannot be empty. Uncheck any empty values."
+msgstr ""
+"مقادیر سفارشی کادر انتخاب نمی‌تواند خالی باشد. انتخاب مقادیر خالی را بردارید."
+
+#: includes/admin/views/global/navigation.php:256
+msgid "Updates"
+msgstr "بروزرسانی ها"
+
+#: includes/admin/views/global/navigation.php:180
+#: includes/admin/views/global/navigation.php:184
+msgid "Advanced Custom Fields logo"
+msgstr "لوگوی زمینه‌های سفارشی پیشرفته"
+
+#: includes/admin/views/global/form-top.php:92
+msgid "Save Changes"
+msgstr "ذخیره تغییرات"
+
+#: includes/admin/views/global/form-top.php:79
+msgid "Field Group Title"
+msgstr "عنوان گروه زمینه"
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:709
+#: includes/admin/views/global/form-top.php:3
+msgid "Add title"
+msgstr "افزودن عنوان"
+
+#. translators: %s url to getting started guide
+#: includes/admin/views/acf-field-group/list-empty.php:30
+#: includes/admin/views/acf-post-type/list-empty.php:20
+#: includes/admin/views/acf-taxonomy/list-empty.php:21
+#: includes/admin/views/options-page-preview.php:13
+msgid ""
+"New to ACF? Take a look at our <a href=\"%s\" target=\"_blank\">getting "
+"started guide</a>."
+msgstr ""
+"تازه با ACF آشنا شده‌اید؟ به <a href=\"%s\" target=\"_blank\">راهنمای شروع</"
+"a> ما نگاهی بیندازید."
+
+#: includes/admin/views/acf-field-group/list-empty.php:24
+msgid "Add Field Group"
+msgstr "افزودن گروه زمینه"
+
+#. translators: %s url to creating a field group page
+#: includes/admin/views/acf-field-group/list-empty.php:18
+msgid ""
+"ACF uses <a href=\"%s\" target=\"_blank\">field groups</a> to group custom "
+"fields together, and then attach th

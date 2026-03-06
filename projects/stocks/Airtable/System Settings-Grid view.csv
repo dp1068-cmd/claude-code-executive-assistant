@@ -1,0 +1,2 @@
+﻿Setting ID,Setting Name,RS Strong Threshold,RS Medium Threshold,Volume Strong Threshold,Volume Medium Threshold,Minimum Score to Trade,System 1 Max Wait Days,System 2 Max Wait Days,RS Rating Weight,Volume Weight,Market Regime Weight,Price Hold Weight,Weak Signal Risk %,Medium Signal Risk %,Strong Signal Risk %,Account Size,Medium Score Threshold,Strong Score Threshold,Category,Value,Description,Notes
+1,Starting Out,93,85,2.0,1.5,4,3,5,2,2,1,1,1.0,2,2,$50000.00,6,8,,,,

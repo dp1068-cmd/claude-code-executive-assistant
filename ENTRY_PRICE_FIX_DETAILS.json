@@ -1,0 +1,61 @@
+{
+  "bug_fix_summary": {
+    "workflow_id": "5ISBSDGJ_I1fN1XDYowqt",
+    "workflow_name": "Daily Signal Scanner",
+    "node_id": "f0810d51-ee16-41b4-925e-0ac7e9cd156c",
+    "node_name": "Log Buy Signal",
+    "node_type": "n8n-nodes-base.airtable",
+    "field_affected": "Entry Price",
+    "airtable_base": "appNxOBhYsvK0g1bm",
+    "airtable_table": "tblDW5BKVCrLm7hCx",
+    "airtable_field_id": "Entry Price",
+    "airtable_field_type": "number"
+  },
+  "before": {
+    "description": "INCORRECT - Uses stale Route Signal context",
+    "mapping_value": "={{ $('Route Signal').item.json.action.entryPrice }}",
+    "why_wrong": "References $('Route Signal').item.json which can become out of sync in multi-item loops"
+  },
+  "after": {
+    "description": "CORRECT - Uses current loop item data",
+    "mapping_value": "={{ $json.action.entryPrice }}",
+    "why_correct": "$json always refers to the current item being processed, ensuring correct entry price attribution"
+  },
+  "data_structure": {
+    "location_in_node": "parameters.columns.value['Entry Price']",
+    "column_mapping_mode": "defineBelow",
+    "matching_columns": ["Signal ID"],
+    "operation": "upsert"
+  },
+  "related_fields": {
+    "description": "Other Entry Price fields in the same node (for reference)",
+    "Entry_x0020_Price_lookup": {
+      "description": "Legacy field - links to Ticker table",
+      "mapping": "={{ $('Generate Signals').first().json.entryPrice }}",
+      "purpose": "Lookup field from Ticker linked record"
+    },
+    "Entry Price (Main)": {
+      "description": "The field being fixed",
+      "mapping_before": "={{ $('Route Signal').item.json.action.entryPrice }}",
+      "mapping_after": "={{ $json.action.entryPrice }}",
+      "purpose": "Store the actual entry price for the buy signal"
+    }
+  },
+  "affected_data_flow": {
+    "upstream_nodes": [
+      "Generate Signals - provides entryPrice via $json.action",
+      "Route Signal - routes BUY signals to this path",
+      "Fetch Price History - enriches the signal data"
+    ],
+    "current_node": "Log Buy Signal - logs the buy signal to Airtable",
+    "data_source_correct": "Should come from $json.action which contains the current item's action object"
+  },
+  "deployment_verification": {
+    "step_1": "Open Daily Signal Scanner workflow in n8n",
+    "step_2": "Click on 'Log Buy Signal' node",
+    "step_3": "Expand the 'columns' section",
+    "step_4": "Find the 'Entry Price' field mapping",
+    "step_5": "Verify it shows: {{ $json.action.entryPrice }}",
+    "step_6": "Run workflow with test data to confirm correct entry prices are logged"
+  }
+}

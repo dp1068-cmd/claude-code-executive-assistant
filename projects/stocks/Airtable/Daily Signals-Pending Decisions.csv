@@ -1,0 +1,35 @@
+r ""
+
+#: includes/fields/class-acf-field-icon_picker.php:507
+msgid "Hammer icon"
+msgstr ""
+
+#: includes/fields/class-acf-field-icon_picker.php:506
+msgid "Groups icon"
+msgstr ""
+
+#: includes/fields/class-acf-field-icon_picker.php:505
+msgid "Grid-view icon"
+msgstr ""
+
+#: includes/fields/class-acf-field-icon_picker.php:504
+msgid "Googleplus icon"
+msgstr ""
+
+#: includes/fields/class-acf-field-icon_picker.php:503
+msgid "Forms icon"
+msgstr ""
+
+#: includes/fields/class-acf-field-icon_picker.php:502
+msgid "Format video icon"
+msgstr ""
+
+#: includes/fields/class-acf-field-icon_picker.php:501
+msgid "Format status icon"
+msgstr ""
+
+#: includes/fields/class-acf-field-icon_picker.php:500
+msgid "Format quote icon"
+msgstr ""
+
+#: includes/fields/class-ac

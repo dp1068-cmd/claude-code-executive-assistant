@@ -1,0 +1,47 @@
+# Environment and secrets
+.env
+credentials.json
+token.json
+*.pem
+*.key
+
+# Temporary files
+.tmp/
+*.tmp
+*.temp
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+venv/
+env/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Local overrides
+CLAUDE.local.md
+.claude/settings.local.json
+
+# Archives (uncertain files)
+archives/uncertain/
+
+# API Keys and Secrets (NEVER commit)
+**/Keys/
+**/API keys/
+**/API_keys/
+support_files/API keys/

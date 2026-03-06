@@ -1,0 +1,225 @@
+des/admin/post-types/admin-field-group.php:69
+msgid "Field group draft updated."
+msgstr "Borrador del grupo de campos actualizado."
+
+#: includes/admin/post-types/admin-field-group.php:68
+msgid "Field group scheduled for."
+msgstr "Grupo de campos programado."
+
+#: includes/admin/post-types/admin-field-group.php:67
+msgid "Field group submitted."
+msgstr "Grupo de campos enviado."
+
+#: includes/admin/post-types/admin-field-group.php:66
+msgid "Field group saved."
+msgstr "Grupo de campos guardado."
+
+#: includes/admin/post-types/admin-field-group.php:65
+msgid "Field group published."
+msgstr "Grupo de campos publicado."
+
+#: includes/admin/post-types/admin-field-group.php:62
+msgid "Field group deleted."
+msgstr "Grupo de campos eliminado."
+
+#: includes/admin/post-types/admin-field-group.php:60
+#: includes/admin/post-types/admin-field-group.php:61
+#: includes/admin/post-types/admin-field-group.php:63
+msgid "Field group updated."
+msgstr "Grupo de campos actualizado."
+
+#: includes/admin/admin-tools.php:107
+#: includes/admin/views/global/navigation.php:251
+#: includes/admin/views/tools/tools.php:13
+msgid "Tools"
+msgstr "Herramientas"
+
+#: includes/locations/abstract-acf-location.php:105
+msgid "is not equal to"
+msgstr "no es igual a"
+
+#: includes/locations/abstract-acf-location.php:104
+msgid "is equal to"
+msgstr "es igual a"
+
+#: includes/locations.php:104
+msgid "Forms"
+msgstr "Formularios"
+
+#: includes/admin/post-types/admin-post-type.php:125 includes/locations.php:102
+#: includes/locations/class-acf-location-page.php:22
+#: assets/build/js/acf-internal-post-type.js:175
+#: assets/build/js/acf-internal-post-type.js:249
+msgid "Page"
+msgstr "Página"
+
+#: includes/admin/post-types/admin-post-type.php:123 includes/locations.php:101
+#: includes/locations/class-acf-location-post.php:22
+#: assets/build/js/acf-internal-post-type.js:172
+#: assets/build/js/acf-internal-post-type.js:246
+msgid "Post"
+msgstr "Entrada"
+
+#: includes/fields.php:328
+msgid "Relational"
+msgstr "Relación"
+
+#: includes/fields.php:327
+msgid "Choice"
+msgstr "Elección"
+
+#: includes/fields.php:325
+msgid "Basic"
+msgstr "Básico"
+
+#: includes/fields.php:276
+msgid "Unknown"
+msgstr "Desconocido"
+
+#: includes/fields.php:276
+msgid "Field type does not exist"
+msgstr "El tipo de campo no existe"
+
+#: includes/forms/form-front.php:217
+msgid "Spam Detected"
+msgstr "Spam detectado"
+
+#: includes/forms/form-front.php:100
+msgid "Post updated"
+msgstr "Publicación actualizada"
+
+#: includes/forms/form-front.php:99
+msgid "Update"
+msgstr "Actualizar"
+
+#: includes/forms/form-front.php:54
+msgid "Validate Email"
+msgstr "Validar correo electrónico"
+
+#: includes/fields.php:326 includes/forms/form-front.php:46
+msgid "Content"
+msgstr "Contenido"
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:21
+#: includes/forms/form-front.php:37
+msgid "Title"
+msgstr "Título"
+
+#: includes/assets.php:376 includes/forms/form-comment.php:140
+#: assets/build/js/acf-input.js:8413 assets/build/js/acf-input.js:9185
+msgid "Edit field group"
+msgstr "Editar grupo de campos"
+
+#: includes/admin/post-types/admin-field-group.php:113
+#: assets/build/js/acf-input.js:1815 assets/build/js/acf-input.js:1990
+msgid "Selection is less than"
+msgstr "La selección es menor que"
+
+#: includes/admin/post-types/admin-field-group.php:112
+#: assets/build/js/acf-input.js:1799 assets/build/js/acf-input.js:1965
+msgid "Selection is greater than"
+msgstr "La selección es mayor que"
+
+#: includes/admin/post-types/admin-field-group.php:111
+#: assets/build/js/acf-input.js:1771 assets/build/js/acf-input.js:1936
+msgid "Value is less than"
+msgstr "El valor es menor que"
+
+#: includes/admin/post-types/admin-field-group.php:110
+#: assets/build/js/acf-input.js:1744 assets/build/js/acf-input.js:1908
+msgid "Value is greater than"
+msgstr "El valor es mayor que"
+
+#: includes/admin/post-types/admin-field-group.php:109
+#: assets/build/js/acf-input.js:1602 assets/build/js/acf-input.js:1744
+msgid "Value contains"
+msgstr "El valor contiene"
+
+#: includes/admin/post-types/admin-field-group.php:108
+#: assets/build/js/acf-input.js:1579 assets/build/js/acf-input.js:1713
+msgid "Value matches pattern"
+msgstr "El valor coincide con el patrón"
+
+#: includes/admin/post-types/admin-field-group.php:107
+#: assets/build/js/acf-input.js:1560 assets/build/js/acf-input.js:1725
+#: assets/build/js/acf-input.js:1693 assets/build/js/acf-input.js:1888
+msgid "Value is not equal to"
+msgstr "El valor no es igual a"
+
+#: includes/admin/post-types/admin-field-group.php:106
+#: assets/build/js/acf-input.js:1533 assets/build/js/acf-input.js:1669
+#: assets/build/js/acf-input.js:1657 assets/build/js/acf-input.js:1828
+msgid "Value is equal to"
+msgstr "El valor es igual a"
+
+#: includes/admin/post-types/admin-field-group.php:105
+#: assets/build/js/acf-input.js:1514 assets/build/js/acf-input.js:1637
+msgid "Has no value"
+msgstr "No tiene ningún valor"
+
+#: includes/admin/post-types/admin-field-group.php:104
+#: assets/build/js/acf-input.js:1487 assets/build/js/acf-input.js:1586
+msgid "Has any value"
+msgstr "No tiene algún valor"
+
+#: includes/admin/admin-internal-post-type.php:337
+#: includes/admin/views/browse-fields-modal.php:72 includes/assets.php:354
+#: assets/build/js/acf.js:1570 assets/build/js/acf.js:1662
+msgid "Cancel"
+msgstr "Cancelar"
+
+#: includes/assets.php:350 assets/build/js/acf.js:1744
+#: assets/build/js/acf.js:1859
+msgid "Are you sure?"
+msgstr "¿Estás seguro?"
+
+#: includes/assets.php:370 assets/build/js/acf-input.js:10481
+#: assets/build/js/acf-input.js:11531
+msgid "%d fields require attention"
+msgstr "%d campos requieren atención"
+
+#: includes/assets.php:369 assets/build/js/acf-input.js:10479
+#: assets/build/js/acf-input.js:11529
+msgid "1 field requires attention"
+msgstr "1 campo requiere atención"
+
+#: includes/assets.php:368 includes/validation.php:247
+#: includes/validation.php:255 assets/build/js/acf-input.js:10474
+#: assets/build/js/acf-input.js:11524
+msgid "Validation failed"
+msgstr "Validación fallida"
+
+#: includes/assets.php:367 assets/build/js/acf-input.js:10642
+#: assets/build/js/acf-input.js:11702
+msgid "Validation successful"
+msgstr "Validación correcta"
+
+#: includes/media.php:54 assets/build/js/acf-input.js:8241
+#: assets/build/js/acf-input.js:8989
+msgid "Restricted"
+msgstr "Restringido"
+
+#: includes/media.php:53 assets/build/js/acf-input.js:8056
+#: assets/build/js/acf-input.js:8753
+msgid "Collapse Details"
+msgstr "Contraer detalles"
+
+#: includes/media.php:52 assets/build/js/acf-input.js:8056
+#: assets/build/js/acf-input.js:8750
+msgid "Expand Details"
+msgstr "Ampliar detalles"
+
+#: includes/admin/views/acf-post-type/advanced-settings.php:470
+#: includes/media.php:51 assets/build/js/acf-input.js:7923
+#: assets/build/js/acf-input.js:8598
+msgid "Uploaded to this post"
+msgstr "Subido a esta publicación"
+
+#: includes/media.php:50 assets/build/js/acf-input.js:7962
+#: assets/build/js/acf-input.js:8637
+msgctxt "verb"
+msgid "Update"
+msgstr "Actualizar"
+
+#: includes/media.php:49
+msgctx

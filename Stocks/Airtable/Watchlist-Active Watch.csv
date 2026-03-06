@@ -1,0 +1,40 @@
+﻿Ticker,Company Name,Price,RS Rating,Sector,Breakout 20D,Exit Low 10D,ATR 20,Volume Ratio,Priority Tag,Market Phase,Active
+BE,Bloom Energy Corporation,$168.57,99,Industrials,$180.90,$131.00,17.13,0.9,High Priority - Tide Aligned,Trending,checked
+HL,Hecla Mining Company,$24.54,99,Materials,$28.00,$20.47,2.04,0.7,High Priority - Tide Aligned,Trending,checked
+AG,First Majestic Silver Corp.,$31.10,99,Materials,$31.20,$20.54,2.15,1.0,High Priority - Tide Aligned,Trending,checked
+CDE,"Coeur Mining, Inc.",$26.56,99,Materials,$26.61,$20.58,1.89,0.9,High Priority - Tide Aligned,Trending,checked
+CIEN,Ciena Corporation,$341.16,98,Technology,$365.90,$270.00,22.88,0.8,High Priority - Tide Aligned,Trending,checked
+IAG,IAMGOLD Corporation,$23.82,98,Materials,$23.98,$19.77,1.49,1.0,High Priority - Tide Aligned,Trending,checked
+KGC,Kinross Gold Corporation,$36.76,96,Materials,$38.72,$32.35,2.03,0.8,High Priority - Tide Aligned,Trending,checked
+COHR,"Coherent, Inc.",$250.14,96,Technology,$276.50,$204.57,20.63,1.6,High Priority - Tide Aligned,Trending,checked
+ATI,ATI Inc.,$163.55,95,Industrials,$164.26,$137.76,5.53,1.0,High Priority - Tide Aligned,Trending,checked
+NBIS,Nebius Group N.V.,$104.88,95,Communication Services,$108.32,$79.69,8.20,0.7,High Priority - Tide Aligned,Trending,checked
+PAAS,Pan American Silver Corp.,$67.51,94,Materials,$67.55,$53.52,4.04,0.9,High Priority - Tide Aligned,Trending,checked
+RVMD,"Revolution Medicines, Inc.",$102.15,93,Healthcare,$107.45,$95.25,3.50,0.6,High Priority - Tide Aligned,Trending,checked
+ROIV,Roivant Sciences Ltd.,$28.49,93,Healthcare,$29.20,$26.23,1.11,0.4,High Priority - Tide Aligned,Trending,checked
+MKSI,MKS Inc.,$244.68,93,Technology,$269.91,$238.88,14.70,1.5,High Priority - Tide Aligned,Trending,checked
+ALB,Albemarle Corporation,$184.93,91,Materials,$206.00,$156.72,10.69,0.8,High Priority - Tide Aligned,Trending,checked
+FTI,TechnipFMC plc,$67.29,91,Energy,$67.31,$58.67,2.18,0.9,High Priority - Tide Aligned,Trending,checked
+FTAI,FTAI Aviation Ltd.,$310.04,90,Industrials,$323.51,$265.66,15.86,2.4,High Priority - Tide Aligned,Trending,checked
+NXT,Nextpower Inc.,$106.86,90,Technology,$128.75,$104.51,7.87,1.5,High Priority - Tide Aligned,Trending,checked
+AGI,Alamos Gold Inc.,$52.45,90,Materials,$52.48,$41.50,2.89,0.8,High Priority - Tide Aligned,Trending,checked
+EXAS,Exact Sciences Corporation,$103.25,89,Healthcare,$103.67,$103.14,0.31,0.8,High Priority - Tide Aligned,Contraction,checked
+MTZ,"MasTec, Inc.",$289.96,89,Industrials,$291.70,$259.93,12.89,1.9,High Priority - Tide Aligned,Trending,checked
+DG,Dollar General Corporation,$154.00,88,Consumer Staples,$158.23,$145.94,4.50,0.8,High Priority - Tide Aligned,Trending,checked
+ITCI,"Intra-Cellular Therapies, Inc.",$131.87,88,Healthcare,$131.98,$131.50,0.14,,High Priority - Tide Aligned,Contraction,checked
+MTSI,"MACOM Technology Solutions Holdings, Inc.",$247.11,88,Technology,$256.12,$233.52,12.76,1.0,High Priority - Tide Aligned,Trending,checked
+HMY,Harmony Gold Mining Company Limited,$22.55,87,Materials,$25.87,$19.18,1.39,1.1,High Priority - Tide Aligned,Trending,checked
+TEVA,Teva Pharmaceutical Industries Limited,$33.77,87,Healthcare,$37.35,$33.14,1.05,0.6,High Priority - Tide Aligned,Trending,checked
+NVT,nVent Electric plc,$121.79,86,Industrials,$122.92,$110.42,5.12,1.0,High Priority - Tide Aligned,Trending,checked
+SQM,Sociedad Química y Minera de Chile S.A.,$77.97,85,Materials,$83.54,$68.68,3.38,1.0,High Priority - Tide Aligned,Trending,checked
+QXO,"QXO, Inc.",$23.88,85,Industrials,$27.61,$23.37,1.30,0.7,High Priority - Tide Aligned,Trending,checked
+BWXT,"BWX Technologies, Inc.",$207.24,85,Industrials,$219.85,$193.28,10.20,1.1,High Priority - Tide Aligned,Trending,checked
+AA,Alcoa Corporation,$63.47,84,Materials,$66.22,$55.04,3.67,0.7,High Priority - Tide Aligned,Trending,checked
+TPR,"Tapestry, Inc.",$160.49,83,Consumer Discretionary,$161.97,$149.64,5.70,1.2,High Priority - Tide Aligned,Trending,checked
+CHRW,"C.H. Robinson Worldwide, Inc.",$184.08,83,Industrials,$203.34,$149.36,9.39,0.8,High Priority - Tide Aligned,Trending,checked
+THC,Tenet Healthcare Corporation,$239.67,82,Healthcare,$240.83,$223.80,8.47,1.2,High Priority - Tide Aligned,Trending,checked
+APG,APi Group Corporation,$45.13,81,Industrials,$46.89,$43.57,1.43,1.2,High Priority - Tide Aligned,Trending,checked
+MGA,Magna International Inc.,$64.15,81,Consumer Discretionary,$69.94,$56.71,2.14,0.7,High Priority - Tide Aligned,Trending,checked
+LUV,Southwest Airlines Co.,$50.93,80,Industrials,$55.11,$49.40,2.32,1.1,High Priority - Tide Aligned,Trending,checked
+WRK,WestRock Company,$51.51,80,Consumer Discretionary,$52.92,$48.18,1.38,3.5,High Priority - Tide Aligned,Contraction,checked
+XPO,"XPO Logistics, Inc.",$205.13,80,Industrials,$212.71,$185.66,9.78,1.4,High Priority - Tide Aligned,Trending,checked

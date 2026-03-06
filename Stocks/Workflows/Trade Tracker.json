@@ -1,0 +1,284 @@
+{
+  "name": "Trade Tracker",
+  "nodes": [
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "value": "=Eg44iPTOqnRU6LY9",
+          "mode": "id"
+        },
+        "returnAll": true
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1,
+      "position": [
+        4384,
+        1888
+      ],
+      "id": "77c75aed-4dea-4cca-a93b-333d40f1e1ea",
+      "name": "Config",
+      "notes": "Reads config from n8n Data Table. Create table with columns: accountSize, riskPercent, maxPositions"
+    },
+    {
+      "parameters": {
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "app2B609eciRZTUlW",
+          "mode": "list",
+          "cachedResultName": "TrendScout Trading System",
+          "cachedResultUrl": "https://airtable.com/app2B609eciRZTUlW"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tbl9bJaNPDJl3VJ0I",
+          "mode": "list",
+          "cachedResultName": "Trade History",
+          "cachedResultUrl": "https://airtable.com/app2B609eciRZTUlW/tbl9bJaNPDJl3VJ0I"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        4384,
+        1504
+      ],
+      "id": "b106e998-86ec-485b-abf2-01021b7746a3",
+      "name": "Get Trade History",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "ZslbtoFZc4mtZGC5",
+          "name": "Airtable Trading System"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "app2B609eciRZTUlW",
+          "mode": "list",
+          "cachedResultName": "TrendScout Trading System",
+          "cachedResultUrl": "https://airtable.com/app2B609eciRZTUlW"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tbl4l3eFVx6qlZF4u",
+          "mode": "list",
+          "cachedResultName": "Active Trades",
+          "cachedResultUrl": "https://airtable.com/app2B609eciRZTUlW/tbl4l3eFVx6qlZF4u"
+        },
+        "filterByFormula": "{Status}='Open'",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        4384,
+        1696
+      ],
+      "id": "f72a4c6d-331b-4164-a80b-78e87ab0ad73",
+      "name": "Get Active Trades",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "ZslbtoFZc4mtZGC5",
+          "name": "Airtable Trading System"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "/**\n * ============================================================================\n * CALCULATE PERFORMANCE METRICS + WEEKLY REPORT\n * ============================================================================\n */\n\n// Read config\nlet configData = {};\ntry { configData = $('Config').first().json; } catch(e) {}\nconst ACCOUNT_SIZE = configData.accountSize || 50000;\n\n// Get trade history\nconst tradeHistoryItems = $('Get Trade History').all();\nlet activeTradesItems = [];\ntry {\n  activeTradesItems = $('Get Active Trades').all();\n} catch(e) {\n  activeTradesItems = [];\n}\n\n// Parse trade history\nconst closedTrades = tradeHistoryItems.map(t => {\n  const f = t.json.fields || t.json;\n  return {\n    tradeId: f['Trade ID'],\n    ticker: (() => {\n      const tradeId = f['Trade ID'] || '';\n      const fromTradeId = tradeId.replace(/^TRD-\\d{8}-/, '');\n      if (fromTradeId && !fromTradeId.startsWith('rec')) return fromTradeId;\n      const lookup = f['Ticker (from Ticker)'];\n      const fromLookup = Array.isArray(lookup) ? lookup[0] : (lookup || '');\n      if (fromLookup && !fromLookup.startsWith('rec')) return fromLookup;\n      return 'UNKNOWN';\n    })(),\n    entryDate: f['Entry Date'] ? new Date(f['Entry Date']) : null,\n    exitDate: f['Exit Date'] ? new Date(f['Exit Date']) : null,\n    entryPrice: parseFloat(String(f['Entry Price']).replace(/[$,]/g, '')) || 0,\n    exitPrice: parseFloat(String(f['Exit Price']).replace(/[$,]/g, '')) || 0,\n    stopLoss: parseFloat(String(f['Stop Loss']).replace(/[$,]/g, '')) || 0,\n    shares: parseInt(f.Shares) || 0,\n    grossPL: parseFloat(String(f['Gross P/L $']).replace(/[$,]/g, '')) || 0,\n    netPL: parseFloat(String(f['Net P/L $']).replace(/[$,]/g, '')) || 0,\n    daysHeld: parseInt(f['Days Held']) || 0,\n    result: f.Result,\n    system: f.System,\n    exitReason: f['Exit Reason'],\n    rMultiple: parseFloat(f['R Multiple']) || 0\n  };\n}).filter(t => t.exitDate);\n\n// Parse active trades\nconst openTrades = activeTradesItems.map(t => {\n  const f = t.json.fields || t.json;\n  return {\n    ticker: (() => {\n      const tradeId = f['Trade ID'] || '';\n      const fromTradeId = tradeId.replace(/^TRD-\\d{8}-/, '');\n      if (fromTradeId && !fromTradeId.startsWith('rec')) return fromTradeId;\n      const lookup = f['Ticker (from Ticker)'];\n      const fromLookup = Array.isArray(lookup) ? lookup[0] : (lookup || '');\n      if (fromLookup && !fromLookup.startsWith('rec')) return fromLookup;\n      return 'UNKNOWN';\n    })(),\n    entryDate: f['Entry Date'] ? new Date(f['Entry Date']) : null,\n    entryPrice: parseFloat(String(f['Entry Price']).replace(/[$,]/g, '')) || 0,\n    stopLoss: parseFloat(String(f['Stop Loss']).replace(/[$,]/g, '')) || 0,\n    shares: parseInt(f.Shares) || 0,\n    system: f.System\n  };\n});\n\n// Time periods\nconst now = new Date();\nconst oneWeekAgo = new Date(now - 7 * 24 * 60 * 60 * 1000);\nconst oneMonthAgo = new Date(now - 30 * 24 * 60 * 60 * 1000);\nconst threeMonthsAgo = new Date(now - 90 * 24 * 60 * 60 * 1000);\n\n// Filter by period\nconst thisWeekTrades = closedTrades.filter(t => t.exitDate >= oneWeekAgo);\nconst thisMonthTrades = closedTrades.filter(t => t.exitDate >= oneMonthAgo);\nconst threeMonthTrades = closedTrades.filter(t => t.exitDate >= threeMonthsAgo);\n\n// Calculate stats for a set of trades\nfunction calcStats(trades) {\n  if (trades.length === 0) return null;\n  \n  const winners = trades.filter(t => t.grossPL > 0);\n  const losers = trades.filter(t => t.grossPL <= 0);\n  \n  const totalPL = trades.reduce((sum, t) => sum + t.grossPL, 0);\n  const winRate = (winners.length / trades.length * 100);\n  const avgR = trades.reduce((sum, t) => sum + t.rMultiple, 0) / trades.length;\n  \n  const avgWin = winners.length > 0 \n    ? winners.reduce((sum, t) => sum + t.grossPL, 0) / winners.length \n    : 0;\n  const avgLoss = losers.length > 0 \n    ? Math.abs(losers.reduce((sum, t) => sum + t.grossPL, 0) / losers.length)\n    : 0;\n  \n  const grossWins = winners.reduce((sum, t) => sum + t.grossPL, 0);\n  const grossLosses = Math.abs(losers.reduce((sum, t) => sum + t.grossPL, 0));\n  const profitFactor = grossLosses > 0 ? grossWins / grossLosses : (grossWins > 0 ? 999 : 0);\n  \n  const avgDaysHeld = trades.reduce((sum, t) => sum + t.daysHeld, 0) / trades.length;\n  \n  // Best and worst trade\n  const bestTrade = winners.length > 0 ? \n    winners.reduce((best, t) => t.grossPL > best.grossPL ? t : best, winners[0]) : null;\n  const worstTrade = losers.length > 0 ?\n    losers.reduce((worst, t) => t.grossPL < worst.grossPL ? t : worst, losers[0]) : null;\n  \n  return {\n    total: trades.length,\n    winners: winners.length,\n    losers: losers.length,\n    winRate: winRate.toFixed(1),\n    totalPL: Math.round(totalPL),\n    avgR: avgR.toFixed(2),\n    avgWin: Math.round(avgWin),\n    avgLoss: Math.round(avgLoss),\n    profitFactor: profitFactor.toFixed(2),\n    avgDaysHeld: Math.round(avgDaysHeld),\n    bestTrade: bestTrade,\n    worstTrade: worstTrade\n  };\n}\n\nconst weekStats = calcStats(thisWeekTrades);\nconst monthStats = calcStats(thisMonthTrades);\nconst threeMonthStats = calcStats(threeMonthTrades);\nconst allTimeStats = calcStats(closedTrades);\n\n// Current month/year for Airtable\nconst month = now.toLocaleString('en-NZ', { month: 'long', timeZone: 'Pacific/Auckland' });\nconst year = now.getFullYear();\n\n// Return data for both Airtable save and Telegram report\nreturn [{\n  json: {\n    // Period info for Airtable\n    period: `${month} ${year}`,\n    month: month,\n    year: year,\n    \n    // Stats for Airtable (all-time or month)\n    totalTrades: allTimeStats?.total || 0,\n    winningTrades: allTimeStats?.winners || 0,\n    losingTrades: allTimeStats?.losers || 0,\n    winRatePct: parseFloat(allTimeStats?.winRate || 0),\n    grossPL: allTimeStats?.totalPL || 0,\n    netPL: allTimeStats?.totalPL || 0,\n    returnPct: allTimeStats ? Math.round((allTimeStats.totalPL / ACCOUNT_SIZE) * 10000) / 100 : 0,\n    avgWinPct: 0,\n    avgLossPct: 0,\n    avgWinDollars: allTimeStats?.avgWin || 0,\n    avgLossDollars: allTimeStats?.avgLoss || 0,\n    largestWinPct: 0,\n    largestLossPct: 0,\n    avgDaysHeld: allTimeStats?.avgDaysHeld || 0,\n    avgRMultiple: parseFloat(allTimeStats?.avgR || 0),\n    system1Trades: closedTrades.filter(t => t.system && t.system.includes('System 1')).length,\n    system2Trades: closedTrades.filter(t => t.system && t.system.includes('System 2')).length,\n    profitFactor: parseFloat(allTimeStats?.profitFactor || 0),\n    \n    // Data for Telegram report\n    weekStats,\n    monthStats,\n    threeMonthStats,\n    allTimeStats,\n    openTrades,\n    thisWeekTrades,\n    closedTrades,\n    accountSize: ACCOUNT_SIZE\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4608,
+        1696
+      ],
+      "id": "5857e2fe-ed29-4a44-a4d6-24dd6bb7abf1",
+      "name": "Calculate Performance"
+    },
+    {
+      "parameters": {
+        "jsCode": "/**\n * ============================================================================\n * CREATE WEEKLY PERFORMANCE REPORT - Telegram Message\n * ============================================================================\n */\n\nconst data = $('Calculate Performance').first().json;\n\nconst weekStats = data.weekStats;\nconst monthStats = data.monthStats;\nconst threeMonthStats = data.threeMonthStats;\nconst allTimeStats = data.allTimeStats;\nconst openTrades = data.openTrades || [];\nconst thisWeekTrades = data.thisWeekTrades || [];\n\nconst nzDate = new Date().toLocaleDateString('en-NZ', { \n  weekday: 'long', day: 'numeric', month: 'long', year: 'numeric',\n  timeZone: 'Pacific/Auckland' \n});\n\nlet message = `📈 <b>WEEKLY PERFORMANCE REPORT</b>\\n${nzDate}\\n\\n`;\n\n// ═══════════════════════════════════════════\n// CURRENT PORTFOLIO\n// ═══════════════════════════════════════════\nmessage += `<b>═══ CURRENT PORTFOLIO ═══</b>\\n`;\nmessage += `Open positions: ${openTrades.length}\\n`;\n\nif (openTrades.length > 0) {\n  openTrades.forEach(t => {\n    message += `• ${t.ticker} (${t.shares} shares @ $${t.entryPrice})\\n`;\n  });\n}\nmessage += `\\n`;\n\n// ═══════════════════════════════════════════\n// THIS WEEK'S TRADES\n// ═══════════════════════════════════════════\nmessage += `<b>═══ THIS WEEK ═══</b>\\n`;\nif (weekStats) {\n  const emoji = weekStats.totalPL >= 0 ? '🟢' : '🔴';\n  message += `${emoji} P/L: ${weekStats.totalPL >= 0 ? '+' : ''}$${weekStats.totalPL}\\n`;\n  message += `Trades closed: ${weekStats.total} (${weekStats.winners}W / ${weekStats.losers}L)\\n`;\n  message += `Win Rate: ${weekStats.winRate}%\\n`;\n  message += `Avg R: ${weekStats.avgR}\\n`;\n  \n  // List this week's trades\n  if (thisWeekTrades.length > 0) {\n    message += `\\n<b>Trades:</b>\\n`;\n    thisWeekTrades.forEach(t => {\n      const resultEmoji = t.grossPL >= 0 ? '✅' : '❌';\n      message += `${resultEmoji} ${t.ticker}: ${t.grossPL >= 0 ? '+' : ''}$${t.grossPL} (${t.rMultiple}R) - ${t.exitReason || 'Exit'}\\n`;\n    });\n  }\n  message += `\\n`;\n} else {\n  message += `No closed trades this week.\\n\\n`;\n}\n\n// ═══════════════════════════════════════════\n// THIS MONTH\n// ═══════════════════════════════════════════\nmessage += `<b>═══ THIS MONTH ═══</b>\\n`;\nif (monthStats) {\n  const emoji = monthStats.totalPL >= 0 ? '🟢' : '🔴';\n  message += `${emoji} P/L: ${monthStats.totalPL >= 0 ? '+' : ''}$${monthStats.totalPL}\\n`;\n  message += `Trades: ${monthStats.total} (${monthStats.winners}W / ${monthStats.losers}L)\\n`;\n  message += `Win Rate: ${monthStats.winRate}% | Avg R: ${monthStats.avgR}\\n`;\n  message += `Profit Factor: ${monthStats.profitFactor}\\n\\n`;\n} else {\n  message += `No closed trades this month.\\n\\n`;\n}\n\n// ═══════════════════════════════════════════\n// 3-MONTH ROLLING\n// ═══════════════════════════════════════════\nmessage += `<b>═══ LAST 3 MONTHS ═══</b>\\n`;\nif (threeMonthStats) {\n  const emoji = threeMonthStats.totalPL >= 0 ? '🟢' : '🔴';\n  message += `${emoji} P/L: ${threeMonthStats.totalPL >= 0 ? '+' : ''}$${threeMonthStats.totalPL}\\n`;\n  message += `Trades: ${threeMonthStats.total} (${threeMonthStats.winners}W / ${threeMonthStats.losers}L)\\n`;\n  message += `Win Rate: ${threeMonthStats.winRate}% | Avg R: ${threeMonthStats.avgR}\\n\\n`;\n} else {\n  message += `No trades in last 3 months.\\n\\n`;\n}\n\n// ═══════════════════════════════════════════\n// ALL TIME\n// ═══════════════════════════════════════════\nmessage += `<b>═══ ALL TIME ═══</b>\\n`;\nif (allTimeStats) {\n  const emoji = allTimeStats.totalPL >= 0 ? '🟢' : '🔴';\n  const ACCOUNT_SIZE = data.accountSize || 50000;\n  const returnPct = ((allTimeStats.totalPL / ACCOUNT_SIZE) * 100).toFixed(1);\n  \n  message += `${emoji} Total P/L: ${allTimeStats.totalPL >= 0 ? '+' : ''}$${allTimeStats.totalPL}\\n`;\n  message += `Return on $50K: ${returnPct}%\\n`;\n  message += `Total Trades: ${allTimeStats.total}\\n`;\n  message += `Win Rate: ${allTimeStats.winRate}%\\n`;\n  message += `Average R: ${allTimeStats.avgR}\\n`;\n  message += `Profit Factor: ${allTimeStats.profitFactor}\\n`;\n  message += `Avg Days Held: ${allTimeStats.avgDaysHeld}\\n\\n`;\n  \n  // Best and worst trades\n  if (allTimeStats.bestTrade) {\n    message += `🏆 Best Trade: ${allTimeStats.bestTrade.ticker} +$${allTimeStats.bestTrade.grossPL}\\n`;\n  }\n  if (allTimeStats.worstTrade) {\n    message += `💀 Worst Trade: ${allTimeStats.worstTrade.ticker} -$${Math.abs(allTimeStats.worstTrade.grossPL)}\\n`;\n  }\n  message += `\\n`;\n} else {\n  message += `No trade history yet.\\n\\n`;\n}\n\n// ═══════════════════════════════════════════\n// PERFORMANCE GRADE\n// ═══════════════════════════════════════════\nmessage += `<b>═══ PERFORMANCE GRADE ═══</b>\\n`;\n\nif (allTimeStats && allTimeStats.total >= 5) {\n  const avgR = parseFloat(allTimeStats.avgR);\n  const winRate = parseFloat(allTimeStats.winRate);\n  const pf = parseFloat(allTimeStats.profitFactor);\n  \n  let grade = '';\n  let feedback = '';\n  let actionItem = '';\n  \n  if (avgR >= 0.5 && pf >= 2) {\n    grade = '⭐⭐⭐ EXCELLENT';\n    feedback = 'Your system is performing exceptionally well.';\n    actionItem = 'Keep following the rules. Consider slightly increasing position sizes.';\n  } else if (avgR >= 0.2 && pf >= 1.5) {\n    grade = '⭐⭐ GOOD';\n    feedback = 'Profitable system with room for improvement.';\n    actionItem = 'Focus on holding winners longer to increase average R.';\n  } else if (avgR >= 0 && pf >= 1) {\n    grade = '⭐ BREAK-EVEN';\n    feedback = 'System is marginal. Small changes could flip to profitable.';\n    actionItem = 'Review exits - are you cutting winners too early?';\n  } else {\n    grade = '⚠️ NEEDS WORK';\n    feedback = 'System is not profitable yet.';\n    actionItem = 'Review your entries. Are you following ALL the rules?';\n  }\n  \n  message += `Grade: ${grade}\\n`;\n  message += `${feedback}\\n`;\n  message += `\\n<b>Action:</b> ${actionItem}\\n\\n`;\n  \n  // Specific diagnostic feedback\n  message += `<b>DIAGNOSTICS:</b>\\n`;\n  \n  if (winRate < 40) {\n    message += `• Win rate ${winRate}% is low but NORMAL for trend trading.\\n`;\n    message += `  Turtles won only 35-40%. Focus on R-Multiple instead.\\n`;\n  } else if (winRate > 60) {\n    message += `• Win rate ${winRate}% is high! But check if avg R is low -\\n`;\n    message += `  you might be taking profits too early.\\n`;\n  }\n  \n  if (avgR < 0) {\n    message += `• Negative avg R means losses exceed plans.\\n`;\n    message += `  Check: Are you honoring stop losses?\\n`;\n  } else if (avgR < 0.3) {\n    message += `• Avg R of ${allTimeStats.avgR} is low.\\n`;\n    message += `  Try: Hold winners until exit signal triggers.\\n`;\n  } else if (avgR >= 0.5) {\n    message += `• Avg R of ${allTimeStats.avgR} is excellent!\\n`;\n    message += `  You're letting winners run properly.\\n`;\n  }\n  \n  if (pf < 1) {\n    message += `• Profit factor ${pf} < 1 means losing money.\\n`;\n    message += `  Review entry criteria quality.\\n`;\n  } else if (pf >= 2) {\n    message += `• Profit factor ${pf} is strong!\\n`;\n    message += `  Your wins are ${pf}× bigger than losses.\\n`;\n  }\n  \n} else if (allTimeStats && allTimeStats.total < 5) {\n  message += `Need at least 5 trades to grade performance.\\n`;\n  message += `Current: ${allTimeStats.total} trades\\n`;\n} else {\n  message += `No trades to analyze yet.\\n`;\n}\n\nmessage += `\\n`;\n\n// ═══════════════════════════════════════════\n// WEEKLY INSIGHT\n// ═══════════════════════════════════════════\nmessage += `<b>═══ 📚 WEEKLY INSIGHT ═══</b>\\n`;\n\nconst insights = [\n  \"The Turtle Traders had a 35-40% win rate but made millions. The secret? Their winners were MUCH bigger than their losers. Focus on R-Multiple, not win rate.\",\n  \"Most traders fail because they cut winners early and let losers run. The Turtle system does the OPPOSITE - rigid stops cut losers, trailing exits let winners run.\",\n  \"Position sizing is everything. Risking 2% per trade means you can lose 10 trades in a row and still have 80% of your capital. That's survivability.\",\n  \"The market regime filter (SPY vs 20 EMA) saved Turtles from countless false breakouts in bear markets. Never fight the trend.\",\n  \"Review your losing trades monthly. If most losses hit the stop loss, that's GOOD - your risk management works. If losses exceed stops, there's a discipline problem.\"\n];\n\nconst weekNum = Math.floor((new Date() - new Date(new Date().getFullYear(), 0, 1)) / (7 * 24 * 60 * 60 * 1000));\nmessage += insights[weekNum % insights.length];\n\nmessage += `\\n\\n<i>Report generated every Sunday at 10am NZT.</i>`;\n\nreturn [{ json: { reportMessage: message } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4832,
+        1696
+      ],
+      "id": "708c44e7-f7c4-43d9-a874-30af9ce23f42",
+      "name": "Create Weekly Report"
+    },
+    {
+      "parameters": {
+        "chatId": "8287612620",
+        "text": "={{ $json.reportMessage }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        5056,
+        1696
+      ],
+      "id": "d131c586-2844-46f2-85df-44731a68837f",
+      "name": "Send Weekly Report",
+      "webhookId": "3743a869-a7bd-4d19-9bc7-ce8a9d9dc2dc",
+      "credentials": {
+        "telegramApi": {
+          "id": "IwgRSl579FvxD9EU",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "# 📊 Trade Tracker\n\n**PURPOSE:** Calculates weekly trading performance metrics and sends a summary report via Telegram.\n\n### Schedule\n- Every Sunday at 10am NZT\n\n### What It Does\n1. Reads Config (account size, risk settings)\n2. Reads all Trade History records from Airtable\n3. Reads all Active Trades from Airtable\n4. Calculates comprehensive performance metrics inline:\n   - Win rate, average R-Multiple\n   - Total P/L, largest win/loss\n   - Average holding period\n   - Current open positions summary\n5. Sends a formatted weekly report via Telegram\n\n**Note:** Performance Metrics table write removed — stats are computed inline.\n\n### Key Concepts\n- **R-Multiple**: Profit or loss relative to initial risk. 2R = you made 2× your risk.\n- **Win Rate**: Percentage of closed trades that were profitable\n- **Expectancy**: Average R per trade (tells you if the system is profitable)\n\n### Do's and Don'ts\n✅ DO review the weekly report to track your progress\n✅ DO let it run automatically every Sunday\n❌ DON'T run this before Trade History has data (will show zeros)",
+        "height": 728,
+        "width": 624,
+        "color": 4
+      },
+      "id": "53c4b822-50cc-4fe6-b947-fc4423a7b9db",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        3488,
+        1424
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 8 * * 1"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        4160,
+        1696
+      ],
+      "id": "d17418db-07fb-4e17-879d-1377cde3a9dd",
+      "name": "Weekly Monday 8AM"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Get Trade History": {
+      "main": [
+        [
+          {
+            "node": "Calculate Performance",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Active Trades": {
+      "main": [
+        [
+          {
+            "node": "Calculate Performance",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Config": {
+      "main": [
+        [
+          {
+            "node": "Calculate Performance",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculate Performance": {
+      "main": [
+        [
+          {
+            "node": "Create Weekly Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Weekly Report": {
+      "main": [
+        [
+          {
+            "node": "Send Weekly Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Weekly Monday 8AM": {
+      "main": [
+        [
+          {
+            "node": "Get Trade History",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get Active Trades",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false,
+    "timeSavedMode": "fixed",
+    "timezone": "Pacific/Auckland",
+    "callerPolicy": "workflowsFromSameOwner",
+    "executionTimeout": -1
+  },
+  "versionId": "2cc9fe2e-359b-4e59-a0db-cb774865ba1b",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "05f57f702bee254b8f5f698f949396755ac336fccc337f2bb686ffe871b140e6"
+  },
+  "id": "HzAloX_LYwJ3n-6rJ9CBZ",
+  "tags": [
+    {
+      "updatedAt": "2026-02-05T22:57:39.937Z",
+      "createdAt": "2026-02-05T22:57:39.937Z",
+      "id": "zp6wCahVdhDciKtK",
+      "name": "Stocks"
+    }
+  ]
+}

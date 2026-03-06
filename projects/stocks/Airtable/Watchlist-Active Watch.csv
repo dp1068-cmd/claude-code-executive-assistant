@@ -1,0 +1,217 @@
+-acf-field-icon_picker.php:461
+msgid "Contract icon"
+msgstr ""
+
+#: includes/fields/class-acf-field-icon_picker.php:460
+msgid "Code icon"
+msgstr ""
+
+#: includes/fields/class-acf-field-icon_picker.php:459
+msgid "Break icon"
+msgstr ""
+
+#: includes/fields/class-acf-field-icon_picker.php:458
+msgid "Bold icon"
+msgstr ""
+
+#: includes/fields/class-acf-field-icon_picker.php:457
+msgid "alignright icon"
+msgstr ""
+
+#: includes/fields/class-acf-field-icon_picker.php:456
+msgid "alignleft icon"
+msgstr ""
+
+#: includes/fields/class-acf-field-icon_picker.php:455
+msgid "aligncenter icon"
+msgstr ""
+
+#: includes/fields/class-acf-field-icon_picker.php:454
+msgid "Edit icon"
+msgstr ""
+
+#: includes/fields/class-acf-field-icon_picker.php:453
+msgid "Download icon"
+msgstr ""
+
+#: includes/fields/class-acf-field-icon_picker.php:452
+msgid "Dismiss icon"
+msgstr ""
+
+#: includes/fields/class-acf-field-icon_picker.php:451
+msgid "Desktop icon"
+msgstr ""
+
+#: includes/fields/class-acf-field-icon_picker.php:450
+msgid "Dashboard icon"
+msgstr ""
+
+#: includes/fields/class-acf-field-icon_picker.php:449
+msgid "Controls volumeon icon"
+msgstr ""
+
+#: includes/fields/class-acf-field-icon_picker.php:448
+msgid "Controls volumeoff icon"
+msgstr ""
+
+#: includes/fields/class-acf-field-icon_picker.php:447
+msgid "Controls skipforward icon"
+msgstr ""
+
+#: includes/fields/class-acf-field-icon_picker.php:446
+msgid "Controls skipback icon"
+msgstr ""
+
+#: includes/fields/class-acf-field-icon_picker.php:445
+msgid "Controls repeat icon"
+msgstr ""
+
+#: includes/fields/class-acf-field-icon_picker.php:444
+msgid "Controls play icon"
+msgstr ""
+
+#: includes/fields/class-acf-field-icon_picker.php:443
+msgid "Controls pause icon"
+msgstr ""
+
+#: includes/fields/class-acf-field-icon_picker.php:442
+msgid "Controls forward icon"
+msgstr ""
+
+#: includes/fields/class-acf-field-icon_picker.php:441
+msgid "Controls back icon"
+msgstr ""
+
+#: includes/fields/class-acf-field-icon_picker.php:440
+msgid "Cloud icon"
+msgstr ""
+
+#: includes/fields/class-acf-field-icon_picker.php:439
+msgid "Clock icon"
+msgstr ""
+
+#: includes/fields/class-acf-field-icon_picker.php:438
+msgid "Clipboard icon"
+msgstr ""
+
+#: includes/fields/class-acf-field-icon_picker.php:437
+msgid "Chart pie icon"
+msgstr ""
+
+#: includes/fields/class-acf-field-icon_picker.php:436
+msgid "Chart line icon"
+msgstr ""
+
+#: includes/fields/class-acf-field-icon_picker.php:435
+msgid "Chart bar icon"
+msgstr ""
+
+#: includes/fields/class-acf-field-icon_picker.php:434
+msgid "Chart area icon"
+msgstr ""
+
+#: includes/fields/class-acf-field-icon_picker.php:433
+msgid "Category icon"
+msgstr ""
+
+#: includes/fields/class-acf-field-icon_picker.php:432
+msgid "Cart icon"
+msgstr ""
+
+#: includes/fields/class-acf-field-icon_picker.php:431
+msgid "Carrot icon"
+msgstr ""
+
+#: includes/fields/class-acf-field-icon_picker.php:430
+msgid "Camera icon"
+msgstr ""
+
+#: includes/fields/class-acf-field-icon_picker.php:429
+msgid "Calendar alt icon"
+msgstr ""
+
+#: includes/fields/class-acf-field-icon_picker.php:428
+msgid "Calendar icon"
+msgstr ""
+
+#: includes/fields/class-acf-field-icon_picker.php:427
+msgid "Businessman icon"
+msgstr ""
+
+#: includes/fields/class-acf-field-icon_picker.php:426
+msgid "Building icon"
+msgstr ""
+
+#: includes/fields/class-acf-field-icon_picker.php:425
+msgid "Book alt icon"
+msgstr ""
+
+#: includes/fields/class-acf-field-icon_picker.php:424
+msgid "Book icon"
+msgstr ""
+
+#: includes/fields/class-acf-field-icon_picker.php:423
+msgid "Backup icon"
+msgstr ""
+
+#: includes/fields/class-acf-field-icon_picker.php:422
+msgid "Awards icon"
+msgstr ""
+
+#: includes/fields/class-acf-field-icon_picker.php:421
+msgid "Art icon"
+msgstr ""
+
+#: includes/fields/class-acf-field-icon_picker.php:420
+msgid "Arrow up-alt2 icon"
+msgstr ""
+
+#: includes/fields/class-acf-field-icon_picker.php:419
+msgid "Arrow up-alt icon"
+msgstr ""
+
+#: includes/fields/class-acf-field-icon_picker.php:418
+msgid "Arrow up icon"
+msgstr ""
+
+#: includes/fields/class-acf-field-icon_picker.php:417
+msgid "Arrow right-alt2 icon"
+msgstr ""
+
+#: includes/fields/class-acf-field-icon_picker.php:416
+msgid "Arrow right-alt icon"
+msgstr ""
+
+#: includes/fields/class-acf-field-icon_picker.php:415
+msgid "Arrow right icon"
+msgstr ""
+
+#: includes/fields/class-acf-field-icon_picker.php:414
+msgid "Arrow left-alt2 icon"
+msgstr ""
+
+#: includes/fields/class-acf-field-icon_picker.php:413
+msgid "Arrow left-alt icon"
+msgstr ""
+
+#: includes/fields/class-acf-field-icon_picker.php:412
+msgid "Arrow left icon"
+msgstr ""
+
+#: includes/fields/class-acf-field-icon_picker.php:411
+msgid "Arrow down-alt2 icon"
+msgstr ""
+
+#: includes/fields/class-acf-field-icon_picker.php:410
+msgid "Arrow down-alt icon"
+msgstr ""
+
+#: includes/fields/class-acf-field-icon_picker.php:409
+msgid "Arrow down icon"
+msgstr ""
+
+#: includes/fields/class-acf-field-icon_picker.php:408
+msgid "Archive icon"
+msgstr ""
+
+#: includes/fields/class-acf-fi

@@ -1,0 +1,7 @@
+Strategy,Approach,Win Rate,Hold Period,Key Strength,Key Weakness,Market Type
+Turtle Trading,Trend breakout (20/55-day),40-50%,Weeks to months,Systematic risk mgmt,"Low win rate, drawdowns",Trending
+Moving Average Crossover,MA signal intersections,Variable,Medium-term,"Simple, reduces noise",Lagging signals,Trending
+Momentum Trading,Recent price strength,Variable,Short to medium,Early trend capture,Fundamental dependent,Bull markets
+Mean Reversion,Price returns to average,70%+,1-6 days,High win rate,Sharp losses on breakouts,Range-bound
+Buy & Hold,Long-term passive,N/A,Years,"Simplicity, low costs",Full drawdown exposure,All markets
+CTA/Managed Futures,Multi-strategy systematic,Variable,Variable,Low correlation to stocks,"High fees, complexity",Crisis periods
