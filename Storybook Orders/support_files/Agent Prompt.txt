@@ -1,6 +1,0 @@
-Role:		what kind of assistant is it?
-Task:		what is it trying to accomplish?
-Input:		what does it have access to?
-Tools:		which action can it take?
-Constraints:	what rulles shou;ld it follow?
-Output:		what should the final result look like?
