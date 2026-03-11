@@ -1,6 +1,6 @@
 # CLAUDE.MD — Operating Framework (The Bible)
 
-**Last Updated:** 2026-03-11
+**Last Updated:** 2026-03-12
 **Framework:** WAT (Workflows → Agents → Tools)
 **Owner:** David
 **Line Limit:** This file must never exceed 1500 lines. When adding content, trim outdated or redundant sections to stay within limit.
@@ -335,6 +335,28 @@ Skills exist in multiple locations across the file system:
 | `claude-developer-platform` | Building apps with the Claude API or Anthropic SDK |
 | `anthropic-skills:mcp-builder` | Building MCP servers for external integrations |
 | `anthropic-skills:web-artifacts-builder` | Complex multi-component web apps |
+
+**MCP Connectors - Live Instance Access** (CRITICAL)
+| Connector | When I Use It |
+|-----------|--------------|
+| `n8n-mcp` | WHENEVER working with n8n — query live instance instead of relying on docs |
+| `airtable-mcp` | When querying Airtable schema, bases, or records directly |
+| Other project MCPs | Listed in current project's CLAUDE.md |
+
+### MCP Connectors — Authority Principle
+
+**🔴 CRITICAL RULE:** When working with n8n, Airtable, or any MCP-connected service:
+- **Always query the live instance first** via MCP tools (not documentation)
+- MCP tools are source-of-truth for current state, schema, operations, and available features
+- Documentation may be outdated; live instances never are
+- Use `n8n-mcp` tools to:
+  - List available nodes: `mcp__n8n-mcp__list_nodes`
+  - Get node operations: `mcp__n8n-mcp__get_node_essentials` or `get_node_info`
+  - Search for specific nodes: `mcp__n8n-mcp__search_nodes`
+  - Get current workflows: `mcp__n8n-mcp__n8n_list_workflows`
+  - Validate workflow configurations: `mcp__n8n-mcp__validate_node_operation`
+- Use `airtable-mcp` tools to query actual schema, tables, and field types
+- **This applies across ALL projects** — not just Poppy.Kids
 
 ### Skill Invocation Rules
 
