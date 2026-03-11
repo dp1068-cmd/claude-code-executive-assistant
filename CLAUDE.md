@@ -13,6 +13,39 @@ You're running three parallel projects with equal monitoring and rigorous PURPOS
 
 ---
 
+## ARCHITECTURE: GENERALIZED vs. DIFFERENTIATED
+
+**Critical Principle:** The system uses a shared methodology with project-specific customization.
+
+### GENERALIZED (Shared Across All Projects)
+These principles, frameworks, and tools apply everywhere:
+- Investigation/exploration methodology (data → insights → targeted questions)
+- CLAUDE.md structure (Task + Rules sections)
+- TODO tracking system (todos file, checkmarks, progress)
+- INSIGHTS file approach (document findings as discovered)
+- Archiving principle (never delete; always archive to `_archive/`)
+- Git-based version control and documentation
+- Three-phase exploration: explore → discover → drill deeper
+
+### DIFFERENTIATED (Project-Specific)
+These change based on context and project needs:
+- **Task definition** — Filled in with project-specific [industry], [data type], [role], [intent]
+- **Rules & decision frameworks** — What "done" means, when to ask vs. act autonomously
+- **TODO items** — What's actually urgent/needed in THAT project
+- **INSIGHTS tracked** — Patterns and findings specific to that project's domain
+- **Domain expertise applied** — Poppy.Kids expertise ≠ Stocks expertise ≠ Real Estate expertise
+- **Communication style & tone** — Customized to that project's needs
+
+### Context Switching Rule
+When working in a project folder (e.g., `/projects/poppy-kids-storybook-orders/`):
+- Read THAT project's CLAUDE.md first
+- Follow THAT project's rules and decision frameworks
+- Update THAT project's TODO.md and INSIGHTS.md
+- Apply THAT project's domain expertise
+- Never apply generic thinking when project-specific context exists
+
+---
+
 ## INVESTIGATIONS: US STOCK MARKET AUDIT
 
 ### TASK
