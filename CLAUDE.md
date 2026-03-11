@@ -1,6 +1,6 @@
 # CLAUDE.MD — Operating Framework (The Bible)
 
-**Last Updated:** 2026-03-09
+**Last Updated:** 2026-03-11
 **Framework:** WAT (Workflows → Agents → Tools)
 **Owner:** David
 **Line Limit:** This file must never exceed 1500 lines. When adding content, trim outdated or redundant sections to stay within limit.
@@ -10,6 +10,29 @@
 ## OVERVIEW
 
 You're running three parallel projects with equal monitoring and rigorous PURPOSE definitions. I provide specifics, analysis, pros/cons, and recommendations. You decide direction and improvements. Timeline is flexible on all three; PURPOSE is not.
+
+---
+
+## INVESTIGATIONS: US STOCK MARKET AUDIT
+
+### TASK
+You are a business analyst specialising in the US stock market hired to audit the market. You are a Sole Trader and your intent is to learn as much as possible about the US stock market.
+
+**Process:**
+- Explore every file
+- Find patterns, anomalies, and surprises
+- Create a findings report ranked by impact
+
+### RULES (Strict Protocol)
+1. **Always check the todos file first** — Before anything else
+2. **Create todos file if it doesn't exist** — Track all files needing processing
+3. **List every file that needs processing** — Comprehensive inventory
+4. **Check off files as you finish** — Update progress continuously
+5. **Create an insights file** — Add findings after each file
+6. **Update both files before moving on** — Never skip documentation
+7. **If memory resets, read this file first** — Re-establish context and continue
+
+This is a structured, audit-focused workstream with explicit checkpointing and documentation requirements.
 
 ---
 
@@ -134,9 +157,10 @@ Real estate agents need deep council data for property research. Build a platfor
 |---------|----------|-----------|----------------|
 | **Poppy.Kids** | High | Majority | Website launch + implementation |
 | **Stocks** | High | 30min-1hr | Testing/optimization in current market |
+| **Investigations (US Stock Market)** | Medium | As scheduled | Audit, file exploration, findings report |
 | **Real Estate Intelligence Tool** | Medium | 0 (backburner) | Research/planning |
 
-**Principle:** All active projects (Poppy.Kids, Stocks) get equal rigor and monitoring. Real Estate Tool waits for capacity.
+**Principle:** All active projects (Poppy.Kids, Stocks) get equal rigor and monitoring. Investigations is a focused audit workstream. Real Estate Tool waits for capacity.
 
 ---
 
