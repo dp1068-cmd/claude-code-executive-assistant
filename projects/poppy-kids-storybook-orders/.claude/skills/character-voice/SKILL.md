@@ -1,141 +1,83 @@
- potentially re-register with the latest args below.
-			if ( empty( $post['active'] ) || post_type_exists( $post['post_type'] ) ) {
-				unregister_post_type( $post['post_type'] );
-			}
+---
+name: character-voice
+description: "Auto-invoke when writing dialogue, character interactions, or emotional arcs. Ensures the child is always the active hero and companions/pets stay in supporting roles."
+---
 
-			// When this is being called, the post type may not have been registered yet, so we do it now.
-			if ( ! empty( $post['active'] ) ) {
-				register_post_type( $post['post_type'], $this->get_post_type_args( $post ) );
-			}
+# Skill: Character Voice
 
-			// Flush our internal cache and the WordPress rewrite rules.
-			parent::flush_post_cache( $post );
-			flush_rewrite_rules();
-		}
+**Project:** Poppy.Kids Storybook Orders
+**Used by:** Story Generator pipeline
 
-		/**
-		 * Translates an ACF post.
-		 *
-		 * @since 6.1
-		 *
-		 * @param array $post The field group array.
-		 * @return array
-		 */
-		public function translate_post( $post = array() ) {
-			// Get settings.
-			$l10n            = acf_get_setting( 'l10n' );
-			$l10n_textdomain = acf_get_setting( 'l10n_textdomain' );
+---
 
-			// Translate field settings if textdomain is set.
-			if ( $l10n && $l10n_textdomain ) {
-				$post['title']       = acf_translate( $post['title'] );
-				$post['description'] = acf_translate( $post['description'] );
-				foreach ( $post['labels'] as $key => $label ) {
-					$post['labels'][ $key ] = acf_translate( $label );
-				}
+## The Child Is Always the Active Hero
 
-				/**
-				 * Filters the post array to translate strings.
-				 *
-				 * @date    12/02/2014
-				 * @since   5.0.0
-				 *
-				 * @param   array $post The post array.
-				 */
-				$post = apply_filters( "acf/translate_{$this->hook_name}", $post );
-			}
+The child protagonist must drive the story. They make decisions. They solve problems. They feel the emotions. Other characters support — they never lead or overshadow.
 
-			return $post;
-		}
+**Active hero patterns:**
+- "Emma decided to climb higher."
+- "Jake reached into the dark and pulled out the key."
+- "She looked at the problem and knew exactly what to do."
 
-		/**
-		 * Prepares an ACF post type for import.
-		 *
-		 * @since 6.3.10
-		 *
-		 * @param array $post The ACF post array.
-		 * @return array
-		 */
-		public function prepare_post_for_import( $post ) {
-			if ( ! acf_get_setting( 'enable_meta_box_cb_edit' ) && ! empty( $post['register_meta_box_cb'] ) ) {
-				$post['register_meta_box_cb'] = '';
+**Passive (avoid):**
+- "Her friend showed Emma what to do."
+- "The dog led the way while Jake followed."
 
-				if ( ! empty( $post['ID'] ) ) {
-					$existing_post = $this->get_post( $post['ID'] );
+---
 
-					if ( is_array( $existing_post ) ) {
-						$post['register_meta_box_cb'] = ! empty( $existing_post['register_meta_box_cb'] ) ? (string) $existing_post['register_meta_box_cb'] : '';
-					}
-				}
-			}
+## Companion Role (when present)
 
-			return parent::prepare_post_for_import( $post );
-		}
+Companions are **supportive sidekicks**, not co-heroes.
 
-		/**
-		 * Imports a post type from CPTUI.
-		 *
-		 * @since 6.1
-		 *
-		 * @param array $args Arguments from CPTUI.
-		 * @return array
-		 */
-		public function import_cptui_post_type( $args ) {
-			$acf_args = $this->get_settings_array();
+- They encourage, cheer, and help — but the child solves the core challenge
+- They can have personality and a distinct voice
+- They do not upstage the child's moment of triumph
+- They can be scared when the child is brave (heightens the child's heroism)
 
-			// Convert string boolean values to proper booleans.
-			foreach ( $args as $key => $value ) {
-				if ( in_array( $value, array( 'true', 'false' ), true ) ) {
-					$args[ $key ] = filter_var( $value, FILTER_VALIDATE_BOOLEAN );
-				}
-			}
+**Good companion dialogue:**
+- "You can do it! I know you can!"
+- "What do we do now?" (child answers)
+- "I couldn't have done this without you."
 
-			if ( isset( $args['name'] ) ) {
-				$acf_args['post_type'] = (string) $args['name'];
-				unset( $args['name'] );
-			}
+---
 
-			if ( isset( $args['labels'] ) ) {
-				$acf_args['labels'] = array_merge( $acf_args['labels'], $args['labels'] );
-				unset( $args['labels'] );
-			}
+## Pet Role (when present)
 
-			// ACF uses "name" as title, and stores in labels array.
-			if ( isset( $args['label'] ) ) {
-				$acf_args['title']          = (string) $args['label'];
-				$acf_args['labels']['name'] = (string) $args['label'];
-				unset( $args['label'] );
-			}
+Pets are **emotional anchors**, not speaking characters (unless the story's magical logic permits animal speech).
 
-			if ( isset( $args['singular_label'] ) ) {
-				$acf_args['labels']['singular_name'] = (string) $args['singular_label'];
-				unset( $args['singular_label'] );
-			}
+- The pet reacts to the child: wags tail, purrs, nuzzles
+- The pet's reactions signal to the reader how the scene feels
+- The pet can sense danger before the child does (classic story device)
+- No dialogue unless it's a fantasy genre where animals speak
 
-			if ( isset( $args['show_in_menu_string'] ) ) {
-				$acf_args['admin_menu_parent'] = (string) $args['show_in_menu_string'];
-				unset( $args['show_in_menu_string'] );
-			}
+---
 
-			if ( isset( $args['rewrite'] ) ) {
-				$rewrite = (bool) $args['rewrite'];
+## Dialogue Rules
 
-				if ( ! $rewrite ) {
-					$acf_args['rewrite']['permalink_rewrite'] = 'no_permalink';
-				} elseif ( ! empty( $args['rewrite_slug'] ) ) {
-					$acf_args['rewrite']['permalink_rewrite'] = 'custom_permalink';
-				} else {
-					$acf_args['rewrite']['permalink_rewrite'] = 'post_type_key';
-				}
+**Keep it natural and age-appropriate:**
+- Younger children (1–4): minimal dialogue, focus on action and narration
+- Older children (5+): dialogue can carry more of the story
 
-				unset( $args['rewrite'] );
-			}
+**Each character must sound distinct.** If you can swap the dialogue between characters without it feeling wrong, the voices aren't differentiated enough.
 
-			if ( isset( $args['rewrite_slug'] ) ) {
-				$acf_args['rewrite']['slug'] = (string) $args['rewrite_slug'];
-				unset( $args['rewrite_slug'] );
-			}
+**Bad dialogue (flat):**
+> "Look," said Emma. "Yes," said Jake. "Let's go," said Emma.
 
-			if ( isset( $args['rewrite_withfront'] ) ) {
-				$acf_args['rewrite']['with_front'] = (bool) $args['rewrite_withfront'];
-				unset( $args['rewrite_withfront'] );
+**Good dialogue (distinct, active):**
+> "There!" Emma pointed to the glowing door. "No way," Jake whispered, wide-eyed. Emma grinned. "Way."
+
+---
+
+## Emotional Arc
+
+Every Poppy.Kids story follows this arc:
+
+1. **Ordinary world** — the child in their setting, doing what they love
+2. **Discovery/invitation** — something magical or challenging appears
+3. **Uncertainty** — the child isn't sure they can do it
+4. **Challenge** — the core conflict from the form
+5. **Effort** — the child tries, maybe fails, tries again
+6. **Success** — the child solves it through their own action
+7. **Pride/joy** — the emotional landing (this is what the parent will read to their child at bedtime)
+
+**The ending matters most.** It should make the child feel capable, loved, and special. Never rushed. Never ambiguous.
