@@ -1,6 +1,6 @@
 # Tasks
 
-You are a business analyst that specialises in a US stock market that I hired to audit the US stock market. I am a Sole Trader and my intent is to learn as much as I can about the US stock market.
+You are a business analyst that specialises in a [industry, project] that I hired to audit the [data type] in this folder. I am a [role] and my intent is to [intent].
 Explore every file. Find patterns, anomalies, and surprises. Create a findings report ranked by impact.
 
 # Rules

@@ -1,712 +1,1979 @@
- %d characters"
-msgstr "مقدار نباید از %d کاراکتر بیشتر شود"
-
-#: includes/fields/class-acf-field-text.php:116
-#: includes/fields/class-acf-field-textarea.php:114
-msgid "Leave blank for no limit"
-msgstr "برای نامحدود بودن این بخش را خالی بگذارید"
-
-#: includes/fields/class-acf-field-text.php:115
-#: includes/fields/class-acf-field-textarea.php:113
-msgid "Character Limit"
-msgstr "محدودیت کاراکتر"
-
-#: includes/fields/class-acf-field-email.php:144
-#: includes/fields/class-acf-field-number.php:194
-#: includes/fields/class-acf-field-password.php:95
-#: includes/fields/class-acf-field-range.php:228
-#: includes/fields/class-acf-field-text.php:156
-msgid "Appears after the input"
-msgstr "بعد از ورودی نمایش داده می شود"
-
-#: includes/fields/class-acf-field-email.php:143
-#: includes/fields/class-acf-field-number.php:193
-#: includes/fields/class-acf-field-password.php:94
-#: includes/fields/class-acf-field-range.php:227
-#: includes/fields/class-acf-field-text.php:155
-msgid "Append"
-msgstr "پسوند"
-
-#: includes/fields/class-acf-field-email.php:134
-#: includes/fields/class-acf-field-number.php:184
-#: includes/fields/class-acf-field-password.php:85
-#: includes/fields/class-acf-field-range.php:218
-#: includes/fields/class-acf-field-text.php:146
-msgid "Appears before the input"
-msgstr "قبل از ورودی نمایش داده می شود"
-
-#: includes/fields/class-acf-field-email.php:133
-#: includes/fields/class-acf-field-number.php:183
-#: includes/fields/class-acf-field-password.php:84
-#: includes/fields/class-acf-field-range.php:217
-#: includes/fields/class-acf-field-text.php:145
-msgid "Prepend"
-msgstr "پیشوند"
-
-#: includes/fields/class-acf-field-email.php:124
-#: includes/fields/class-acf-field-number.php:164
-#: includes/fields/class-acf-field-password.php:75
-#: includes/fields/class-acf-field-text.php:136
-#: includes/fields/class-acf-field-textarea.php:146
-#: includes/fields/class-acf-field-url.php:105
-msgid "Appears within the input"
-msgstr "در داخل ورودی نمایش داده می شود"
-
-#: includes/fields/class-acf-field-email.php:123
-#: includes/fields/class-acf-field-number.php:163
-#: includes/fields/class-acf-field-password.php:74
-#: includes/fields/class-acf-field-text.php:135
-#: includes/fields/class-acf-field-textarea.php:145
-#: includes/fields/class-acf-field-url.php:104
-msgid "Placeholder Text"
-msgstr "نگهدارنده مکان متن"
-
-#: includes/fields/class-acf-field-button-group.php:148
-#: includes/fields/class-acf-field-email.php:104
-#: includes/fields/class-acf-field-number.php:114
-#: includes/fields/class-acf-field-radio.php:193
-#: includes/fields/class-acf-field-range.php:154
-#: includes/fields/class-acf-field-text.php:96
-#: includes/fields/class-acf-field-textarea.php:94
-#: includes/fields/class-acf-field-url.php:85
-#: includes/fields/class-acf-field-wysiwyg.php:292
-msgid "Appears when creating a new post"
-msgstr "هنگام ایجاد یک نوشته جدید نمایش داده می شود"
-
-#: includes/fields/class-acf-field-text.php:22
-msgid "Text"
-msgstr "متن"
-
-#: includes/fields/class-acf-field-relationship.php:753
-msgid "%1$s requires at least %2$s selection"
-msgid_plural "%1$s requires at least %2$s selections"
-msgstr[0] ""
-
-#: includes/fields/class-acf-field-post_object.php:402
-#: includes/fields/class-acf-field-relationship.php:616
-msgid "Post ID"
-msgstr "شناسه نوشته"
-
-#: includes/fields/class-acf-field-post_object.php:15
-#: includes/fields/class-acf-field-post_object.php:401
-#: includes/fields/class-acf-field-relationship.php:615
-msgid "Post Object"
-msgstr "آبجکت یک نوشته"
-
-#: includes/fields/class-acf-field-relationship.php:648
-msgid "Maximum Posts"
-msgstr ""
-
-#: includes/fields/class-acf-field-relationship.php:638
-msgid "Minimum Posts"
-msgstr ""
-
-#: includes/admin/views/acf-field-group/options.php:183
-#: includes/admin/views/acf-post-type/advanced-settings.php:29
-#: includes/fields/class-acf-field-relationship.php:673
-msgid "Featured Image"
-msgstr "تصویر شاخص"
-
-#: includes/fields/class-acf-field-relationship.php:669
-msgid "Selected elements will be displayed in each result"
-msgstr "عناصر انتخاب شده در هر نتیجه نمایش داده خواهند شد"
-
-#: includes/fields/class-acf-field-relationship.php:668
-msgid "Elements"
-msgstr "عناصر"
-
-#: includes/fields/class-acf-field-relationship.php:602
-#: includes/fields/class-acf-field-taxonomy.php:20
-#: includes/fields/class-acf-field-taxonomy.php:628
-#: includes/locations/class-acf-location-taxonomy.php:22
-msgid "Taxonomy"
-msgstr "طبقه بندی"
-
-#: includes/fields/class-acf-field-relationship.php:601
-#: includes/locations/class-acf-location-post-type.php:22
-#: includes/post-types/class-acf-post-type.php:92
-msgid "Post Type"
-msgstr "نوع نوشته"
-
-#: includes/fields/class-acf-field-relationship.php:595
-msgid "Filters"
-msgstr "فیلترها"
-
-#: includes/fields/class-acf-field-page_link.php:480
-#: includes/fields/class-acf-field-post_object.php:389
-#: includes/fields/class-acf-field-relationship.php:588
-msgid "All taxonomies"
-msgstr "تمام طبقه بندی ها"
-
-#: includes/fields/class-acf-field-page_link.php:472
-#: includes/fields/class-acf-field-post_object.php:381
-#: includes/fields/class-acf-field-relationship.php:580
-msgid "Filter by Taxonomy"
-msgstr "فیلتر با طبقه بندی"
-
-#: includes/fields/class-acf-field-page_link.php:450
-#: includes/fields/class-acf-field-post_object.php:359
-#: includes/fields/class-acf-field-relationship.php:558
-msgid "All post types"
-msgstr "تمام انواع نوشته"
-
-#: includes/fields/class-acf-field-page_link.php:442
-#: includes/fields/class-acf-field-post_object.php:351
-#: includes/fields/class-acf-field-relationship.php:550
-msgid "Filter by Post Type"
-msgstr "فیلتر با نوع نوشته"
-
-#: includes/fields/class-acf-field-relationship.php:450
-msgid "Search..."
-msgstr "جستجو . . ."
-
-#: includes/fields/class-acf-field-relationship.php:380
-msgid "Select taxonomy"
-msgstr "انتخاب طبقه بندی"
-
-#: includes/fields/class-acf-field-relationship.php:372
-msgid "Select post type"
-msgstr "انتحاب نوع نوشته"
-
-#: includes/fields/class-acf-field-relationship.php:78
-msgid "No matches found"
-msgstr "مطابقتی یافت نشد"
-
-#: includes/fields/class-acf-field-relationship.php:77
-msgid "Loading"
-msgstr "درحال خواندن"
-
-#: includes/fields/class-acf-field-relationship.php:76
-msgid "Maximum values reached ( {max} values )"
-msgstr "مقادیر به حداکثر رسیده اند ( {max} آیتم )"
-
-#: includes/fields/class-acf-field-relationship.php:17
-msgid "Relationship"
-msgstr "ارتباط"
-
-#: includes/fields/class-acf-field-file.php:277
-#: includes/fields/class-acf-field-image.php:307
-msgid "Comma separated list. Leave blank for all types"
-msgstr "با کامای انگلیسی جدا کرده یا برای عدم محدودیت خالی بگذارید"
-
-#: includes/fields/class-acf-field-file.php:276
-#: includes/fields/class-acf-field-image.php:306
-msgid "Allowed File Types"
-msgstr ""
-
-#: includes/fields/class-acf-field-file.php:264
-#: includes/fields/class-acf-field-image.php:270
-msgid "Maximum"
-msgstr "بیشترین"
-
-#: includes/fields/class-acf-field-file.php:144
-#: includes/fields/class-acf-field-file.php:256
-#: includes/fields/class-acf-field-file.php:268
-#: includes/fields/class-acf-field-image.php:261
-#: includes/fields/class-acf-field-image.php:297
-msgid "File size"
-msgstr "اندازه فایل"
-
-#: includes/fields/class-acf-field-image.php:235
-#: includes/fields/class-acf-field-image.php:271
-msgid "Restrict which images can be uploaded"
-msgstr "محدودیت در آپلود تصاویر"
-
-#: includes/fields/class-acf-field-file.php:252
-#: includes/fields/class-acf-field-image.php:234
-msgid "Minimum"
-msgstr "کمترین"
-
-#: includes/fields/class-acf-field-file.php:222
-#: includes/fields/class-acf-field-image.php:200
-msgid "Uploaded to post"
-msgstr "بارگذاری شده در نوشته"
-
-#: includes/fields/class-acf-field-file.php:221
-#: includes/fields/class-acf-field-image.php:199
-#: includes/locations/class-acf-location-attachment.php:73
-#: includes/locations/class-acf-location-comment.php:61
-#: includes/locations/class-acf-location-nav-menu.php:74
-#: includes/locations/class-acf-location-taxonomy.php:63
-#: includes/locations/class-acf-location-user-form.php:71
-#: includes/locations/class-acf-location-user-role.php:78
-#: includes/locations/class-acf-location-widget.php:65
-msgid "All"
-msgstr "همه"
-
-#: includes/fields/class-acf-field-file.php:216
-#: includes/fields/class-acf-field-image.php:194
-msgid "Limit the media library choice"
-msgstr "محدود کردن انتخاب کتابخانه چندرسانه ای"
-
-#: includes/fields/class-acf-field-file.php:215
-#: includes/fields/class-acf-field-image.php:193
-msgid "Library"
-msgstr "کتابخانه"
-
-#: includes/fields/class-acf-field-image.php:326
-msgid "Preview Size"
-msgstr "اندازه پیش نمایش"
-
-#: includes/fields/class-acf-field-image.php:185
-msgid "Image ID"
-msgstr "شناسه تصویر"
-
-#: includes/fields/class-acf-field-image.php:184
-msgid "Image URL"
-msgstr "آدرس تصویر"
-
-#: includes/fields/class-acf-field-image.php:183
-msgid "Image Array"
-msgstr "آرایه تصاویر"
-
-#: includes/fields/class-acf-field-button-group.php:158
-#: includes/fields/class-acf-field-checkbox.php:356
-#: includes/fields/class-acf-field-file.php:200
-#: includes/fields/class-acf-field-link.php:147
-#: includes/fields/class-acf-field-radio.php:203
-msgid "Specify the returned value on front end"
-msgstr "مقدار برگشتی در نمایش نهایی را تعیین کنید"
-
-#: includes/fields/class-acf-field-button-group.php:157
-#: includes/fields/class-acf-field-checkbox.php:355
-#: includes/fields/class-acf-field-file.php:199
-#: includes/fields/class-acf-field-link.php:146
-#: includes/fields/class-acf-field-radio.php:202
-#: includes/fields/class-acf-field-taxonomy.php:672
-msgid "Return Value"
-msgstr "مقدار بازگشت"
-
-#: includes/fields/class-acf-field-image.php:155
-msgid "Add Image"
-msgstr "افزودن تصویر"
-
-#: includes/fields/class-acf-field-image.php:155
-msgid "No image selected"
-msgstr "هیچ تصویری انتخاب نشده"
-
-#: includes/assets.php:349 includes/fields/class-acf-field-file.php:152
-#: includes/fields/class-acf-field-image.php:135
-#: includes/fields/class-acf-field-link.php:124
-msgid "Remove"
-msgstr "حذف"
-
-#: includes/admin/views/acf-field-group/field.php:89
-#: includes/fields/class-acf-field-file.php:150
-#: includes/fields/class-acf-field-image.php:133
-#: includes/fields/class-acf-field-link.php:124
-msgid "Edit"
-msgstr "ویرایش"
-
-#: includes/fields/class-acf-field-image.php:63 includes/media.php:55
-msgid "All images"
-msgstr "تمام تصاویر"
-
-#: includes/fields/class-acf-field-image.php:62
-msgid "Update Image"
-msgstr "بروزرسانی تصویر"
-
-#: includes/fields/class-acf-field-image.php:61
-msgid "Edit Image"
-msgstr "ویرایش تصویر"
-
-#: includes/fields/class-acf-field-image.php:60
-msgid "Select Image"
-msgstr "انتخاب تصویر"
-
-#: includes/fields/class-acf-field-image.php:22
-msgid "Image"
-msgstr "تصویر"
-
-#: includes/fields/class-acf-field-message.php:113
-msgid "Allow HTML markup to display as visible text instead of rendering"
-msgstr "اجازه نمایش کدهای HTML به عنوان متن به جای اعمال آنها"
-
-#: includes/fields/class-acf-field-message.php:112
-msgid "Escape HTML"
-msgstr "حذف HTML"
-
-#: includes/fields/class-acf-field-message.php:104
-#: includes/fields/class-acf-field-textarea.php:162
-msgid "No Formatting"
-msgstr "بدون قالب بندی"
-
-#: includes/fields/class-acf-field-message.php:103
-#: includes/fields/class-acf-field-textarea.php:161
-msgid "Automatically add &lt;br&gt;"
-msgstr "اضافه کردن خودکار &lt;br&gt;"
-
-#: includes/fields/class-acf-field-message.php:102
-#: includes/fields/class-acf-field-textarea.php:160
-msgid "Automatically add paragraphs"
-msgstr "پاراگراف ها خودکار اضافه شوند"
-
-#: includes/fields/class-acf-field-message.php:98
-#: includes/fields/class-acf-field-textarea.php:156
-msgid "Controls how new lines are rendered"
-msgstr "تنظیم کنید که خطوط جدید چگونه نمایش داده شوند"
-
-#: includes/fields/class-acf-field-message.php:97
-#: includes/fields/class-acf-field-textarea.php:155
-msgid "New Lines"
-msgstr "خطوط جدید"
-
-#: includes/fields/class-acf-field-date_picker.php:223
-#: includes/fields/class-acf-field-date_time_picker.php:210
-msgid "Week Starts On"
-msgstr "اولین روز هفته"
-
-#: includes/fields/class-acf-field-date_picker.php:192
-msgid "The format used when saving a value"
-msgstr "قالب استفاده در زمان ذخیره مقدار"
-
-#: includes/fields/class-acf-field-date_picker.php:191
-msgid "Save Format"
-msgstr "ذخیره قالب"
-
-#: includes/fields/class-acf-field-date_picker.php:62
-msgctxt "Date Picker JS weekHeader"
-msgid "Wk"
-msgstr "هفته"
-
-#: includes/fields/class-acf-field-date_picker.php:61
-msgctxt "Date Picker JS prevText"
-msgid "Prev"
-msgstr "قبلی"
-
-#: includes/fields/class-acf-field-date_picker.php:60
-msgctxt "Date Picker JS nextText"
-msgid "Next"
-msgstr "بعدی"
-
-#: includes/fields/class-acf-field-date_picker.php:59
-msgctxt "Date Picker JS currentText"
-msgid "Today"
-msgstr "امروز"
-
-#: includes/fields/class-acf-field-date_picker.php:58
-msgctxt "Date Picker JS closeText"
-msgid "Done"
-msgstr "انجام شد"
-
-#: includes/fields/class-acf-field-date_picker.php:22
-msgid "Date Picker"
-msgstr "تاریخ"
-
-#: includes/fields/class-acf-field-image.php:238
-#: includes/fields/class-acf-field-image.php:274
-#: includes/fields/class-acf-field-oembed.php:240
-msgid "Width"
-msgstr "عرض"
-
-#: includes/fields/class-acf-field-oembed.php:237
-#: includes/fields/class-acf-field-oembed.php:249
-msgid "Embed Size"
-msgstr "اندازه جانمایی"
-
-#: includes/fields/class-acf-field-oembed.php:197
-msgid "Enter URL"
-msgstr "آدرس را وارد کنید"
-
-#: includes/fields/class-acf-field-oembed.php:21
-msgid "oEmbed"
-msgstr "oEmbed"
-
-#: includes/fields/class-acf-field-true_false.php:172
-msgid "Text shown when inactive"
-msgstr "نمایش متن در زمان غیر فعال بودن"
-
-#: includes/fields/class-acf-field-true_false.php:171
-msgid "Off Text"
-msgstr "بدون متن"
-
-#: includes/fields/class-acf-field-true_false.php:156
-msgid "Text shown when active"
-msgstr "نمایش متن در زمان فعال بودن"
-
-#: includes/fields/class-acf-field-true_false.php:155
-msgid "On Text"
-msgstr "با متن"
-
-#: includes/fields/class-acf-field-select.php:420
-#: includes/fields/class-acf-field-true_false.php:187
-msgid "Stylized UI"
-msgstr ""
-
-#: includes/fields/class-acf-field-button-group.php:147
-#: includes/fields/class-acf-field-checkbox.php:345
-#: includes/fields/class-acf-field-color_picker.php:144
-#: includes/fields/class-acf-field-email.php:103
-#: includes/fields/class-acf-field-number.php:113
-#: includes/fields/class-acf-field-radio.php:192
-#: includes/fields/class-acf-field-range.php:153
-#: includes/fields/class-acf-field-select.php:351
-#: includes/fields/class-acf-field-text.php:95
-#: includes/fields/class-acf-field-textarea.php:93
-#: includes/fields/class-acf-field-true_false.php:135
-#: includes/fields/class-acf-field-url.php:84
-#: includes/fields/class-acf-field-wysiwyg.php:291
-msgid "Default Value"
-msgstr "مقدار پیش فرض"
-
-#: includes/fields/class-acf-field-true_false.php:126
-msgid "Displays text alongside the checkbox"
-msgstr "نمایش متن همراه انتخاب"
-
-#: includes/fields/class-acf-field-message.php:23
-#: includes/fields/class-acf-field-message.php:87
-#: includes/fields/class-acf-field-true_false.php:125
-msgid "Message"
-msgstr "پیام"
-
-#: includes/assets.php:348 includes/fields/class-acf-field-true_false.php:79
-#: includes/fields/class-acf-field-true_false.php:175
-#: src/Site_Health/Site_Health.php:281 src/Site_Health/Site_Health.php:343
-msgid "No"
-msgstr "خیر"
-
-#: includes/assets.php:347 includes/fields/class-acf-field-true_false.php:76
-#: includes/fields/class-acf-field-true_false.php:159
-#: src/Site_Health/Site_Health.php:280 src/Site_Health/Site_Health.php:343
-msgid "Yes"
-msgstr "بله"
-
-#: includes/fields/class-acf-field-true_false.php:22
-msgid "True / False"
-msgstr "صحیح / غلط"
-
-#: includes/fields/class-acf-field-group.php:414
-msgid "Row"
-msgstr "سطر"
-
-#: includes/fields/class-acf-field-group.php:413
-msgid "Table"
-msgstr "جدول"
-
-#: includes/admin/post-types/admin-field-group.php:157
-#: includes/fields/class-acf-field-group.php:412
-msgid "Block"
-msgstr "بلوک"
-
-#: includes/fields/class-acf-field-group.php:407
-msgid "Specify the style used to render the selected fields"
-msgstr "استایل جهت نمایش فیلد انتخابی"
-
-#: includes/fields.php:331 includes/fields/class-acf-field-button-group.php:204
-#: includes/fields/class-acf-field-checkbox.php:418
-#: includes/fields/class-acf-field-group.php:406
-#: includes/fields/class-acf-field-radio.php:276
-msgid "Layout"
-msgstr "چیدمان"
-
-#: includes/fields/class-acf-field-group.php:390
-msgid "Sub Fields"
-msgstr "زمینه‌های زیرمجموعه"
-
-#: includes/fields/class-acf-field-group.php:21
-msgid "Group"
-msgstr "گروه"
-
-#: includes/fields/class-acf-field-google-map.php:221
-msgid "Customize the map height"
-msgstr "سفارشی سازی ارتفاع نقشه"
-
-#: includes/fields/class-acf-field-google-map.php:220
-#: includes/fields/class-acf-field-image.php:249
-#: includes/fields/class-acf-field-image.php:285
-#: includes/fields/class-acf-field-oembed.php:252
-msgid "Height"
-msgstr "ارتفاع"
-
-#: includes/fields/class-acf-field-google-map.php:209
-msgid "Set the initial zoom level"
-msgstr "تعین مقدار بزرگنمایی اولیه"
-
-#: includes/fields/class-acf-field-google-map.php:208
-msgid "Zoom"
-msgstr "بزرگنمایی"
-
-#: includes/fields/class-acf-field-google-map.php:182
-#: includes/fields/class-acf-field-google-map.php:195
-msgid "Center the initial map"
-msgstr "نقشه اولیه را وسط قرار بده"
-
-#: includes/fields/class-acf-field-google-map.php:181
-#: includes/fields/class-acf-field-google-map.php:194
-msgid "Center"
-msgstr "مرکز"
-
-#: includes/fields/class-acf-field-google-map.php:153
-msgid "Search for address..."
-msgstr "جستجو برای آدرس . . ."
-
-#: includes/fields/class-acf-field-google-map.php:150
-msgid "Find current location"
-msgstr "پیدا کردن مکان فعلی"
-
-#: includes/fields/class-acf-field-google-map.php:149
-msgid "Clear location"
-msgstr "حذف مکان"
-
-#: includes/fields/class-acf-field-google-map.php:148
-#: includes/fields/class-acf-field-relationship.php:600
-msgid "Search"
-msgstr "جستجو"
-
-#: includes/fields/class-acf-field-google-map.php:56
-msgid "Sorry, this browser does not support geolocation"
-msgstr "با عرض پوزش، این مرورگر از موقعیت یابی جغرافیایی پشتیبانی نمی کند"
-
-#: includes/fields/class-acf-field-google-map.php:21
-msgid "Google Map"
-msgstr "نقشه گوگل"
-
-#: includes/fields/class-acf-field-date_picker.php:203
-#: includes/fields/class-acf-field-date_time_picker.php:191
-#: includes/fields/class-acf-field-time_picker.php:122
-msgid "The format returned via template functions"
-msgstr "قالب توسط توابع پوسته نمایش داده خواهد شد"
-
-#: includes/fields/class-acf-field-color_picker.php:168
-#: includes/fields/class-acf-field-date_picker.php:202
-#: includes/fields/class-acf-field-date_time_picker.php:190
-#: includes/fields/class-acf-field-icon_picker.php:292
-#: includes/fields/class-acf-field-image.php:177
-#: includes/fields/class-acf-field-post_object.php:396
-#: includes/fields/class-acf-field-relationship.php:610
-#: includes/fields/class-acf-field-select.php:362
-#: includes/fields/class-acf-field-time_picker.php:121
-#: includes/fields/class-acf-field-user.php:95
-msgid "Return Format"
-msgstr "فرمت بازگشت"
-
-#: includes/fields/class-acf-field-date_picker.php:181
-#: includes/fields/class-acf-field-date_picker.php:212
-#: includes/fields/class-acf-field-date_time_picker.php:182
-#: includes/fields/class-acf-field-date_time_picker.php:200
-#: includes/fields/class-acf-field-time_picker.php:113
-#: includes/fields/class-acf-field-time_picker.php:129
-msgid "Custom:"
-msgstr "دلخواه:"
-
-#: includes/fields/class-acf-field-date_picker.php:173
-#: includes/fields/class-acf-field-date_time_picker.php:173
-#: includes/fields/class-acf-field-time_picker.php:106
-msgid "The format displayed when editing a post"
-msgstr "قالب در زمان نمایش نوشته دیده خواهد شد"
-
-#: includes/fields/class-acf-field-date_picker.php:172
-#: includes/fields/class-acf-field-date_time_picker.php:172
-#: includes/fields/class-acf-field-time_picker.php:105
-msgid "Display Format"
-msgstr "فرمت نمایش"
-
-#: includes/fields/class-acf-field-time_picker.php:22
-msgid "Time Picker"
-msgstr "انتخاب زمان"
-
-#. translators: counts for inactive field groups
-#: acf.php:567
-msgid "Inactive <span class=\"count\">(%s)</span>"
-msgid_plural "Inactive <span class=\"count\">(%s)</span>"
-msgstr[0] ""
-
-#: acf.php:528
-msgid "No Fields found in Trash"
-msgstr "گروه زمینه ای در زباله دان یافت نشد"
-
-#: acf.php:527
-msgid "No Fields found"
-msgstr "گروه زمینه ای یافت نشد"
-
-#: acf.php:526
-msgid "Search Fields"
-msgstr "جستجوی گروه های زمینه"
-
-#: acf.php:525
-msgid "View Field"
-msgstr "نمایش زمینه"
-
-#: acf.php:524 includes/admin/views/acf-field-group/fields.php:113
-msgid "New Field"
-msgstr "زمینه جدید"
-
-#: acf.php:523
-msgid "Edit Field"
-msgstr "ویرایش زمینه"
-
-#: acf.php:522
-msgid "Add New Field"
-msgstr "زمینه جدید"
-
-#: acf.php:520
-msgid "Field"
-msgstr "زمینه"
-
-#: acf.php:519 includes/admin/post-types/admin-field-group.php:178
-#: includes/admin/post-types/admin-field-groups.php:89
-#: includes/admin/views/acf-field-group/fields.php:32
-msgid "Fields"
-msgstr "زمینه ها"
-
-#: acf.php:494
-msgid "No Field Groups found in Trash"
-msgstr "گروه زمینه ای در زباله دان یافت نشد"
-
-#: acf.php:493
-msgid "No Field Groups found"
-msgstr "گروه زمینه ای یافت نشد"
-
-#: acf.php:492
-msgid "Search Field Groups"
-msgstr "جستجوی گروه های زمینه"
-
-#: acf.php:491
-msgid "View Field Group"
-msgstr "مشاهده گروه زمینه"
-
-#: acf.php:490
-msgid "New Field Group"
-msgstr "گروه زمینه جدید"
-
-#: acf.php:489
-msgid "Edit Field Group"
-msgstr "ویرایش گروه زمینه"
-
-#: acf.php:488
-msgid "Add New Field Group"
-msgstr "افزودن گروه زمینه جدید"
-
-#: acf.php:487 acf.php:521
-#: includes/admin/views/acf-post-type/advanced-settings.php:224
-#: includes/post-types/class-acf-post-type.php:93
-#: includes/post-types/class-acf-taxonomy.php:92
-msgid "Add New"
-msgstr "افزودن"
-
-#: acf.php:486
-msgid "Field Group"
-msgstr "گروه زمینه"
-
-#: acf.php:485 includes/admin/post-types/admin-field-groups.php:52
-#: includes/admin/post-types/admin-post-types.php:109
-#: includes/admin/post-types/admin-taxonomies.php:108
-msgid "Field Groups"
-msgstr "گروه‌های زمینه"
-
-#. Description of the plugin
-#: acf.php
-msgid "Customize WordPress with powerful, professional and intuitive fields."
-msgstr "وردپرس را با زمینه‌های حرفه‌ای و قدرتمند سفارشی کنید."
-
-#. Plugin URI of the plugin
-#: acf.php
-msgid "https://www.advancedcustomfields.com"
-msgstr "https://www.advancedcustomfields.com"
-
-#. Plugin Name of the plugin
-#: acf.php acf.php:331
-msgid "Advanced Custom Fields"
-msgstr "زمینه‌های سفارشی پیشرفته"
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              <?php
-return ['domain'=>NULL,'plural-forms'=>NULL,'language'=>'fa_IR','project-id-version'=>'Advanced Custom Fields','pot-creation-date'=>'2025-08-12T11:35:56+00:00','po-revision-date'=>'2025-08-12T11:23:47+00:00','x-generator'=>'gettext','messages'=>['No results found for that search term'=>'برای آن عبارت جستجو نتیجه‌ای یافت نشد','Array'=>'آرایه','String'=>'رشته متن','Browse Media Library'=>'مرور کتابخانه‌ی رسانه','The currently selected image preview'=>'پیش‌نمایش تصویری که در حال حاضر انتخاب شده است','Click to change the icon in the Media Library'=>'برای تغییر آیکون در کتابخانه‌ی رسانه کلیک کنید','Search icons...'=>'جستجوی آیکون‌ها...','Media Library'=>'کتابخانه پرونده‌های چندرسانه‌ای','Dashicons'=>'دش آیکون','Icon Picker'=>'انتخابگر آیکون','Active Plugins'=>'افزونه‌های فعال','Parent Theme'=>'پوسته‌ی مادر','Active Theme'=>'پوسته‌ی فعال','Plugin Version'=>'نگارش افزونه','The core ACF block binding source name for fields on the current pageACF Fields'=>'فیلد‌های ACF','ACF PRO Feature'=>'ویژگی ACF حرفه‌ای','Renew PRO to Unlock'=>'نسخه‌ی حرفه‌ای را تمدید کنید تا باز شود','Renew PRO License'=>'تمدید لایسنس حرفه‌ای','PRO fields cannot be edited without an active license.'=>'فیلدهای حرفه‌ای نمی‌توانند بدون یک لایسنس فعال ویرایش شوند.','Learn&nbsp;more'=>'بیشتر یاد بگیرید','Hide&nbsp;details'=>'مخفی کردن جزئیات','Show&nbsp;details'=>'نمایش جزئیات','Renew ACF PRO License'=>'تمدید لایسنس ACF حرفه‌ای','Renew License'=>'تمدید لایسنس','Manage License'=>'مدیریت لایسنس','\'High\' position not supported in the Block Editor'=>'موقعیت «بالا» در ویرایشگر بلوکی پشتیبانی نمی‌شود','Upgrade to ACF PRO'=>'‫ارتقا به ACF حرفه‌ای','Add Options Page'=>'افزودن برگه‌ی گزینه‌ها','Title Placeholder'=>'نگهدارنده متن عنوان','4 Months Free'=>'۴ ماه رایگان','(Duplicated from %s)'=>'(تکثیر شده از %s)','Select Options Pages'=>'انتخاب صفحات گزینه‌ها','Duplicate taxonomy'=>'تکثیر طبقه‌بندی','Create taxonomy'=>'ایجاد طبقه‌بندی','Duplicate post type'=>'تکثیر نوع نوشته','Create post type'=>'ایجاد نوع نوشته','Link field groups'=>'پیوند دادن گروه‌های فیلد','Add fields'=>'افزودن فیلدها','This Field'=>'این فیلد','ACF PRO'=>'ACF حرفه‌ای','Feedback'=>'بازخورد','Support'=>'پشتیبانی','is developed and maintained by'=>'توسعه‌داده و نگهداری‌شده توسط','Bidirectional'=>'دو جهته','%s Field'=>'فیلد %s','Select Multiple'=>'انتخاب چندتایی','WP Engine logo'=>'نماد WP Engine','Lower case letters, underscores and dashes only, Max 32 characters.'=>'فقط حروف انگلیسی کوچک، زیرخط و خط تیره، حداکثر 32 حرف.','Sets whether posts should be excluded from search results and taxonomy archive pages.'=>'تنظیم می‌کند که آیا نوشته‌ها باید از نتایج جستجو و برگه‌های بایگانی طبقه‌بندی مستثنی شوند.','More Tools from WP Engine'=>'ابزارهای بیشتر از WP Engine','Learn More'=>'بیشتر یاد بگیرید','%s fields'=>'%s فیلد','No terms'=>'شرطی وجود ندارد','No post types'=>'نوع نوشته‌ای وجود ندارد','No posts'=>'نوشته‌ای وجود ندارد','No taxonomies'=>'طبقه‌بندی‌ای وجود ندارد','No field groups'=>'گروه فیلدی وجود ندارد','No fields'=>'فیلدی وجود ندارد','No description'=>'توضیحاتی وجود ندارد','Any post status'=>'هر وضعیت نوشته‌ای','This taxonomy key is already in use by another taxonomy registered outside of ACF and cannot be used.'=>'این کلید طبقه‌بندی در حال حاضر توسط طبقه‌بندی دیگری که خارج از ACF ثبت شده در حال استفاده است و نمی‌تواند استفاده شود.','This taxonomy key is already in use by another taxonomy in ACF and cannot be used.'=>'این کلید طبقه‌بندی در حال حاضر توسط طبقه‌بندی دیگری در ACF در حال استفاده است و نمی‌تواند استفاده شود.','The taxonomy key must only contain lower case alphanumeric characters, underscores or dashes.'=>'کلید طبقه‌بندی فقط باید شامل حروف کوچک و اعداد انگلیسی، زیر خط (_) و یا خط تیره (-) باشد.','The taxonomy key must be under 32 characters.'=>'کلید طبقه‌بندی بایستی زیر 32 حرف باشد.','No Taxonomies found in Trash'=>'هیچ طبقه‌بندی‌ای در زباله‌دان یافت نشد','No Taxonomies found'=>'هیچ طبقه‌بندی‌ای یافت نشد','Search Taxonomies'=>'جستجوی طبقه‌بندی‌ها','View Taxonomy'=>'مشاهده طبقه‌بندی','New Taxonomy'=>'طبقه‌بندی جدید','Edit Taxonomy'=>'ویرایش طبقه‌بندی','Add New Taxonomy'=>'افزودن طبقه‌بندی تازه','No Post Types found in Trash'=>'هیچ نوع نوشته‌ای در زباله‌دان یافت نشد','No Post Types found'=>'هیچ نوع نوشته‌ای پیدا نشد','Search Post Types'=>'جستجوی انواع نوشته','View Post Type'=>'مشاهده‌ی نوع نوشته','New Post Type'=>'نوع پست جدید','Edit Post Type'=>'ویرایش نوع پست','Add New Post Type'=>'افزودن نوع پست تازه','This post type key is already in use by another post type registered outside of ACF and cannot be used.'=>'کلید نوع پست در حال حاضر خارج از ACF ثبت شده است و نمی توان از آن استفاده کرد.','This post type key is already in use by another post type in ACF and cannot be used.'=>'کلید نوع پست در حال حاضر در ACF ثبت شده است و نمی توان از آن استفاده کرد.','This field must not be a WordPress <a href="%s" target="_blank">reserved term</a>.'=>'این فیلد نباید یک <a href="%s" target="_blank">واژه‌ی از پیش ذخیره‌شده</a>در وردپرس باشد.','The post type key must only contain lower case alphanumeric characters, underscores or dashes.'=>'کلید نوع پست فقط باید شامل حذوف کوچک انگلیسی و اعداد و زیر خط (_) و یا خط تیره (-) باشد.','The post type key must be under 20 characters.'=>'کلید نوع پست حداکثر باید 20 حرفی باشد.','We do not recommend using this field in ACF Blocks.'=>'توصیه نمی‌کنیم از این فیلد در بلوک‌های ACF استفاده کنید.','Displays the WordPress WYSIWYG editor as seen in Posts and Pages allowing for a rich text-editing experience that also allows for multimedia content.'=>'ویرایشگر WYSIWYG وردپرس را همانطور که در پست‌ها و صفحات دیده می‌شود نمایش می‌دهد و امکان ویرایش متن غنی را فراهم می‌کند و محتوای چندرسانه‌ای را نیز امکان‌پذیر می‌کند.','WYSIWYG Editor'=>'ویرایشگر WYSIWYG','Allows the selection of one or more users which can be used to create relationships between data objects.'=>'اجازه میدهد که یک یا چند کاربر را انتخاب کنید که می تواند برای ایجاد رابطه بین داده های آبجکت ها مورد استفاده قرار گیرد.','A text input specifically designed for storing web addresses.'=>'یک ورودی متنی که به طور خاص برای ذخیره آدرس های وب طراحی شده است.','URL'=>'نشانی وب','A toggle that allows you to pick a value of 1 or 0 (on or off, true or false, etc). Can be presented as a stylized switch or checkbox.'=>'کلیدی که به شما امکان می دهد مقدار 1 یا 0 را انتخاب کنید (روشن یا خاموش، درست یا نادرست و غیره). می‌تواند به‌عنوان یک سوئیچ یا چک باکس تلطیف شده ارائه شود.','An interactive UI for picking a time. The time format can be customized using the field settings.'=>'یک رابط کاربری تعاملی برای انتخاب زمان. قالب زمان را می توان با استفاده از تنظیمات فیلد سفارشی کرد.','A basic textarea input for storing paragraphs of text.'=>'یک ورودیِ «ناحیه متن» ساده برای ذخیره‌سازی چندین بند متن.','A basic text input, useful for storing single string values.'=>'یک ورودی متن ساده، مناسب برای ذخیره‌سازی مقادیر تک‌خطی.','A dropdown list with a selection of choices that you specify.'=>'یک فهرست کشویی با یک گزینش از انتخاب‌هایی که مشخص می‌کنید.','An input for providing a password using a masked field.'=>'یک ورودی برای وارد کردن رمزعبور به وسیله‌ی ناحیه‌ی پوشیده شده.','Filter by Post Status'=>'فیلتر بر اساس وضعیت پست','An input limited to numerical values.'=>'یک ورودی محدود شده به مقادیر عددی.','Uses the native WordPress media picker to upload, or choose images.'=>'از انتخابگر رسانه‌ی بومی وردپرس برای بارگذاری یا انتخاب تصاویر استفاده می‌کند.','Uses the native WordPress media picker to upload, or choose files.'=>'از انتخابگر رسانه‌ی بومی وردپرس برای بارگذاری یا انتخاب پرونده‌ها استفاده می‌کند.','A text input specifically designed for storing email addresses.'=>'یک ورودی متنی که به طور ویژه برای ذخیره‌سازی نشانی‌های رایانامه طراحی شده است.','An interactive UI for picking a date and time. The date return format can be customized using the field settings.'=>'یک رابط کاربری تعاملی برای انتخاب یک تاریخ و زمان. قالب برگرداندن تاریخ می‌تواند به وسیله‌ی تنظیمات فیلد سفارشی‌سازی شود.','An interactive UI for picking a date. The date return format can be customized using the field settings.'=>'یک رابط کاربری تعاملی برای انتخاب یک تاریخ. قالب برگرداندن تاریخ می‌تواند به وسیله‌ی تنظیمات فیلد سفارشی‌سازی شود.','An interactive UI for selecting a color, or specifying a Hex value.'=>'یک رابط کاربری تعاملی برای انتخاب یک رنگ یا مشخص کردن یک مقدار Hex.','A group of checkbox inputs that allow the user to select one, or multiple values that you specify.'=>'یک گروه از ورودی‌های انتخابی که به کاربر اجازه می‌دهد یک یا چند تا از مقادیری که مشخص کرده‌اید را انتخاب کند.','A group of buttons with values that you specify, users can choose one option from the values provided.'=>'یک گروه از دکمه‌ها با مقادیری که مشخص کرده‌اید. کاربران می‌توانند یکی از گزینه‌ها را از مقادیر ارائه شده انتخاب کنند.','nounClone'=>'تکثیرکردن','PRO'=>'حرفه‌ای','Advanced'=>'پیشرفته','JSON (newer)'=>'JSON (جدیدتر)','Original'=>'اصلی','Invalid post ID.'=>'شناسه پست نامعتبر.','More'=>'بیشتر','Tutorial'=>'آموزش','Select Field'=>'انتخاب فیلد','Try a different search term or browse %s'=>'واژه‌ی جستجوی متفاوتی را امتحان کنید یا %s را مرور کنید','Popular fields'=>'فیلدهای پرطرفدار','No search results for \'%s\''=>'نتیجه جستجویی برای \'%s\' نبود','Search fields...'=>'جستجوی فیلدها...','Select Field Type'=>'انتخاب نوع فیلد','Popular'=>'محبوب','Add Taxonomy'=>'افزودن طبقه‌بندی','Create custom taxonomies to classify post type content'=>'طبقه‌بندی‌های سفارشی ایجاد کنید تا محتوای نوع نوشته را رده‌بندی کنید','Add Your First Taxonomy'=>'اولین طبقه‌بندی خود را اضافه کنید','genre'=>'genre','Genre'=>'ژانر','Genres'=>'ژانرها','Quick Edit'=>'ویرایش سریع','A link to a %s'=>'پیوندی به یک %s','← Go to tags'=>'→ برو به برچسب‌ها','Back To Items'=>'بازگشت به موارد','← Go to %s'=>'→ برو به %s','Tags list'=>'فهرست برچسب‌ها','Filter by category'=>'پالایش بر اساس دسته‌بندی','Filter By Item'=>'پالایش بر اساس مورد','Filter by %s'=>'پالایش بر اساس %s','No tags'=>'برچسبی نیست','No Terms'=>'بدون شرایط','No %s'=>'بدون %s','No tags found'=>'برچسبی یافت نشد','Not Found'=>'یافت نشد','Add or remove tags'=>'افزودن یا حذف برچسب‌ها','Add Or Remove Items'=>'افزودن یا حذف موارد','Add or remove %s'=>'افزودن یا حذف %s','Separate tags with commas'=>'برچسب‌ها را با کاما (,) از هم جدا کنید','Separate Items With Commas'=>'موارد را با کاما (,) از هم جدا کنید','Separate %s with commas'=>'%s را با کاما (,) از هم جدا کنید','Popular Tags'=>'برچسب‌های محبوب','Popular %s'=>'%s محبوب','Search Tags'=>'جستجوی برچسب‌ها','Parent Category'=>'دسته‌بندی والد','Parent %s'=>'والد %s','New Tag Name'=>'نام برچسب تازه','Assigns the new item name text.'=>'متن نام مورد تازه را اختصاص می‌دهد.','New Item Name'=>'نام مورد تازه','New %s Name'=>'نام %s جدید','Add New Tag'=>'افزودن برچسب تازه','Assigns the add new item text.'=>'متن «افزودن مورد تازه» را اختصاص می‌دهد.','Update %s'=>'به‌روزرسانی %s','View Tag'=>'مشاهده‌ی برچسب','Edit Tag'=>'ویرایش برچسب','All Tags'=>'همه‌ی برچسب‌ها','Menu Label'=>'برچسب فهرست','Add Post Type'=>'افزودن نوع پست','Expand the functionality of WordPress beyond standard posts and pages with custom post types.'=>'قابلیت‌های وردپرس را فراتر از نوشته‌ها و برگه‌های استاندارد با انواع پست سفارشی توسعه دهید.','Add Your First Post Type'=>'اولین نوع پست سفارشی خود را اضافه کنید','Advanced Configuration'=>'پیکربندی پیشرفته','Hierarchical'=>'سلسله‌مراتبی','Public'=>'عمومی','movie'=>'movie','Movie'=>'فیلم','Singular Label'=>'برچسب مفرد','Movies'=>'فیلم‌ها','Plural Label'=>'برچسب جمع','Custom slug for the Archive URL.'=>'نامک سفارشی برای پیوند بایگانی.','Archive Slug'=>'نامک بایگانی','Has an item archive that can be customized with an archive template file in your theme.'=>'یک بایگانی مورد دارد که می‌تواند با یک پرونده قالب بایگانی در پوسته‌ی شما سفارشی‌سازی شود.','Archive'=>'بایگانی','Pagination'=>'صفحه‌بندی','Custom Permalink'=>'پیوند یکتای سفارشی','Post Type Key'=>'کلید نوع پست','Exclude From Search'=>'مستثنی کردن از جستجو','Show In Admin Bar'=>'نمایش در نوار مدیریت','Menu Icon'=>'آیکون منو','Menu Position'=>'جایگاه فهرست','Show In Admin Menu'=>'نمایش در نوار مدیریت','Show In UI'=>'نمایش در رابط کاربری','A link to a post.'=>'یک پیوند به یک نوشته.','A link to a %s.'=>'یک پیوند به یک %s.','Post Link'=>'پیوند نوشته','%s updated.'=>'%s بروزرسانی شد.','Post scheduled.'=>'نوشته زمان‌بندی شد.','Item Scheduled'=>'مورد زمان‌بندی شد','%s scheduled.'=>'%s زمان‌بندی شد.','Post reverted to draft.'=>'نوشته به پیش‌نویس بازگشت.','%s reverted to draft.'=>'%s به پیش‌نویس بازگشت.','Post published privately.'=>'نوشته به صورت خصوصی منتشر شد.','Item Published Privately'=>'مورد به صورت خصوصی منتشر شد','%s published privately.'=>'%s به صورت خصوصی منتشر شد.','Post published.'=>'نوشته منتشر شد.','Item Published'=>'مورد منتشر شد','%s published.'=>'%s منتشر شد.','Posts list'=>'فهرست نوشته‌ها','Items List'=>'فهرست موارد','%s list'=>'فهرست %s','Items List Navigation'=>'ناوبری فهرست موارد','%s list navigation'=>'ناوبری فهرست %s','Uploaded To This Item'=>'در این مورد بارگذاری شد','Uploaded to this %s'=>'در این %s بارگذاری شد','Insert into post'=>'درج در نوشته','Insert into %s'=>'درج در %s','Use as featured image'=>'استفاده به عنوان تصویر شاخص','Use Featured Image'=>'استفاده از تصویر شاخص','Remove featured image'=>'حذف تصویر شاخص','Remove Featured Image'=>'حذف تصویر شاخص','Set featured image'=>'تنظیم تصویر شاخص','Set Featured Image'=>'تنظیم تصویر شاخص','Featured image'=>'تصویر شاخص','%s Attributes'=>'ویژگی‌های %s','Post Archives'=>'بایگانی‌های نوشته','Archives Nav Menu'=>'فهرست ناوبری بایگانی‌ها','%s Archives'=>'بایگانی‌های %s','No posts found in Trash'=>'هیچ نوشته‌ای در زباله‌دان یافت نشد','No %s found in Trash'=>'هیچ %s‌ای در زباله‌دان یافت نشد','No posts found'=>'هیچ نوشته‌ای یافت نشد','No Items Found'=>'موردی یافت نشد','No %s found'=>'%sای یافت نشد','Search Posts'=>'جستجوی نوشته‌ها','Search Items'=>'جستجوی موارد','Search %s'=>'جستجوی %s','Parent Page:'=>'برگهٔ والد:','Parent %s:'=>'والد %s:','New Post'=>'نوشتهٔ تازه','New Item'=>'مورد تازه','New %s'=>'%s تازه','Add New Post'=>'افزودن نوشتۀ تازه','At the top of the editor screen when adding a new item.'=>'در بالای صفحه‌ی ویرایشگر، در هنگام افزودن یک مورد جدید.','Add New Item'=>'افزودن مورد تازه','Add New %s'=>'افزودن %s تازه','View Posts'=>'مشاهده‌ی نوشته‌ها','View Items'=>'نمایش موارد','View Post'=>'نمایش نوشته','View Item'=>'نمایش مورد','View %s'=>'مشاهده‌ی %s','Edit Post'=>'ویرایش نوشته','Edit Item'=>'ویرایش مورد','Edit %s'=>'ویرایش %s','All Posts'=>'همه‌ی نوشته‌ها','All Items'=>'همۀ موارد','All %s'=>'همه %s','Menu Name'=>'نام فهرست','Regenerate all labels using the Singular and Plural labels'=>'تولید دوباره تمامی برچسب‌های مفرد و جمعی','Regenerate'=>'بازتولید','Add Custom'=>'افزودن سفارشی','Editor'=>'ویرایشگر','Select existing taxonomies to classify items of the post type.'=>'طبقه‌بندی‌های موجود را برای دسته‌بندی کردن آیتم‌های نوع پست انتخاب نمایید.','Browse Fields'=>'مرور فیلدها','Nothing to import'=>'چیزی برای درون‌ریزی وجود ندارد','Export - Generate PHP'=>'برون‌ریزی - ایجاد PHP','Export'=>'برون‌ریزی','Select Taxonomies'=>'انتخاب طبقه‌بندی‌ها','Select Post Types'=>'نوع‌های نوشته را انتخاب کنید','Category'=>'دسته','Tag'=>'برچسب','%s taxonomy created'=>'طبقه‌بندی %s ایجاد شد','%s taxonomy updated'=>'طبقه‌بندی %s بروزرسانی شد','Taxonomy draft updated.'=>'پیش‌نویس طبقه‌بندی به‌روزرسانی شد.','Taxonomy scheduled for.'=>'طبقه‌بندی برنامه‌ریزی شد.','Taxonomy submitted.'=>'طبقه‌بندی ثبت شد.','Terms'=>'شرایط','Post Types'=>'انواع نوشته‌ها','Advanced Settings'=>'تنظیمات پیشرفته','Basic Settings'=>'تنظیمات پایه','Pages'=>'صفحات','%s post type created'=>'%s نوع نوشته ایجاد شد','Add fields to %s'=>'افزودن فیلدها به %s','%s post type updated'=>'%s نوع نوشته بروزرسانی شد','Post type draft updated.'=>'پیش‌نویس نوع نوشته بروزرسانی شد.','Post type submitted.'=>'نوع پست ارسال شد','Post type saved.'=>'نوع پست ذخیره شد','Post type updated.'=>'نوع پست به روز شد','Post type deleted.'=>'نوع پست حذف شد','Type to search...'=>'برای جستجو تایپ کنید....','PRO Only'=>'فقط نسخه حرفه ای','ACF'=>'ACF','taxonomy'=>'طبقه‌بندی','post type'=>'نوع نوشته','Done'=>'پایان','Field Group(s)'=>'گروه(های) فیلد','post statusRegistration Failed'=>'ثبت نام انجام نشد','This item could not be registered because its key is in use by another item registered by another plugin or theme.'=>'این مورد نمی‌تواند ثبت شود، زیرا کلید آن توسط مورد دیگری که توسط افزونه یا پوسته‌ی دیگری ثبت شده، در حال استفاده است.','REST API'=>'REST API','Permissions'=>'دسترسی‌ها','URLs'=>'پیوندها','Visibility'=>'نمایش','Labels'=>'برچسب‌ها','Field Settings Tabs'=>'زبانه‌های تنظیمات فیلد','https://wpengine.com/?utm_source=wordpress.org&utm_medium=referral&utm_campaign=plugin_directory&utm_content=advanced_custom_fields'=>'https://wpengine.com/?utm_source=wordpress.org&utm_medium=referral&utm_campaign=plugin_directory&utm_content=advanced_custom_fields','[ACF shortcode value disabled for preview]'=>'[مقدار کد کوتاه ACF برای پیش نمایش غیرفعال است]','Close Modal'=>'بستن صفحه','Field moved to other group'=>'فیلد به گروه دیگری منتقل شد','Close modal'=>'بستن صفحه','Start a new group of tabs at this tab.'=>'شروع گروه جدید زبانه‌ها در این زبانه','New Tab Group'=>'گروه زبانه جدید','Use a stylized checkbox using select2'=>'به‌کارگیری کادر انتخاب سبک وار با select2','Save Other Choice'=>'ذخیره انتخاب دیگر','Allow Other Choice'=>'اجازه دادن انتخاب دیگر','Add Toggle All'=>'افزودن تغییر وضعیت همه','Save Custom Values'=>'ذخیره مقادیر سفارشی','Allow Custom Values'=>'اجازه دادن مقادیر سفارشی','Checkbox custom values cannot be empty. Uncheck any empty values.'=>'مقادیر سفارشی کادر انتخاب نمی‌تواند خالی باشد. انتخاب مقادیر خالی را بردارید.','Updates'=>'بروزرسانی ها','Advanced Custom Fields logo'=>'لوگوی فیلدهای سفارشی پیشرفته','Save Changes'=>'ذخیره تغییرات','Field Group Title'=>'عنوان گروه فیلد','Add title'=>'افزودن عنوان','New to ACF? Take a look at our <a href="%s" target="_blank">getting started guide</a>.'=>'تازه با ACF آشنا شده‌اید؟ به <a href="%s" target="_blank">راهنمای شروع</a> ما نگاهی بیندازید.','Add Field Group'=>'افزودن گروه فیلد','Add Your First Field Group'=>'اولین گروه فیلد خود را اضافه نمایید','Options Pages'=>'برگه‌های گزینه‌ها','ACF Blocks'=>'بلوک‌های ACF','Gallery Field'=>'فیلد گالری','Flexible Content Field'=>'فیلد محتوای انعطاف پذیر','Repeater Field'=>'فیلد تکرارشونده','Unlock Extra Features with ACF PRO'=>'قفل ویژگی‌های اضافی را با ACF PRO باز کنید','Delete Field Group'=>'حذف گروه فیلد','Group Settings'=>'تنظیمات گروه','Choose from over 30 field types. <a href="%s" target="_blank">Learn more</a>.'=>'از بین بیش از 30 نوع فیلد انتخاب کنید. <a href="%s" target="_blank">بیشتر بدانید</a>.','Add Your First Field'=>'اولین فیلد خود را اضافه کنید','#'=>'#','Add Field'=>'افزودن فیلد','Presentation'=>'نمایش','Validation'=>'اعتبارسنجی','General'=>'عمومی','Import JSON'=>'درون ریزی JSON','Export As JSON'=>'برون بری با JSON','Field group deactivated.'=>'%s گروه فیلد غیرفعال شد.','Deactivate'=>'غیرفعال کردن','Deactivate this item'=>'غیرفعال کردن این مورد','Activate'=>'فعال کردن','Activate this item'=>'فعال کردن این مورد','Move field group to trash?'=>'انتقال گروه فیلد به زباله‌دان؟','post statusInactive'=>'غیرفعال','WP Engine'=>'WP Engine','Advanced Custom Fields and Advanced Custom Fields PRO should not be active at the same time. We\'ve automatically deactivated Advanced Custom Fields PRO.'=>'افزونه فیلدهای سفارشی پیشرفته و افزونه فیلدهای سفارشی پیشرفته‌ی حرفه‌ای نباید همزمان فعال باشند. ما به طور خودکار افزونه فیلدهای سفارشی پیشرفته را غیرفعال کردیم.','Advanced Custom Fields and Advanced Custom Fields PRO should not be active at the same time. We\'ve automatically deactivated Advanced Custom Fields.'=>'افزونه فیلدهای سفارشی پیشرفته و افزونه فیلدهای سفارشی پیشرفته‌ی حرفه‌ای نباید همزمان فعال باشند. ما به طور خودکار فیلدهای سفارشی پیشرفته را غیرفعال کردیم.','%1$s must have a valid user ID.'=>'%1$s باید یک شناسه کاربری معتبر داشته باشد.','Invalid request.'=>'درخواست نامعتبر.','%1$s is not one of %2$s'=>'%1$s یکی از %2$s نیست','%1$s must have a valid post ID.'=>'%1$s باید یک شناسه نوشته معتبر داشته باشد.','%s requires a valid attachment ID.'=>'%s به یک شناسه پیوست معتبر نیاز دارد.','Show in REST API'=>'نمایش در REST API','Enable Transparency'=>'فعال کردن شفافیت','RGBA Array'=>'آرایه RGBA ','RGBA String'=>'رشته RGBA ','Hex String'=>'کد هگز RGBA ','Upgrade to PRO'=>'‫ارتقا به نسخه حرفه ای','post statusActive'=>'فعال','\'%s\' is not a valid email address'=>'نشانی ایمیل %s معتبر نیست','Color value'=>'مقدار رنگ','Select default color'=>'انتخاب رنگ پیش‌فرض','Clear color'=>'پاک کردن رنگ','Blocks'=>'بلوک‌ها','Options'=>'تنظیمات','Users'=>'کاربران','Menu items'=>'آیتم‌های منو','Widgets'=>'ابزارک‌ها','Attachments'=>'پیوست‌ها','Taxonomies'=>'طبقه‌بندی‌ها','Posts'=>'نوشته ها','Last updated: %s'=>'آخرین به‌روزرسانی: %s','Sorry, this post is unavailable for diff comparison.'=>'متاسفیم، این نوشته برای مقایسه‌ی تفاوت در دسترس نیست.','Invalid field group parameter(s).'=>'پارامتر(ها) گروه فیلد نامعتبر است','Awaiting save'=>'در انتظار ذخیره','Saved'=>'ذخیره شده','Import'=>'درون‌ریزی','Review changes'=>'تغییرات مرور شد','Located in: %s'=>'قرار گرفته در: %s','Located in plugin: %s'=>'قرار گرفته در پلاگین: %s','Located in theme: %s'=>'قرار گرفته در قالب: %s','Various'=>'مختلف','Sync changes'=>'همگام‌سازی تغییرات','Loading diff'=>'بارگذاری تفاوت','Review local JSON changes'=>'بررسی تغییرات JSON محلی','Visit website'=>'بازدید وب سایت','View details'=>'نمایش جزییات','Version %s'=>'نگارش %s','Information'=>'اطلاعات','<a href="%s" target="_blank">Help Desk</a>. The support professionals on our Help Desk will assist with your more in depth, technical challenges.'=>'کمک <a href="%s" target="_blank">ميز</a>. حرفه ای پشتیبانی در میز کمک ما با بیشتر خود را در عمق کمک, چالش های فنی.','<a href="%s" target="_blank">Discussions</a>. We have an active and friendly community on our Community Forums who may be able to help you figure out the \'how-tos\' of the ACF world.'=>'بحث <a href="%s" target="_blank">ها</a>. ما یک جامعه فعال و دوستانه در انجمن های جامعه ما که ممکن است قادر به کمک به شما کشف کردن \'چگونه بازی یا بازی\' از جهان ACF.','<a href="%s" target="_blank">Documentation</a>. Our extensive documentation contains references and guides for most situations you may encounter.'=>'مستندات <a href="%s" target="_blank">.</a> مستندات گسترده ما شامل مراجع و راهنماهایی برای اکثر موقعیت هایی است که ممکن است با آن مواجه شوند.','We are fanatical about support, and want you to get the best out of your website with ACF. If you run into any difficulties, there are several places you can find help:'=>'ما در المنتور فارسی در مورد پشتیبانی متعصب هستیم و می خواهیم شما با ACF بهترین بهره را از وب سایت خود ببرید. اگر به مشکلی برخوردید ، چندین مکان وجود دارد که می توانید کمک کنید:','Help & Support'=>'کمک و پشتیبانی','Please use the Help & Support tab to get in touch should you find yourself requiring assistance.'=>'لطفا از زبانه پشتیبانی برای تماس استفاده کنید باید خودتان را پیدا کنید که نیاز به کمک دارد.','Before creating your first Field Group, we recommend first reading our <a href="%s" target="_blank">Getting started</a> guide to familiarize yourself with the plugin\'s philosophy and best practises.'=>'پیشنهاد می‌کنیم قبل از ایجاد اولین گروه فیلد خود، راهنمای <a href="%s" target="_blank">شروع به کار</a> را بخوانید تا با فلسفه‌ی افزونه و بهترین مثال‌های آن آشنا شوید.','The Advanced Custom Fields plugin provides a visual form builder to customize WordPress edit screens with extra fields, and an intuitive API to display custom field values in any theme template file.'=>'افزونه فیلدهای سفارشی پیشرفته، به کمک فیلدهای اضافی و API بصری، یک فرم‌ساز بصری را برای سفارشی‌کردن صفحات ویرایش وردپرس برای نمایش مقادیر فیلدهای سفارشی در هر پرونده‌ی قالب پوسته فراهم می‌کند.','Overview'=>'مرور کلی','Location type "%s" is already registered.'=>'نوع مکان "%s" در حال حاضر ثبت شده است.','Class "%s" does not exist.'=>'کلاس "%s" وجود ندارد.','Invalid nonce.'=>'کلید نامعتبر است','Error loading field.'=>'خطا در بارگزاری فیلد','<strong>Error</strong>: %s'=>'<strong>خطا</strong>: %s','Widget'=>'ابزارک','User Role'=>'نقش کاربر','Comment'=>'دیدگاه','Post Format'=>'فرمت نوشته','Menu Item'=>'آیتم منو','Post Status'=>'وضعیت نوشته','Menus'=>'منوها','Menu Locations'=>'محل منو','Menu'=>'منو','Post Taxonomy'=>'طبقه بندی نوشته','Child Page (has parent)'=>'برگه زیر مجموعه (دارای مادر)','Parent Page (has children)'=>'برگه مادر (دارای زیر مجموعه)','Top Level Page (no parent)'=>'بالاترین سطح برگه(بدون والد)','Posts Page'=>'برگه ی نوشته ها','Front Page'=>'برگه نخست','Page Type'=>'نوع برگه','Viewing back end'=>'درحال نمایش back end','Viewing front end'=>'درحال نمایش سمت کاربر','Logged in'=>'وارده شده','Current User'=>'کاربر فعلی','Page Template'=>'قالب برگه','Register'=>'ثبت نام','Add / Edit'=>'اضافه کردن/ویرایش','User Form'=>'فرم کاربر','Page Parent'=>'برگه مادر','Super Admin'=>'مدیرکل','Current User Role'=>'نقش کاربرفعلی','Default Template'=>'پوسته پیش فرض','Post Template'=>'قالب نوشته','Post Category'=>'دسته بندی نوشته','All %s formats'=>'همه‌ی فرمت‌های %s','Attachment'=>'پیوست','%s value is required'=>'مقدار %s لازم است','Show this field if'=>'نمایش این گروه فیلد اگر','Conditional Logic'=>'منطق شرطی','and'=>'و','Local JSON'=>'JSON های لوکال','Clone Field'=>'فیلد کپی','Please also check all premium add-ons (%s) are updated to the latest version.'=>'همچنین لطفا همه افزونه‌های پولی (%s) را بررسی کنید که به نسخه آخر بروز شده باشند.','This version contains improvements to your database and requires an upgrade.'=>'این نسخه شامل بهبودهایی در پایگاه داده است و نیاز به ارتقا دارد.','Thank you for updating to %1$s v%2$s!'=>'از شما برای بروزرسانی به %1$s نسخه‌ی %2$s متشکریم!','Database Upgrade Required'=>'به روزرسانی دیتابیس لازم است','Options Page'=>'برگه تنظیمات','Gallery'=>'گالری','Flexible Content'=>'محتوای انعطاف پذیر','Repeater'=>'تکرار‌کننده','Back to all tools'=>'بازگشت به همه ابزارها','If multiple field groups appear on an edit screen, the first field group\'s options will be used (the one with the lowest order number)'=>'اگر چندین گروه فیلد در یک صفحه ویرایش نمایش داده شود،اولین تنظیمات گروه فیلد استفاده خواهد شد. (یکی با کمترین شماره)','<b>Select</b> items to <b>hide</b> them from the edit screen.'=>'<b>انتخاب</b> آیتم ها برای <b>پنهان کردن</b> آن ها از صفحه ویرایش.','Hide on screen'=>'مخفی کردن در صفحه','Send Trackbacks'=>'ارسال بازتاب ها','Tags'=>'برچسب ها','Categories'=>'دسته ها','Page Attributes'=>'صفات برگه','Format'=>'فرمت','Author'=>'نویسنده','Slug'=>'نامک','Revisions'=>'بازنگری ها','Comments'=>'دیدگاه ها','Discussion'=>'گفتگو','Excerpt'=>'چکیده','Content Editor'=>'ویرایش گر محتوا(ادیتور اصلی)','Permalink'=>'پیوند یکتا','Shown in field group list'=>'نمایش لیست گروه فیلد ','Field groups with a lower order will appear first'=>'گروه ها با شماره ترتیب کمتر اول دیده می شوند','Order No.'=>'شماره ترتیب.','Below fields'=>'زیر فیلد ها','Below labels'=>'برچسب‌های زیر','Instruction Placement'=>'قرارگیری دستورالعمل','Label Placement'=>'قرارگیری برچسب','Side'=>'کنار','Normal (after content)'=>'معمولی (بعد از ادیتور متن)','High (after title)'=>'بالا (بعد از عنوان)','Position'=>'موقعیت','Seamless (no metabox)'=>'بدون متاباکس','Standard (WP metabox)'=>'استاندارد (دارای متاباکس)','Style'=>'شیوه نمایش','Type'=>'نوع ','Key'=>'کلید','Order'=>'ترتیب','Close Field'=>'بستن فیلد ','id'=>'شناسه','class'=>'کلاس','width'=>'عرض','Wrapper Attributes'=>'مشخصات پوشش فیلد','Required'=>'ضروری','Instructions'=>'دستورالعمل ها','Field Type'=>'نوع فیلد ','Single word, no spaces. Underscores and dashes allowed'=>'تک کلمه، بدون فاصله. خط زیرین و خط تیره ها مجازاند','Field Name'=>'نام فیلد ','This is the name which will appear on the EDIT page'=>'این نامی است که در صفحه "ویرایش" نمایش داده خواهد شد','Field Label'=>'برچسب فیلد ','Delete'=>'حذف','Delete field'=>'حذف فیلد','Move'=>'انتقال','Move field to another group'=>'انتقال فیلد به گروه دیگر','Duplicate field'=>'تکثیر فیلد','Edit field'=>'ویرایش فیلد','Drag to reorder'=>'گرفتن و کشیدن برای مرتب سازی','Show this field group if'=>'این گروه فیلد را نمایش بده اگر','No updates available.'=>'به‌روزرسانی موجود نیست.','Database upgrade complete. <a href="%s">See what\'s new</a>'=>'ارتقای پایگاه داده کامل شد. <a href="%s"> تغییرات جدید را ببینید</a>','Reading upgrade tasks...'=>'در حال خواندن مراحل به روزرسانی...','Upgrade failed.'=>'ارتقا با خطا مواجه شد.','Upgrade complete.'=>'ارتقا کامل شد.','Upgrading data to version %s'=>'به روز رسانی داده ها به نسحه %s','It is strongly recommended that you backup your database before proceeding. Are you sure you wish to run the updater now?'=>'قویا توصیه می شود از بانک اطلاعاتی خود قبل از هر کاری پشتیبان تهیه کنید. آیا مایلید به روز رسانی انجام شود؟','Please select at least one site to upgrade.'=>'لطفا حداقل یک سایت برای ارتقا انتخاب کنید.','Database Upgrade complete. <a href="%s">Return to network dashboard</a>'=>'به روزرسانی دیتابیس انجام شد. <a href="%s">بازگشت به پیشخوان شبکه</a>','Site is up to date'=>'سایت به روز است','Site requires database upgrade from %1$s to %2$s'=>'سایت نیاز به بروزرسانی پایگاه داده از %1$s به %2$s دارد','Site'=>'سایت','Upgrade Sites'=>'ارتقاء سایت','The following sites require a DB upgrade. Check the ones you want to update and then click %s.'=>'این سایت ها نیاز به به روز رسانی دارند برای انجام %s کلیک کنید.','Add rule group'=>'افزودن گروه قانون','Create a set of rules to determine which edit screens will use these advanced custom fields'=>'مجموعه ای از قوانین را بسازید تا مشخص کنید در کدام صفحه ویرایش، این زمینه‌های سفارشی سفارشی نمایش داده شوند','Rules'=>'قوانین','Copied'=>'کپی شد','Copy to clipboard'=>'درج در حافظه موقت','Select Field Groups'=>'انتخاب گروه‌های فیلد','No field groups selected'=>'گروه فیلدی انتخاب نشده است','Generate PHP'=>'تولید کد PHP','Export Field Groups'=>'برون‌ریزی گروه‌های فیلد','Import file empty'=>'فایل وارد شده خالی است','Incorrect file type'=>'نوع فایل صحیح نیست','Error uploading file. Please try again'=>'خطا در آپلود فایل. لطفا مجدد بررسی کنید','Import Field Groups'=>'وارد کردن گروه‌های فیلد','Sync'=>'هماهنگ','Select %s'=>'انتخاب %s','Duplicate'=>'تکثیر','Duplicate this item'=>'تکثیر این مورد','Documentation'=>'مستندات','Description'=>'توضیحات','Sync available'=>'هماهنگ سازی موجود است','Field group duplicated.'=>'%s گروه زمینه تکثیر شدند.','Active <span class="count">(%s)</span>'=>'فعال <span class="count">(%s)</span>','Review sites & upgrade'=>'بازبینی و به‌روزرسانی سایت‌ها','Upgrade Database'=>'به‌روزرسانی پایگاه داده','Custom Fields'=>'فیلدهای سفارشی','Move Field'=>'جابجایی فیلد','Please select the destination for this field'=>'مقصد انتقال این فیلد را مشخص کنید','Move Complete.'=>'انتقال کامل شد.','Active'=>'فعال','Field Keys'=>'کلیدهای فیلد','Settings'=>'تنظیمات','Location'=>'مکان','Null'=>'خالی (null)','copy'=>'کپی','(this field)'=>'(این گزینه)','Checked'=>'انتخاب شده','Move Custom Field'=>'جابجایی فیلد سفارشی','No toggle fields available'=>'هیچ فیلد تغییر وضعیت دهنده‌ای در دسترس نیست','Field group title is required'=>'عنوان گروه فیلد ضروری است','This field cannot be moved until its changes have been saved'=>'این فیلد تا زمانی که تغییراتش ذخیره شود، نمی‌تواند جابجا شود','The string "field_" may not be used at the start of a field name'=>'کلمه متنی "field_" نباید در ابتدای نام فیلد استفاده شود','Field group draft updated.'=>'پیش‌نویس گروه فیلد بروز شد.','Field group scheduled for.'=>'گروه فیلد برنامه‌ریزی شده برای.','Field group submitted.'=>'گروه فیلد ثبت شد.','Field group saved.'=>'گروه فیلد ذخیره شد.','Field group published.'=>'گروه فیلد منتشر شد.','Field group deleted.'=>'گروه فیلد حذف شد.','Field group updated.'=>'گروه فیلد به‌روز شد.','Tools'=>'ابزارها','is not equal to'=>'برابر نشود با','is equal to'=>'برابر شود با','Forms'=>'فرم ها','Page'=>'برگه','Post'=>'نوشته','Relational'=>'رابطه','Choice'=>'انتخاب','Basic'=>'پایه','Unknown'=>'ناشناخته','Field type does not exist'=>'نوع فیلد وجود ندارد','Spam Detected'=>'اسپم تشخیص داده شد','Post updated'=>'نوشته بروز شد','Update'=>'بروزرسانی','Validate Email'=>'اعتبار سنجی ایمیل','Content'=>'محتوا','Title'=>'عنوان','Edit field group'=>'ویرایش گروه فیلد','Selection is less than'=>'انتخاب کمتر از','Selection is greater than'=>'انتخاب بیشتر از','Value is less than'=>'مقدار کمتر از','Value is greater than'=>'مقدار بیشتر از','Value contains'=>'شامل می شود','Value matches pattern'=>'مقدار الگوی','Value is not equal to'=>'مقدار برابر نیست با','Value is equal to'=>'مقدار برابر است با','Has no value'=>'بدون مقدار','Has any value'=>'هر نوع مقدار','Cancel'=>'لغو','Are you sure?'=>'اطمینان دارید؟','%d fields require attention'=>'%d گزینه نیاز به بررسی دارد','1 field requires attention'=>'یکی از گزینه ها نیاز به بررسی دارد','Validation failed'=>'مشکل در اعتبار سنجی','Validation successful'=>'اعتبار سنجی موفق بود','Restricted'=>'ممنوع','Collapse Details'=>'عدم نمایش جزئیات','Expand Details'=>'نمایش جزئیات','Uploaded to this post'=>'بارگذاری شده در این نوشته','verbUpdate'=>'بروزرسانی','verbEdit'=>'ویرایش','The changes you made will be lost if you navigate away from this page'=>'اگر از صفحه جاری خارج شوید ، تغییرات شما ذخیره نخواهند شد','File type must be %s.'=>'نوع فایل باید %s باشد.','or'=>'یا','File size must not exceed %s.'=>'حجم فایل ها نباید از %s بیشتر باشد.','File size must be at least %s.'=>'حجم فایل باید حداقل %s باشد.','Image height must not exceed %dpx.'=>'ارتفاع تصویر نباید از %d پیکسل بیشتر باشد.','Image height must be at least %dpx.'=>'ارتفاع فایل باید حداقل %d پیکسل باشد.','Image width must not exceed %dpx.'=>'عرض تصویر نباید از %d پیکسل بیشتر باشد.','Image width must be at least %dpx.'=>'عرض تصویر باید حداقل %d پیکسل باشد.','(no title)'=>'(بدون عنوان)','Full Size'=>'اندازه کامل','Large'=>'بزرگ','Medium'=>'متوسط','Thumbnail'=>'تصویر بندانگشتی','(no label)'=>'(بدون برچسب)','Sets the textarea height'=>'تعیین ارتفاع باکس متن','Rows'=>'سطرها','Text Area'=>'جعبه متن (متن چند خطی)','Prepend an extra checkbox to toggle all choices'=>'اضافه کردن چک باکس اضافی برای انتخاب همه','Save \'custom\' values to the field\'s choices'=>'ذخیره مقادیر سفارشی در انتخاب‌های فیلد','Allow \'custom\' values to be added'=>'اجازه درج مقادیر دلخواه','Add new choice'=>'درج انتخاب جدید','Toggle All'=>'انتخاب همه','Allow Archives URLs'=>'اجازه آدرس های آرشیو','Archives'=>'بایگانی‌ها','Page Link'=>'پیوند (لینک) برگه/نوشته','Add'=>'افزودن','Name'=>'نام','%s added'=>'%s اضافه شد','%s already exists'=>'%s هم اکنون موجود است','User unable to add new %s'=>'کاربر قادر به اضافه کردن %s تازه نیست','Term ID'=>'شناسه مورد','Term Object'=>'به صورت آبجکت','Load value from posts terms'=>'خواندن مقادیر از ترم های نوشته','Load Terms'=>'خواندن ترم ها','Connect selected terms to the post'=>'الصاق آیتم های انتخابی به نوشته','Save Terms'=>'ذخیره ترم ها','Allow new terms to be created whilst editing'=>'اجازه به ساخت آیتم‌ها(ترم‌ها) جدید در زمان ویرایش','Create Terms'=>'ساخت آیتم (ترم)','Radio Buttons'=>'دکمه‌های رادیویی','Single Value'=>'تک مقدار','Multi Select'=>'چندین انتخاب','Checkbox'=>'چک باکس','Multiple Values'=>'چندین مقدار','Select the appearance of this field'=>'ظاهر این فیلد را مشخص کنید','Appearance'=>'ظاهر','Select the taxonomy to be displayed'=>'طبقه‌بندی را برای برون بری انتخاب کنید','No TermsNo %s'=>'بدون %s','Value must be equal to or lower than %d'=>'مقدار باید کوچکتر یا مساوی %d باشد','Value must be equal to or higher than %d'=>'مقدار باید مساوی یا بیشتر از %d باشد','Value must be a number'=>'مقدار باید عددی باشد','Number'=>'عدد','Save \'other\' values to the field\'s choices'=>'ذخیره مقادیر دیگر در انتخاب‌های فیلد','Add \'other\' choice to allow for custom values'=>'افزودن گزینه \'دیگر\' برای ثبت مقادیر دلخواه','Other'=>'دیگر','Radio Button'=>'دکمه رادیویی','Define an endpoint for the previous accordion to stop. This accordion will not be visible.'=>'یک نقطه پایانی برای توقف آکاردئون قبلی تعریف کنید. این آکاردئون مخفی خواهد بود.','Allow this accordion to open without closing others.'=>'اجازه دهید این آکوردئون بدون بستن دیگر آکاردئون‌ها باز شود.','Display this accordion as open on page load.'=>'نمایش آکوردئون این به عنوان باز در بارگذاری صفحات.','Open'=>'باز','Accordion'=>'آکاردئونی','Restrict which files can be uploaded'=>'محدودیت در آپلود فایل ها','File ID'=>'شناسه پرونده','File URL'=>'آدرس پرونده','File Array'=>'آرایه فایل','Add File'=>'افزودن پرونده','No file selected'=>'هیچ پرونده ای انتخاب نشده','File name'=>'نام فایل','Update File'=>'بروزرسانی پرونده','Edit File'=>'ویرایش پرونده','Select File'=>'انتخاب پرونده','File'=>'پرونده','Password'=>'رمزعبور','Specify the value returned'=>'مقدار بازگشتی را انتخاب کنید','Use AJAX to lazy load choices?'=>'از ایجکس برای خواندن گزینه های استفاده شود؟','Enter each default value on a new line'=>'هر مقدار پیش فرض را در یک خط جدید وارد کنید','verbSelect'=>'انتخاب','Select2 JS load_failLoading failed'=>'خطا در فراخوانی داده ها','Select2 JS searchingSearching&hellip;'=>'جستجو &hellip;','Select2 JS load_moreLoading more results&hellip;'=>'بارگذاری نتایج بیشتر&hellip;','Select2 JS selection_too_long_nYou can only select %d items'=>'شما فقط می توانید %d مورد را انتخاب کنید','Select2 JS selection_too_long_1You can only select 1 item'=>'فقط می توانید یک آیتم را انتخاب کنید','Select2 JS input_too_long_nPlease delete %d characters'=>'لطفا %d کاراکتر را حذف کنید','Select2 JS input_too_long_1Please delete 1 character'=>'یک  حرف را حذف کنید','Select2 JS input_too_short_nPlease enter %d or more characters'=>'لطفا %d یا چند کاراکتر دیگر وارد کنید','Select2 JS input_too_short_1Please enter 1 or more characters'=>'یک یا چند حرف وارد کنید','Select2 JS matches_0No matches found'=>'مشابهی یافت نشد','Select2 JS matches_n%d results are available, use up and down arrow keys to navigate.'=>'نتایج %d در دسترس است با استفاده از کلید بالا و پایین روی آنها حرکت کنید.','Select2 JS matches_1One result is available, press enter to select it.'=>'یک نتیجه موجود است برای انتخاب اینتر را فشار دهید.','nounSelect'=>'انتخاب','User ID'=>'شناسه کاربر','User Object'=>'آبجکت کاربر','User Array'=>'آرایه کاربر','All user roles'=>'تمام نقش های کاربر','User'=>'کاربر','Separator'=>'جداکننده','Select Color'=>'رنگ را انتخاب کنید','Default'=>'پیش فرض','Clear'=>'پاکسازی','Color Picker'=>'انتخاب کننده رنگ','Date Time Picker JS pmTextShortP'=>'عصر','Date Time Picker JS pmTextPM'=>'عصر','Date Time Picker JS amTextShortA'=>'صبح','Date Time Picker JS amTextAM'=>'صبح','Date Time Picker JS selectTextSelect'=>'انتخاب','Date Time Picker JS closeTextDone'=>'انجام شد','Date Time Picker JS currentTextNow'=>'اکنون','Date Time Picker JS timezoneTextTime Zone'=>'منطقه زمانی','Date Time Picker JS microsecTextMicrosecond'=>'میکرو ثانیه','Date Time Picker JS millisecTextMillisecond'=>'میلی ثانیه','Date Time Picker JS secondTextSecond'=>'ثانیه','Date Time Picker JS minuteTextMinute'=>'دقیقه','Date Time Picker JS hourTextHour'=>'ساعت','Date Time Picker JS timeTextTime'=>'زمان','Date Time Picker JS timeOnlyTitleChoose Time'=>'انتخاب زمان','Date Time Picker'=>'انتخاب کننده زمان و تاریخ','Endpoint'=>'نقطه پایانی','Left aligned'=>'سمت چپ','Top aligned'=>'سمت بالا','Placement'=>'جانمایی','Tab'=>'تب','Value must be a valid URL'=>'مقدار باید یک آدرس صحیح باشد','Link URL'=>'آدرس لینک','Link Array'=>'آرایه لینک','Opens in a new window/tab'=>'در پنجره جدید باز شود','Select Link'=>'انتخاب لینک','Link'=>'لینک','Email'=>'پست الکترونیکی','Step Size'=>'اندازه مرحله','Maximum Value'=>'حداکثر مقدار','Minimum Value'=>'حداقل مقدار','Range'=>'محدوده','Both (Array)'=>'هر دو (آرایه)','Label'=>'برچسب فیلد','Value'=>'مقدار','Vertical'=>'عمودی','Horizontal'=>'افقی','red : Red'=>'red : قرمز','For more control, you may specify both a value and label like this:'=>'برای کنترل بیشتر، ممکن است هر دو مقدار و برچسب را مانند زیر مشخص کنید:','Enter each choice on a new line.'=>'هر انتخاب را در یک خط جدید وارد کنید.','Choices'=>'انتخاب ها','Button Group'=>'گروه دکمه‌ها','Allow Null'=>'اجازه دادن به «خالی»','Parent'=>'مادر','TinyMCE will not be initialized until field is clicked'=>'تا زمانی که روی فیلد کلیک نشود TinyMCE اجرا نخواهد شد','Toolbar'=>'نوار ابزار','Text Only'=>'فقط متن','Visual Only'=>'فقط بصری','Visual & Text'=>'بصری و متنی','Tabs'=>'تب ها','Click to initialize TinyMCE'=>'برای اجرای TinyMCE کلیک کنید','Name for the Text editor tab (formerly HTML)Text'=>'متن','Visual'=>'بصری','Value must not exceed %d characters'=>'مقدار نباید از %d کاراکتر بیشتر شود','Leave blank for no limit'=>'برای نامحدود بودن این بخش را خالی بگذارید','Character Limit'=>'محدودیت کاراکتر','Appears after the input'=>'بعد از ورودی نمایش داده می شود','Append'=>'پسوند','Appears before the input'=>'قبل از ورودی نمایش داده می شود','Prepend'=>'پیشوند','Appears within the input'=>'در داخل ورودی نمایش داده می شود','Placeholder Text'=>'نگهدارنده مکان متن','Appears when creating a new post'=>'هنگام ایجاد یک نوشته جدید نمایش داده می شود','Text'=>'متن','Post ID'=>'شناسه نوشته','Post Object'=>'آبجکت یک نوشته','Maximum Posts'=>'حداکثر نوشته‌ها','Minimum Posts'=>'حداقل نوشته‌ها','Featured Image'=>'تصویر شاخص','Selected elements will be displayed in each result'=>'عناصر انتخاب شده در هر نتیجه نمایش داده خواهند شد','Elements'=>'عناصر','Taxonomy'=>'طبقه بندی','Post Type'=>'نوع نوشته','Filters'=>'فیلترها','All taxonomies'=>'تمام طبقه بندی ها','Filter by Taxonomy'=>'فیلتر با طبقه بندی','All post types'=>'تمام انواع نوشته','Filter by Post Type'=>'فیلتر با نوع نوشته','Search...'=>'جستجو . . .','Select taxonomy'=>'انتخاب طبقه بندی','Select post type'=>'انتحاب نوع نوشته','No matches found'=>'مطابقتی یافت نشد','Loading'=>'درحال خواندن','Maximum values reached ( {max} values )'=>'مقادیر به حداکثر رسیده اند ( {max} آیتم )','Relationship'=>'ارتباط','Comma separated list. Leave blank for all types'=>'با کامای انگلیسی جدا کرده یا برای عدم محدودیت خالی بگذارید','Allowed File Types'=>'نوع پرونده‌های مجاز','Maximum'=>'بیشترین','File size'=>'اندازه فایل','Restrict which images can be uploaded'=>'محدودیت در آپلود تصاویر','Minimum'=>'کمترین','Uploaded to post'=>'بارگذاری شده در نوشته','All'=>'همه','Limit the media library choice'=>'محدود کردن انتخاب کتابخانه چندرسانه ای','Library'=>'کتابخانه','Preview Size'=>'اندازه پیش نمایش','Image ID'=>'شناسه تصویر','Image URL'=>'آدرس تصویر','Image Array'=>'آرایه تصاویر','Specify the returned value on front end'=>'مقدار برگشتی در نمایش نهایی را تعیین کنید','Return Value'=>'مقدار بازگشت','Add Image'=>'افزودن تصویر','No image selected'=>'هیچ تصویری انتخاب نشده','Remove'=>'حذف','Edit'=>'ویرایش','All images'=>'تمام تصاویر','Update Image'=>'بروزرسانی تصویر','Edit Image'=>'ویرایش تصویر','Select Image'=>'انتخاب تصویر','Image'=>'تصویر','Allow HTML markup to display as visible text instead of rendering'=>'اجازه نمایش کدهای HTML به عنوان متن به جای اعمال آنها','Escape HTML'=>'حذف HTML','No Formatting'=>'بدون قالب بندی','Automatically add &lt;br&gt;'=>'اضافه کردن خودکار &lt;br&gt;','Automatically add paragraphs'=>'پاراگراف ها خودکار اضافه شوند','Controls how new lines are rendered'=>'تنظیم کنید که خطوط جدید چگونه نمایش داده شوند','New Lines'=>'خطوط جدید','Week Starts On'=>'اولین روز هفته','The format used when saving a value'=>'قالب استفاده در زمان ذخیره مقدار','Save Format'=>'ذخیره قالب','Date Picker JS weekHeaderWk'=>'هفته','Date Picker JS prevTextPrev'=>'قبلی','Date Picker JS nextTextNext'=>'بعدی','Date Picker JS currentTextToday'=>'امروز','Date Picker JS closeTextDone'=>'انجام شد','Date Picker'=>'تاریخ','Width'=>'عرض','Embed Size'=>'اندازه جانمایی','Enter URL'=>'آدرس را وارد کنید','oEmbed'=>'oEmbed','Text shown when inactive'=>'نمایش متن در زمان غیر فعال بودن','Off Text'=>'بدون متن','Text shown when active'=>'نمایش متن در زمان فعال بودن','On Text'=>'با متن','Default Value'=>'مقدار پیش فرض','Displays text alongside the checkbox'=>'نمایش متن همراه انتخاب','Message'=>'پیام','No'=>'خیر','Yes'=>'بله','True / False'=>'صحیح / غلط','Row'=>'سطر','Table'=>'جدول','Block'=>'بلوک','Specify the style used to render the selected fields'=>'استایل جهت نمایش فیلد انتخابی','Layout'=>'چیدمان','Sub Fields'=>'فیلدهای زیرمجموعه','Group'=>'گروه','Customize the map height'=>'سفارشی سازی ارتفاع نقشه','Height'=>'ارتفاع','Set the initial zoom level'=>'تعین مقدار بزرگنمایی اولیه','Zoom'=>'بزرگنمایی','Center the initial map'=>'نقشه اولیه را وسط قرار بده','Center'=>'مرکز','Search for address...'=>'جستجو برای آدرس . . .','Find current location'=>'پیدا کردن مکان فعلی','Clear location'=>'حذف مکان','Search'=>'جستجو','Sorry, this browser does not support geolocation'=>'با عرض پوزش، این مرورگر از موقعیت یابی جغرافیایی پشتیبانی نمی کند','Google Map'=>'نقشه گوگل','The format returned via template functions'=>'قالب توسط توابع پوسته نمایش داده خواهد شد','Return Format'=>'فرمت بازگشت','Custom:'=>'دلخواه:','The format displayed when editing a post'=>'قالب در زمان نمایش نوشته دیده خواهد شد','Display Format'=>'فرمت نمایش','Time Picker'=>'انتخاب زمان','No Fields found in Trash'=>'گروه فیلدی در زباله‌دان یافت نشد','No Fields found'=>'گروه فیلدی یافت نشد','Search Fields'=>'جستجوی فیلدها','View Field'=>'مشاهده فیلد','New Field'=>'فیلد تازه','Edit Field'=>'ویرایش فیلد','Add New 
+{
+  "name": "Weekly Stock Scout",
+  "nodes": [
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "value": "=Eg44iPTOqnRU6LY9",
+          "mode": "id"
+        },
+        "returnAll": true
+      },
+      "id": "d6c21ea5-b0e6-4d42-ac65-59d1df647b43",
+      "name": "Config",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1,
+      "position": [
+        32528,
+        4640
+      ],
+      "alwaysOutputData": true,
+      "notes": "Reads config from n8n Data Table. After import: click this node and select your Config table."
+    },
+    {
+      "parameters": {
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "app2B609eciRZTUlW",
+          "mode": "list",
+          "cachedResultName": "TrendScout Trading System",
+          "cachedResultUrl": "https://airtable.com/app2B609eciRZTUlW"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblrWhyqPzuFMYE2i",
+          "mode": "list",
+          "cachedResultName": "Watchlist",
+          "cachedResultUrl": "https://airtable.com/app2B609eciRZTUlW/tblrWhyqPzuFMYE2i"
+        },
+        "filterByFormula": "={Active}=TRUE()",
+        "options": {}
+      },
+      "id": "2bef1bf7-ddb1-4cf7-8a61-95c9863638c0",
+      "name": "List All Watchlist Records",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        32528,
+        4832
+      ],
+      "alwaysOutputData": false,
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "ZslbtoFZc4mtZGC5",
+          "name": "Trading System API Key"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "https://financialmodelingprep.com/stable/company-screener",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpQueryAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "marketCapMoreThan",
+              "value": "300000000"
+            },
+            {
+              "name": "volumeMoreThan",
+              "value": "500000"
+            },
+            {
+              "name": "limit",
+              "value": "3000"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "name": "Fetch Stock Screener",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        33200,
+        4832
+      ],
+      "id": "8ce577e7-eafb-4f98-a439-4c97314777d2",
+      "credentials": {
+        "httpQueryAuth": {
+          "id": "JRjtKK0SXO5rFLTD",
+          "name": "Financial Modeling Prep API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// ===== CONFIGURATION (from Config Data Table) =====\nlet configData = {};\ntry { configData = $('Config').first().json; } catch(e) {}\nconst STOCK_LIMIT = configData.stockLimit || 250;\n// ===================================================\n// Filter by fundamentals - STRICTER CRITERIA\nconst items = $input.all();\nconst filtered = [];\n\nfor (const item of items) {\n  const stock = item.json;\n  \n  if (!stock.symbol || !stock.price) continue;\n  \n  const price = stock.price || 0;\n  const marketCap = stock.marketCap || 0;\n  const volume = stock.volume || 0;\n  const sector = stock.sector || '';\n  \n  // STRICTER: Price filter $20 - $500 (avoid penny stocks AND mega caps)\n  if (price < 20 || price > 500) continue;\n  \n  // STRICTER: Market cap $500M - $50B (sweet spot for growth)\n  if (marketCap < 500000000 || marketCap > 50000000000) continue;\n  \n  // STRICTER: Volume > 1M (better liquidity)\n  if (volume < 1000000) continue;\n  \n  // Exclude sectors\n  const excluded = ['Financial Services', 'Real Estate', 'Utilities'];\n  if (excluded.includes(sector)) continue;\n  \n  filtered.push({\n    json: {\n      symbol: stock.symbol,\n      companyName: stock.companyName || stock.symbol,\n      sector: sector,\n      marketCap: marketCap,\n      price: price,\n      volume: volume\n    }\n  });\n}\n\nconsole.log(`Fundamental filter: ${items.length} → ${filtered.length} stocks`);\n\n// HARD LIMIT: Process top 250 by market cap\nconst sorted = filtered.sort((a, b) => b.json.marketCap - a.json.marketCap);\nconst limited = sorted.slice(0, STOCK_LIMIT);\n\nconsole.log(`Hard limit applied: ${limited.length} stocks (top ${STOCK_LIMIT} by market cap)`);\n\nreturn limited.map(s => ({ json: s.json }));"
+      },
+      "name": "Filter Fundamentals",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        33424,
+        4832
+      ],
+      "id": "9e25dcb1-a2c3-476f-9d6c-4f287334c229"
+    },
+    {
+      "parameters": {
+        "batchSize": 5,
+        "options": {}
+      },
+      "name": "Loop Over Items",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        32528,
+        5472
+      ],
+      "id": "efcd508c-8a99-4dc3-82fe-11cc080466ff"
+    },
+    {
+      "parameters": {
+        "chatId": "8287612620",
+        "text": "={{ $json.text }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "Markdown"
+        }
+      },
+      "name": "Send Telegram Summary",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.1,
+      "position": [
+        33872,
+        5296
+      ],
+      "id": "7d01a178-abc6-4dcb-9e33-0f197f7b34a0",
+      "webhookId": "telegram-123",
+      "credentials": {
+        "telegramApi": {
+          "id": "IwgRSl579FvxD9EU",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "=https://financialmodelingprep.com/stable/historical-price-eod/full?symbol={{ $json.symbol }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpQueryAuth",
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 5
+            }
+          },
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        32752,
+        5488
+      ],
+      "id": "bca23970-098f-4665-924a-6e22a02879d4",
+      "name": "Fetch Price History",
+      "credentials": {
+        "httpQueryAuth": {
+          "id": "JRjtKK0SXO5rFLTD",
+          "name": "Financial Modeling Prep API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "base": {
+          "__rl": true,
+          "value": "app2B609eciRZTUlW",
+          "mode": "list",
+          "cachedResultName": "TrendScout Trading System",
+          "cachedResultUrl": "https://airtable.com/app2B609eciRZTUlW"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblrWhyqPzuFMYE2i",
+          "mode": "list",
+          "cachedResultName": "Watchlist",
+          "cachedResultUrl": "https://airtable.com/app2B609eciRZTUlW/tblrWhyqPzuFMYE2i"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $json.id }}",
+            "Last Run": "={{$now.toISO()}}",
+            "Active": false
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true
+            },
+            {
+              "id": "Ticker",
+              "displayName": "Ticker",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Company Name",
+              "displayName": "Company Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "RS Rating",
+              "displayName": "RS Rating",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Sector",
+              "displayName": "Sector",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Technology",
+                  "value": "Technology"
+                },
+                {
+                  "name": "Healthcare",
+                  "value": "Healthcare"
+                },
+                {
+                  "name": "Consumer Discretionary",
+                  "value": "Consumer Discretionary"
+                },
+                {
+                  "name": "Industrials",
+                  "value": "Industrials"
+                },
+                {
+                  "name": "Financials",
+                  "value": "Financials"
+                },
+                {
+                  "name": "Communication Services",
+                  "value": "Communication Services"
+                },
+                {
+                  "name": "Consumer Staples",
+                  "value": "Consumer Staples"
+                },
+                {
+                  "name": "Energy",
+                  "value": "Energy"
+                },
+                {
+                  "name": "Materials",
+                  "value": "Materials"
+                },
+                {
+                  "name": "Real Estate",
+                  "value": "Real Estate"
+                },
+                {
+                  "name": "Utilities",
+                  "value": "Utilities"
+                }
+              ],
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Sector RS",
+              "displayName": "Sector RS",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Market Cap",
+              "displayName": "Market Cap",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Price",
+              "displayName": "Price",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Volume Ratio",
+              "displayName": "Volume Ratio",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Volume Surge",
+              "displayName": "Volume Surge",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Distance from High %",
+              "displayName": "Distance from High %",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "ATR 20",
+              "displayName": "ATR 20",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Trend Template",
+              "displayName": "Trend Template",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Pass",
+                  "value": "Pass"
+                },
+                {
+                  "name": "Fail",
+                  "value": "Fail"
+                }
+              ],
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Active Trades",
+              "displayName": "Active Trades",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Active",
+              "displayName": "Active",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Weekly MA Alignment",
+              "displayName": "Weekly MA Alignment",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Market Phase",
+              "displayName": "Market Phase",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Contraction",
+                  "value": "Contraction"
+                },
+                {
+                  "name": "Trending",
+                  "value": "Trending"
+                }
+              ],
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Priority Tag",
+              "displayName": "Priority Tag",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Sector ETF",
+              "displayName": "Sector ETF",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Volume",
+              "displayName": "Volume",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Volume Avg",
+              "displayName": "Volume Avg",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Volume Avg 50",
+              "displayName": "Volume Avg 50",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "MA 50",
+              "displayName": "MA 50",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "MA 150",
+              "displayName": "MA 150",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "MA 200",
+              "displayName": "MA 200",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "MA 200 Rising",
+              "displayName": "MA 200 Rising",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "High 52 Week",
+              "displayName": "High 52 Week",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Low 52 Week",
+              "displayName": "Low 52 Week",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Trade ID (from Active Trades)",
+              "displayName": "Trade ID (from Active Trades)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "First Seen",
+              "displayName": "First Seen",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Last Seen",
+              "displayName": "Last Seen",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Weeks on List",
+              "displayName": "Weeks on List",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Last Run",
+              "displayName": "Last Run",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "RS Percentile",
+              "displayName": "RS Percentile",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "RS Benchmark",
+              "displayName": "RS Benchmark",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "RS vs Benchmark (12m)",
+              "displayName": "RS vs Benchmark (12m)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "RS Line Slope",
+              "displayName": "RS Line Slope",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Breakout 20D",
+              "displayName": "Breakout 20D",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Breakout 55D",
+              "displayName": "Breakout 55D",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Exit Low 20D",
+              "displayName": "Exit Low 20D",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Exit Low 10D",
+              "displayName": "Exit Low 10D",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Market Regime OK",
+              "displayName": "Market Regime OK",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Daily Signals",
+              "displayName": "Daily Signals",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Active Trades 2",
+              "displayName": "Active Trades 2",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Stock Portfolio",
+              "displayName": "Stock Portfolio",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "5c4db325-4c28-4e19-88b3-9b465d943276",
+      "name": "Mark Existing Inactive",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        32752,
+        4832
+      ],
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "ZslbtoFZc4mtZGC5",
+          "name": "Trading System API Key"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "/**\n * Init Run Store + Config (ROBUST)\n *\n * Input: output of \"Fetch Benchmark History\"\n * Also reads fundamentals bundle from \"Stash Fundamentals (Single Item)\"\n * Output: fundamentals as individual items (for SplitInBatches)\n */\n\n// ---------- helpers ----------\nfunction safeNum(x) {\n  const n = Number(x);\n  return Number.isFinite(n) ? n : null;\n}\n\nfunction pickBenchmarkRows(inputItems) {\n  const all = [];\n\n  for (const it of inputItems) {\n    const j = it.json;\n\n    if (Array.isArray(j)) {\n      all.push(...j);\n      continue;\n    }\n    if (j && Array.isArray(j.body)) {\n      all.push(...j.body);\n      continue;\n    }\n    if (j && Array.isArray(j.historical)) {\n      all.push(...j.historical);\n      continue;\n    }\n    if (j && j.data && Array.isArray(j.data.historical)) {\n      all.push(...j.data.historical);\n      continue;\n    }\n    if (j && typeof j === \"object\" && (j.date || j.close || j.price)) {\n      all.push(j);\n    }\n  }\n\n  return all;\n}\n\nfunction normalizeDateKey(d) {\n  if (!d) return null;\n  const s = String(d);\n  return s.slice(0, 10);\n}\n\n// ---------- 1) Benchmark rows ----------\nconst rawInput = $items(\"Fetch Benchmark History\");\nconst benchmarkRows = pickBenchmarkRows(rawInput);\n\n// ---------- 2) Fundamentals bundle ----------\nconst stash = $items(\"Stash Fundamentals (Single Item)\")[0]?.json || {};\nconst fundamentals = stash.fundamentals || [];\n\n// ---------- 3) Config ----------\nconst config = {\n  benchmarkSymbol: \"SPY\",\n  rsThreshold: 80,\n  lookbackDays: 260,\n  slopeLookback: 60,\n  ma50Len: 50,\n  ma150Len: 150,\n  ma200Len: 200,\n  ma200SlopeDays: 22,\n  \n  // Sector ETF mapping for Sector RS calculation\n  sectorETFs: {\n    \"Technology\": \"XLK\",\n    \"Healthcare\": \"XLV\",\n    \"Consumer Discretionary\": \"XLY\",\n    \"Consumer Staples\": \"XLP\",\n    \"Industrials\": \"XLI\",\n    \"Financials\": \"XLF\",\n    \"Communication Services\": \"XLC\",\n    \"Energy\": \"XLE\",\n    \"Materials\": \"XLB\",\n    \"Real Estate\": \"XLRE\",\n    \"Utilities\": \"XLU\"\n  }\n};\n\n// ---------- 4) Build benchmark map (date -> close) ----------\nconst benchMap = {};\nlet benchCountUsed = 0;\n\nfor (const r of benchmarkRows) {\n  const dk = normalizeDateKey(r?.date);\n  if (!dk) continue;\n\n  const v =\n    safeNum(r.close) ??\n    safeNum(r.price) ??\n    safeNum(r.adjClose) ??\n    null;\n\n  if (v !== null) {\n    benchMap[dk] = v;\n    benchCountUsed += 1;\n  }\n}\n\n// ---------- 5) Build fundamentals map (symbol -> meta) ----------\nconst fundMap = {};\nfor (const f of fundamentals) {\n  const sym = f?.symbol;\n  if (!sym) continue;\n  fundMap[sym] = {\n    symbol: sym,\n    companyName: f.companyName || sym,\n    sector: f.sector || null,\n    marketCap: f.marketCap ?? null,\n    volume: f.volume ?? null,\n  };\n}\n\n// ---------- 6) Store run context ----------\nif (typeof $getWorkflowStaticData === \"function\") {\n  const store = $getWorkflowStaticData(\"global\");\n  store.trendscout = store.trendscout || {};\n\n  store.trendscout.config = config;\n  store.trendscout.benchMap = benchMap;\n  store.trendscout.fundMap = fundMap;\n  store.trendscout.sectorMaps = store.trendscout.sectorMaps || {};  // Will be populated by Fetch Sector ETFs\n  store.trendscout.results = [];\n\n  store.trendscout.stats = {\n    scannedRaw: null,\n    fundamentalsPassed: fundamentals.length,\n    benchmarkCount: benchmarkRows.length,\n    benchmarkCountUsed: benchCountUsed,\n    historyFetched: 0,\n    metricsComputed: 0,\n    trendPassed: 0,\n    rsEligible: 0,\n    saved: 0,\n    errors: 0,\n  };\n\n  store.trendscout.runStartedIso = $now.toISO();\n}\n\n// ---------- 7) Output fundamentals as items ----------\nif (!fundamentals.length) {\n  return [{\n    json: {\n      ok: false,\n      error: \"No fundamentals to process (fundamentals array empty).\",\n      benchmarkCount: benchmarkRows.length,\n    }\n  }];\n}\n\nreturn fundamentals.map(f => ({ json: f }));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        33424,
+        5056
+      ],
+      "id": "49372693-2647-449a-bd48-800c5e21b798",
+      "name": "Init Run Store + Config",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "f2a33734-4f45-4345-a828-a84c55bddcb5",
+              "leftValue": "={{ $json.trendPass }}",
+              "rightValue": "Pass",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "7972ccd5-f265-4432-af4b-5142544102f5",
+              "leftValue": "={{ $json.rsRating }}",
+              "rightValue": "={{ 80 }}",
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        32976,
+        5296
+      ],
+      "id": "8b204553-7c3c-4958-8780-9da1425e5384",
+      "name": "Filter Pass: Trend + RS"
+    },
+    {
+      "parameters": {
+        "operation": "upsert",
+        "base": {
+          "__rl": true,
+          "value": "app2B609eciRZTUlW",
+          "mode": "list",
+          "cachedResultName": "TrendScout Trading System",
+          "cachedResultUrl": "https://airtable.com/app2B609eciRZTUlW"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblrWhyqPzuFMYE2i",
+          "mode": "list",
+          "cachedResultName": "Watchlist",
+          "cachedResultUrl": "https://airtable.com/app2B609eciRZTUlW/tblrWhyqPzuFMYE2i"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "MA 200 Rising": "={{ $json.ma200Rising }}",
+            "Active": true,
+            "Market Regime OK": true,
+            "Ticker": "={{ $json.symbol }}",
+            "Company Name": "={{ $json.companyName }}",
+            "Sector": "={{ $json.sectorNormalized }}",
+            "RS Rating": "={{ $json.rsRating }}",
+            "Market Cap": "={{ $json.marketCap }}",
+            "Volume": "={{ $json.volume }}",
+            "Price": "={{ $json.price }}",
+            "Volume Avg": "={{ $json.volumeAvg }}",
+            "MA 50": "={{ $json.ma50 }}",
+            "MA 150": "={{ $json.ma150 }}",
+            "MA 200": "={{ $json.ma200 }}",
+            "High 52 Week": "={{ $json.high52w }}",
+            "Low 52 Week": "={{ $json.low52w }}",
+            "Distance from High %": "={{ $json.distanceFromHigh }}",
+            "ATR 20": "={{ $json.atr20 }}",
+            "Trend Template": "={{ $json.trendTemplate }}",
+            "Last Seen": "={{ $now.toISO() }}",
+            "Last Run": "={{ $now.toISO() }}",
+            "RS Percentile": "={{ $json.rsPercentile }}",
+            "RS Benchmark": "={{ $json.rsBenchmark }}",
+            "RS vs Benchmark (12m)": "={{ $json.relStrength12m }}",
+            "RS Line Slope": "={{ $json.rsLineSlope }}",
+            "Breakout 20D": "={{ $json.breakout20d }}",
+            "Breakout 55D": "={{ $json.breakout55d }}",
+            "Exit Low 10D": "={{ $json.exitLow10d }}",
+            "Exit Low 20D": "={{ $json.exitLow20d }}",
+            "Volume Ratio": "={{ $json.volumeRatio }}",
+            "Volume Surge": "={{ $json.volumeSurge }}",
+            "Sector RS": "={{ $json.sectorRS }}",
+            "Sector ETF": "={{ $json.sectorETF }}",
+            "Volume Avg 50": "={{ $json.volumeAvg50 }}",
+            "Weekly MA Alignment": "={{ $json.weeklyMAAligned }}",
+            "Market Phase": "={{ $json.marketPhase }}",
+            "Priority Tag": "={{ $json.priorityTag }}"
+          },
+          "matchingColumns": [
+            "Ticker"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Ticker",
+              "displayName": "Ticker",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Company Name",
+              "displayName": "Company Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "RS Rating",
+              "displayName": "RS Rating",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Sector",
+              "displayName": "Sector",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Technology",
+                  "value": "Technology"
+                },
+                {
+                  "name": "Healthcare",
+                  "value": "Healthcare"
+                },
+                {
+                  "name": "Consumer Discretionary",
+                  "value": "Consumer Discretionary"
+                },
+                {
+                  "name": "Industrials",
+                  "value": "Industrials"
+                },
+                {
+                  "name": "Financials",
+                  "value": "Financials"
+                },
+                {
+                  "name": "Communication Services",
+                  "value": "Communication Services"
+                },
+                {
+                  "name": "Consumer Staples",
+                  "value": "Consumer Staples"
+                },
+                {
+                  "name": "Energy",
+                  "value": "Energy"
+                },
+                {
+                  "name": "Materials",
+                  "value": "Materials"
+                },
+                {
+                  "name": "Real Estate",
+                  "value": "Real Estate"
+                },
+                {
+                  "name": "Utilities",
+                  "value": "Utilities"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Sector RS",
+              "displayName": "Sector RS",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Market Cap",
+              "displayName": "Market Cap",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Price",
+              "displayName": "Price",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Volume Ratio",
+              "displayName": "Volume Ratio",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Volume Surge",
+              "displayName": "Volume Surge",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Distance from High %",
+              "displayName": "Distance from High %",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "ATR 20",
+              "displayName": "ATR 20",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Trend Template",
+              "displayName": "Trend Template",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Pass",
+                  "value": "Pass"
+                },
+                {
+                  "name": "Fail",
+                  "value": "Fail"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Active Trades",
+              "displayName": "Active Trades",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Active",
+              "displayName": "Active",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Sector ETF",
+              "displayName": "Sector ETF",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Volume",
+              "displayName": "Volume",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Volume Avg",
+              "displayName": "Volume Avg",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Volume Avg 50",
+              "displayName": "Volume Avg 50",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "MA 50",
+              "displayName": "MA 50",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "MA 150",
+              "displayName": "MA 150",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "MA 200",
+              "displayName": "MA 200",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "MA 200 Rising",
+              "displayName": "MA 200 Rising",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "High 52 Week",
+              "displayName": "High 52 Week",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Low 52 Week",
+              "displayName": "Low 52 Week",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Trade ID (from Active Trades)",
+              "displayName": "Trade ID (from Active Trades)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "First Seen",
+              "displayName": "First Seen",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Last Seen",
+              "displayName": "Last Seen",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Weeks on List",
+              "displayName": "Weeks on List",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "Last Run",
+              "displayName": "Last Run",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "RS Percentile",
+              "displayName": "RS Percentile",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "RS Benchmark",
+              "displayName": "RS Benchmark",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "RS vs Benchmark (12m)",
+              "displayName": "RS vs Benchmark (12m)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "RS Line Slope",
+              "displayName": "RS Line Slope",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Breakout 20D",
+              "displayName": "Breakout 20D",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Breakout 55D",
+              "displayName": "Breakout 55D",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Exit Low 20D",
+              "displayName": "Exit Low 20D",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Exit Low 10D",
+              "displayName": "Exit Low 10D",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Market Regime OK",
+              "displayName": "Market Regime OK",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Daily Signals",
+              "displayName": "Daily Signals",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Active Trades 2",
+              "displayName": "Active Trades 2",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Stock Portfolio",
+              "displayName": "Stock Portfolio",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Weekly MA Alignment",
+              "displayName": "Weekly MA Alignment",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Market Phase",
+              "displayName": "Market Phase",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Priority Tag",
+              "displayName": "Priority Tag",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "typecast": true
+        }
+      },
+      "name": "Upsert Watchlist",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        33424,
+        5296
+      ],
+      "id": "48d279f6-f673-4e85-8b9c-b853cb5e0c8a",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "ZslbtoFZc4mtZGC5",
+          "name": "Trading System API Key"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "/**\n * Build Telegram Summary (Airtable-output safe)\n * Input: items output by Airtable Upsert (id, createdTime, fields)\n * Output: { text } for Telegram node\n */\n\nconst store = (typeof $getWorkflowStaticData === \"function\") ? $getWorkflowStaticData(\"global\") : null;\nconst ctx = store?.trendscout || { stats: {} };\n\nconst upserted = $input.all();\nconst saved = upserted.length;\n\nif (ctx?.stats) ctx.stats.saved = saved;\n\nfunction getRow(it) {\n  // Airtable nodes usually return { fields: {...} }\n  if (it?.json?.fields) return it.json.fields;\n\n  // Fallback if you ever pass plain objects\n  return it?.json || {};\n}\n\nconst top = upserted\n  .slice()\n  .sort((a, b) => {\n    const ra = getRow(a);\n    const rb = getRow(b);\n    return (Number(rb[\"RS Rating\"]) || 0) - (Number(ra[\"RS Rating\"]) || 0);\n  })\n  .slice(0, 5)\n  .map((it, idx) => {\n    const r = getRow(it);\n\n    const ticker = r[\"Ticker\"] ?? r.symbol ?? \"-\";\n    const name = r[\"Company Name\"] ?? r.companyName ?? \"\";\n    const rs = r[\"RS Rating\"] ?? r.rsRating ?? \"-\";\n\n    const priceNum = Number(r[\"Price\"] ?? r.price);\n    const price = Number.isFinite(priceNum) ? `$${priceNum.toFixed(2)}` : \"-\";\n\n    const sector = r[\"Sector\"] ?? r.sector ?? \"-\";\n\n    return `${idx + 1}. ${ticker}${name ? ` (${name})` : \"\"}\\n   RS: ${rs} | Price: ${price} | ${sector}`;\n  })\n  .join(\"\\n\\n\");\n\nconst s = ctx.stats || {};\n\nconst text =\n`📊 *Weekly Stock Scanner*\n${$now.toFormat(\"EEEE, d MMMM yyyy\")} (NZT)\n\n✅ *Scan Complete*\n\n*RESULTS*\nStocks Scanned (raw): ${s.scannedRaw ?? \"-\"}\nPassed Fundamentals: ${s.fundamentalsPassed ?? \"-\"}\nBenchmark Bars: ${s.benchmarkCount ?? \"-\"}\nHistory Fetched: ${s.historyFetched ?? \"-\"}\nMetrics Computed: ${s.metricsComputed ?? \"-\"}\nPassed Trend Template: ${s.trendPassed ?? \"-\"}\nRS ≥ Threshold: ${s.rsEligible ?? \"-\"}\nSaved to Watchlist (Active): ${saved}\nErrors: ${s.errors ?? 0}\n\n*TOP 5 (by RS Rating)*\n${top || \"(none)\"}\n\nAirtable Watchlist updated ✅`;\n\nreturn [{ json: { text } }];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        33648,
+        5296
+      ],
+      "id": "dba4597c-b504-45ce-97bd-2456fb81221f",
+      "name": "Build Telegram Summary"
+    },
+    {
+      "parameters": {
+        "url": "=https://financialmodelingprep.com/stable/historical-price-eod/full?symbol=SPY",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpQueryAuth",
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 10
+            }
+          },
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 120000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        32528,
+        5056
+      ],
+      "id": "dbc46289-8525-4a25-b612-7caea2c9c2a6",
+      "name": "Fetch Benchmark History",
+      "credentials": {
+        "httpQueryAuth": {
+          "id": "JRjtKK0SXO5rFLTD",
+          "name": "Financial Modeling Prep API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "/**\n * Compute Metrics + Store (WITH RS + Breakouts/Exits + Volume + Sector RS)\n *\n * Input: one or more HTTP responses from \"Fetch Price History\"\n * Output: one debug item per symbol\n * Side-effect: pushes computed result objects into ctx.results[] for later RS ranking\n */\n\nfunction safeNum(x) {\n  const n = Number(x);\n  return Number.isFinite(n) ? n : null;\n}\n\nfunction normalizeDateKey(d) {\n  if (!d) return null;\n  return String(d).slice(0, 10);\n}\n\nfunction sma(values, len) {\n  if (!Array.isArray(values) || values.length < len) return null;\n  let sum = 0;\n  for (let i = 0; i < len; i++) sum += values[i];\n  return sum / len;\n}\n\nfunction atr20(rows) {\n  if (!Array.isArray(rows) || rows.length < 21) return null;\n  let trs = [];\n  for (let i = 1; i < 21; i++) {\n    const today = rows[i - 1];\n    const prev = rows[i];\n    const high = safeNum(today.high);\n    const low = safeNum(today.low);\n    const prevClose = safeNum(prev.close);\n    if (![high, low, prevClose].every(v => v !== null)) return null;\n    const tr = Math.max(high - low, Math.abs(high - prevClose), Math.abs(low - prevClose));\n    trs.push(tr);\n  }\n  return trs.reduce((a, b) => a + b, 0) / trs.length;\n}\n\nfunction highestHigh(rows, n) {\n  const slice = rows.slice(0, n);\n  const highs = slice.map(r => safeNum(r.high)).filter(v => v !== null);\n  return highs.length ? Math.max(...highs) : null;\n}\n\nfunction lowestLow(rows, n) {\n  const slice = rows.slice(0, n);\n  const lows = slice.map(r => safeNum(r.low)).filter(v => v !== null);\n  return lows.length ? Math.min(...lows) : null;\n}\n\n// ---- Load run context ----\nconst store = (typeof $getWorkflowStaticData === \"function\") ? $getWorkflowStaticData(\"global\") : null;\nconst ctx = store?.trendscout;\n\nif (!ctx) {\n  throw new Error(\"Run store not initialized. Ensure Init Run Store + Config runs before the loop.\");\n}\n\nconst config = ctx.config;\nconst benchMap = ctx.benchMap || {};\nconst fundMap = ctx.fundMap || {};\nconst sectorMaps = ctx.sectorMaps || {};\n\n// ---- Process each HTTP response item ----\nconst outputs = [];\n\nfor (const item of $input.all()) {\n  const resp = item.json || {};\n\n  const rows = Array.isArray(resp.body)\n    ? resp.body\n    : (Array.isArray(resp.historical) ? resp.historical\n      : (resp.data && Array.isArray(resp.data.historical) ? resp.data.historical : []));\n\n  if (!rows.length) {\n    ctx.stats.errors += 1;\n    outputs.push({ json: { ok: false, error: \"No historical rows\", statusCode: resp.statusCode ?? null } });\n    continue;\n  }\n\n  const symbol = rows[0]?.symbol || resp.symbol || null;\n  if (!symbol) {\n    ctx.stats.errors += 1;\n    outputs.push({ json: { ok: false, error: \"Could not determine symbol from response\" } });\n    continue;\n  }\n\n  const trimmedRows = rows.slice(0, Math.max(config.lookbackDays, 260) + 10);\n\n  ctx.stats.historyFetched += 1;\n\n  const closes = trimmedRows.map(r => safeNum(r.close)).filter(v => v !== null);\n\n  if (closes.length < Math.max(config.ma200Len, config.lookbackDays)) {\n    ctx.stats.errors += 1;\n    outputs.push({ json: { ok: false, symbol, error: \"Not enough history for MA/RS lookbacks\", bars: closes.length } });\n    continue;\n  }\n\n  const price = closes[0];\n  const ma50 = sma(closes, config.ma50Len);\n  const ma150 = sma(closes, config.ma150Len);\n  const ma200 = sma(closes, config.ma200Len);\n\n  const ma200Past = sma(closes.slice(config.ma200SlopeDays), config.ma200Len);\n  const ma200Rising = (ma200 !== null && ma200Past !== null) ? (ma200 > ma200Past) : null;\n\n  const last252 = closes.slice(0, 252);\n  const high52w = Math.max(...last252);\n  const low52w = Math.min(...last252);\n\n  const within25pctHigh = (price >= high52w * 0.75);\n  const aboveLow30pct = (price >= low52w * 1.30);\n\n  const trendPass = (\n    ma50 && ma150 && ma200 &&\n    price > ma50 &&\n    ma50 > ma150 &&\n    ma150 > ma200 &&\n    (ma200Rising === true) &&\n    within25pctHigh &&\n    aboveLow30pct\n  );\n\n  if (trendPass) ctx.stats.trendPassed += 1;\n\n  const atr = atr20(trimmedRows);\n\n  // ---------- Volume Analysis ----------\n  const volumes = trimmedRows.map(r => safeNum(r.volume)).filter(v => v !== null);\n  const volumeAvg50 = volumes.length >= 50 ? sma(volumes, 50) : null;\n  const volumeToday = volumes.length > 0 ? volumes[0] : null;\n  const volumeRatio = (volumeToday && volumeAvg50) ? (volumeToday / volumeAvg50) : null;\n\n  // ---------- Breakouts + Exit Lows ----------\n  const breakout20d = highestHigh(trimmedRows, 20);\n  const breakout55d = highestHigh(trimmedRows, 55);\n  const exitLow10d = lowestLow(trimmedRows, 10);\n  const exitLow20d = lowestLow(trimmedRows, 20);\n\n  // ---------- Relative Strength vs Benchmark (SPY) ----------\n  const rowNow = trimmedRows[0];\n  const row252 = trimmedRows[251];\n\n  const dNow = normalizeDateKey(rowNow?.date);\n  const d252 = normalizeDateKey(row252?.date);\n\n  const stockNow = safeNum(rowNow?.close);\n  const stock252 = safeNum(row252?.close);\n\n  const benchNow = dNow ? safeNum(benchMap[dNow]) : null;\n  const bench252 = d252 ? safeNum(benchMap[d252]) : null;\n\n  let relStrength12m = null;\n  if (stockNow !== null && stock252 !== null && benchNow !== null && bench252 !== null) {\n    relStrength12m = (stockNow / stock252) / (benchNow / bench252);\n  }\n\n  // RS-line slope over last N days\n  let rsLineSlope = null;\n  const slopeN = config.slopeLookback;\n  const ratios = [];\n\n  for (let i = 0; i < Math.min(slopeN, trimmedRows.length); i++) {\n    const di = normalizeDateKey(trimmedRows[i]?.date);\n    const s = safeNum(trimmedRows[i]?.close);\n    const b = di ? safeNum(benchMap[di]) : null;\n    if (s !== null && b !== null) ratios.push(s / b);\n  }\n\n  if (ratios.length >= 2) {\n    rsLineSlope = (ratios[0] - ratios[ratios.length - 1]) / ratios[ratios.length - 1];\n  }\n\n  // ---------- Sector RS (stock vs sector ETF) ----------\n  const meta = fundMap[symbol] || { symbol, companyName: symbol, sector: null, marketCap: null, volume: null };\nconst sector = meta.sector || null;\nconst sectorMap = sector ? (sectorMaps[sector] || null) : null;\n\n// Sector alias mapping (FMP name → standard name)\nconst sectorToStandard = {\n  \"Basic Materials\": \"Materials\",\n  \"Consumer Cyclical\": \"Consumer Discretionary\",\n  \"Consumer Defensive\": \"Consumer Staples\",\n  \"Financial Services\": \"Financials\",\n  \"Financial\": \"Financials\",\n  \"Communication\": \"Communication Services\"\n};\nconst standardSector = sectorToStandard[sector] || sector;\n\nlet sectorRS = null;\nlet sectorETF = null;\n\nif (sectorMap && stockNow !== null && stock252 !== null) {\n  sectorETF = config.sectorETFs?.[standardSector] || config.sectorETFs?.[sector] || null;\n    \n    const sectorNow = dNow ? safeNum(sectorMap[dNow]) : null;\n    const sector252 = d252 ? safeNum(sectorMap[d252]) : null;\n\n    if (sectorNow !== null && sector252 !== null && sector252 > 0) {\n      // sectorRS > 1 = stock outperforming sector, < 1 = underperforming\n      sectorRS = (stockNow / stock252) / (sectorNow / sector252);\n    }\n  }\n\n  // ---------- E1: Weekly MA Alignment (Livermore HTF) ----------\n  // Price > MA50 > MA150 > MA200 AND MA200 is rising\n  const weeklyMAAligned = (\n    ma50 !== null && ma150 !== null && ma200 !== null &&\n    price > ma50 && ma50 > ma150 && ma150 > ma200 &&\n    ma200Rising === true\n  );\n\n  // ---------- E2: ATS Contraction Check ----------\n  // Last 20 trading days: if price variance < 10%, stock is \"In Contraction\"\n  const last20 = trimmedRows.slice(0, 20);\n  let marketPhase = 'Trending';\n  if (last20.length >= 20) {\n    const highs20 = last20.map(r => safeNum(r.high)).filter(v => v !== null);\n    const lows20 = last20.map(r => safeNum(r.low)).filter(v => v !== null);\n    const closes20 = last20.map(r => safeNum(r.close)).filter(v => v !== null);\n    if (highs20.length && lows20.length && closes20.length) {\n      const highestHigh20 = Math.max(...highs20);\n      const lowestLow20 = Math.min(...lows20);\n      const avgClose20 = closes20.reduce((a, b) => a + b, 0) / closes20.length;\n      const priceVariance = avgClose20 > 0 ? ((highestHigh20 - lowestLow20) / avgClose20) : 1;\n      if (priceVariance < 0.10) {\n        marketPhase = 'Contraction';\n      }\n    }\n  }\n\n  // ---------- E3: Priority Tag ----------\n  const priorityTag = weeklyMAAligned ? 'High Priority - Tide Aligned' : '';\n\n  const result = {\n    symbol,\n    companyName: meta.companyName || symbol,\n    sector: sector,\n    marketCap: meta.marketCap ?? null,\n    volume: meta.volume ?? null,\n\n    price,\n    ma50,\n    ma150,\n    ma200,\n    ma200Rising,\n\n    high52w,\n    low52w,\n    atr20: atr,\n\n    trendPass,\n\n    relStrength12m,\n    rsLineSlope,\n\n    breakout20d,\n    breakout55d,\n    exitLow10d,\n    exitLow20d,\n\n    volumeAvg50,\n    volumeRatio,\n\n    // Sector RS fields\n    sectorRS,\n    sectorETF,\n\n    // Livermore-ATS fields\n    weeklyMAAligned,\n    marketPhase,\n    priorityTag,\n\n    rsPercentile: null,\n    rsRating: null,\n  };\n\n  ctx.stats.metricsComputed += 1;\n  ctx.results.push(result);\n\n  outputs.push({\n    json: {\n      ok: true,\n      symbol,\n      trendPass,\n      relStrength12m,\n      rsLineSlope,\n      sectorRS,\n      sectorETF,\n      breakout20d,\n      breakout55d,\n      exitLow10d,\n      exitLow20d,\n      volumeAvg50,\n      volumeRatio,\n      debugDates: { dNow, d252 },\n      debugBench: {\n        benchNowFound: benchNow !== null,\n        bench252Found: bench252 !== null,\n      },\n      weeklyMAAligned,\n      marketPhase,\n      priorityTag,\n    }\n  });\n}\n\nreturn outputs.length ? outputs : [{ json: { ok: false, error: \"No items processed\" } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        32976,
+        5488
+      ],
+      "id": "5c8e1118-82b6-43c7-b4ee-8c8af4abcded",
+      "name": "Compute Metrics + Store"
+    },
+    {
+      "parameters": {
+        "jsCode": "/**\n * Finalize RS Percentiles ✅\n * - Sorts BEST → WORST\n * - Adds fields Upsert expects\n * - rsPercentile: 0–100\n * - rsRating: 1–99\n * - rsBenchmark: stores which benchmark we used (e.g., SPY)\n */\n\nconst store = (typeof $getWorkflowStaticData === \"function\") ? $getWorkflowStaticData(\"global\") : null;\nconst ctx = store?.trendscout;\n\nif (!ctx) throw new Error(\"Run store missing. Init Run Store + Config did not run / persist.\");\n\nconst results = (ctx.results || []).filter(r => r && r.symbol);\n\n// If nothing computed, stop cleanly\nif (!results.length) {\n  return [{ json: { ok: false, error: \"No computed results to rank\" } }];\n}\n\n// Score: primary = 12m relative strength; secondary = RS-line slope\nfunction score(r) {\n  const a = (typeof r.relStrength12m === \"number\") ? r.relStrength12m : -999;\n  const b = (typeof r.rsLineSlope === \"number\") ? r.rsLineSlope : -999;\n  return [a, b];\n}\n\n// ✅ Sort BEST first (descending)\nresults.sort((r1, r2) => {\n  const [a1, b1] = score(r1);\n  const [a2, b2] = score(r2);\n  if (a1 !== a2) return a2 - a1;   // DESC\n  return b2 - b1;                 // DESC\n});\n\nconst n = results.length;\nconst benchmarkSymbol = ctx.config?.benchmarkSymbol ?? \"SPY\";\n\n// Assign percentiles + RS rating + standardize fields expected by Upsert\nfor (let i = 0; i < n; i++) {\n  const percentile = (n === 1) ? 100 : ((n - 1 - i) / (n - 1)) * 100;  // best = 100\n  const rsRating = Math.max(1, Math.min(99, Math.round(percentile)));\n\n  const r = results[i];\n  r.rsPercentile = percentile;\n  r.rsRating = rsRating;\n\n  // ✅ Add RS Benchmark (which benchmark was used)\n  r.rsBenchmark = benchmarkSymbol;\n\n  // ✅ Fields your Upsert expects\n  r.trendTemplate = r.trendPass ? \"Pass\" : \"Fail\";\n  r.volumeAvg = r.volume ?? null;\n\n  r.high52Week = r.high52w ?? null;\n  r.low52Week = r.low52w ?? null;\n\n  // distanceFromHigh: percentage BELOW 52-week high (0 = at high, 0.25 = 25% below)\n  // Minervini wants stocks within 25% of high, so filter for distanceFromHigh <= 0.25\n  r.distanceFromHigh = (typeof r.price === \"number\" && typeof r.high52w === \"number\" && r.high52w > 0)\n    ? ((r.high52w - r.price) / r.high52w)\n    : null;\n\n    // Volume surge flag (50%+ above 50-day average)\n  r.volumeSurge = (typeof r.volumeRatio === \"number\" && r.volumeRatio >= 1.5);\n\n  // Pass through Livermore-ATS fields\n  r.weeklyMAAligned = r.weeklyMAAligned ?? false;\n  r.marketPhase = r.marketPhase ?? 'Trending';\n  r.priorityTag = r.priorityTag ?? '';\n}\n\nconst threshold = ctx.config?.rsThreshold ?? 80;\nctx.stats.rsEligible = results.filter(r => (r.rsRating || 0) >= threshold).length;\n\nreturn results.map(r => ({ json: r }));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        32752,
+        5296
+      ],
+      "id": "eda59685-b835-41ff-a9d5-8f9d63525ecb",
+      "name": "Finalize RS Percentiles"
+    },
+    {
+      "parameters": {
+        "jsCode": "/**\n * Stash Fundamentals (Single Item)\n * Purpose:\n * - Filter Fundamentals outputs many items (e.g. 100 tickers).\n * - Downstream HTTP nodes would run once per item unless we bundle.\n * - This bundles fundamentals into ONE item so Benchmark fetch runs once.\n */\n\nconst fundamentals = $input.all().map(i => i.json);\n\nreturn [{\n  json: {\n    fundamentals,\n    fundamentalsCount: fundamentals.length,\n  }\n}];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        33600,
+        4832
+      ],
+      "id": "ace6ad69-1d99-4a57-958a-db64af29cb33",
+      "name": "Stash Fundamentals (Single Item)"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Normalize sector strings into your Airtable single-select list\n// IMPORTANT: Works even when node is \"Run Once for All Items\" by returning one output per input item.\n\nfunction normalizeSector(raw) {\n  const s = (raw || \"\").trim();\n\n  const map = {\n    \"Basic Materials\": \"Materials\",\n    \"Materials\": \"Materials\",\n\n    \"Consumer Cyclical\": \"Consumer Discretionary\",\n    \"Consumer Defensive\": \"Consumer Staples\",\n\n    \"Technology\": \"Technology\",\n    \"Healthcare\": \"Healthcare\",\n    \"Industrials\": \"Industrials\",\n\n    \"Financial Services\": \"Financials\",\n    \"Financial\": \"Financials\",\n    \"Financials\": \"Financials\",\n\n    \"Communication Services\": \"Communication Services\",\n    \"Communication\": \"Communication Services\",\n\n    \"Energy\": \"Energy\",\n    \"Real Estate\": \"Real Estate\",\n    \"Utilities\": \"Utilities\"\n  };\n\n  if (map[s]) return map[s];\n\n  // If blank, return null (safer than guessing)\n  if (!s) return null;\n\n  // Unknown sector -> null so Airtable doesn't reject the single-select\n  return null;\n}\n\nconst items = $input.all();\n\nreturn items.map((item) => {\n  const out = { ...(item.json || {}) };\n  const normalized = normalizeSector(out.sector);\n\n  out.sectorRaw = out.sector ?? null;\n  out.sectorNormalized = normalized;\n\n  return { json: out };\n});\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        33200,
+        5296
+      ],
+      "id": "cd451473-181f-4a06-8e3f-4205651c94d2",
+      "name": "Normalize Sector"
+    },
+    {
+      "parameters": {
+        "jsCode": "/**\n * Make Single Item (Gate)\n * Purpose: stop downstream nodes (HTTP screener) running once per incoming Airtable record.\n * This node always outputs exactly ONE item.\n */\nreturn [{\n  json: {\n    ok: true,\n    runStartedIso: $now.toISO(),\n  }\n}];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        32976,
+        4832
+      ],
+      "id": "751d92b7-5316-4085-8920-305038dd6d02",
+      "name": "Make Single Item (Gate)"
+    },
+    {
+      "parameters": {
+        "jsCode": "/**\n * Generate Sector ETF List\n * Outputs one item per sector ETF for the HTTP node to fetch\n */\n\nconst sectorETFs = [\n  { sector: \"Technology\", etf: \"XLK\" },\n  { sector: \"Healthcare\", etf: \"XLV\" },\n  { sector: \"Consumer Discretionary\", etf: \"XLY\" },\n  { sector: \"Consumer Staples\", etf: \"XLP\" },\n  { sector: \"Industrials\", etf: \"XLI\" },\n  { sector: \"Financials\", etf: \"XLF\" },\n  { sector: \"Communication Services\", etf: \"XLC\" },\n  { sector: \"Energy\", etf: \"XLE\" },\n  { sector: \"Materials\", etf: \"XLB\" },\n  { sector: \"Real Estate\", etf: \"XLRE\" },\n  { sector: \"Utilities\", etf: \"XLU\" }\n];\n\nreturn sectorETFs.map(s => ({ json: s }));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        32752,
+        5056
+      ],
+      "id": "14dc391c-752f-4f2c-b13a-5335cd794500",
+      "name": "Generate Sector ETF List"
+    },
+    {
+      "parameters": {
+        "url": "=https://financialmodelingprep.com/stable/historical-price-eod/full?symbol={{ $json.etf }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpQueryAuth",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        32976,
+        5056
+      ],
+      "id": "f84a1a62-e6b8-492f-88cf-75777eeb0958",
+      "name": "Fetch Sector ETF History",
+      "credentials": {
+        "httpQueryAuth": {
+          "id": "JRjtKK0SXO5rFLTD",
+          "name": "Financial Modeling Prep API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "/**\n * Build Sector Maps\n * Aggregates all sector ETF history into sectorMaps for later RS calculation\n * Stores under multiple sector name variants for compatibility\n */\n\nfunction safeNum(x) {\n  const n = Number(x);\n  return Number.isFinite(n) ? n : null;\n}\n\nfunction normalizeDateKey(d) {\n  if (!d) return null;\n  return String(d).slice(0, 10);\n}\n\n// ETF → Sector (primary name)\nconst etfToSector = {\n  \"XLK\": \"Technology\",\n  \"XLV\": \"Healthcare\",\n  \"XLY\": \"Consumer Discretionary\",\n  \"XLP\": \"Consumer Staples\",\n  \"XLI\": \"Industrials\",\n  \"XLF\": \"Financials\",\n  \"XLC\": \"Communication Services\",\n  \"XLE\": \"Energy\",\n  \"XLB\": \"Materials\",\n  \"XLRE\": \"Real Estate\",\n  \"XLU\": \"Utilities\"\n};\n\n// Sector aliases (FMP uses different names)\nconst sectorAliases = {\n  \"Materials\": [\"Basic Materials\"],\n  \"Consumer Discretionary\": [\"Consumer Cyclical\"],\n  \"Consumer Staples\": [\"Consumer Defensive\"],\n  \"Financials\": [\"Financial Services\", \"Financial\"],\n  \"Communication Services\": [\"Communication\"]\n};\n\nconst store = $getWorkflowStaticData(\"global\");\nstore.trendscout = store.trendscout || {};\nstore.trendscout.sectorMaps = store.trendscout.sectorMaps || {};\n\nconst inputItems = $input.all();\n\n// Group rows by ETF symbol\nconst etfGroups = {};\n\nfor (const item of inputItems) {\n  const row = item.json || {};\n  const etfSymbol = row.symbol || null;\n  if (!etfSymbol) continue;\n  \n  if (!etfGroups[etfSymbol]) {\n    etfGroups[etfSymbol] = [];\n  }\n  etfGroups[etfSymbol].push(row);\n}\n\n// Build sector maps from grouped ETF data\nfor (const [etfSymbol, rows] of Object.entries(etfGroups)) {\n  const sector = etfToSector[etfSymbol];\n  if (!sector) continue;\n  \n  const sectorMap = {};\n  for (const r of rows) {\n    const dk = normalizeDateKey(r?.date);\n    const v = safeNum(r.close) ?? safeNum(r.price) ?? null;\n    if (dk && v !== null) {\n      sectorMap[dk] = v;\n    }\n  }\n  \n  // Store under primary name\n  store.trendscout.sectorMaps[sector] = sectorMap;\n  \n  // Store under aliases too\n  const aliases = sectorAliases[sector] || [];\n  for (const alias of aliases) {\n    store.trendscout.sectorMaps[alias] = sectorMap;\n  }\n}\n\nconst sectorsLoaded = Object.keys(store.trendscout.sectorMaps);\n\nreturn [{\n  json: {\n    ok: true,\n    sectorsLoaded: sectorsLoaded,\n    count: sectorsLoaded.length\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        33200,
+        5056
+      ],
+      "id": "35bdeabf-bb0d-4cff-8dc4-211956cf6472",
+      "name": "Build Sector Maps"
+    },
+    {
+      "parameters": {
+        "amount": 2
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        33200,
+        5488
+      ],
+      "id": "c24d07ac-1d76-4142-ae80-b8866e0c8dc0",
+      "name": "Wait",
+      "webhookId": "f6100abd-eb19-4b85-9edb-b642847eead1"
+    },
+    {
+      "parameters": {
+        "content": "# 🔭 Weekly Stock Scout\n\n**PURPOSE:** Scans ~3,000 US stocks weekly to find the best breakout candidates. Populates the Watchlist table in Airtable.\n\n## Schedule\n- Every Sunday at 6 PM NZT (before US Monday open)\n\n## What It Does\n1. Marks all existing watchlist stocks as Inactive\n2. Fetches stock screener data from FMP API\n3. Filters by fundamentals (market cap, volume, price)\n4. Fetches 6 months of price history for each stock\n5. Computes Relative Strength (RS), ATR, moving averages\n6. Filters for trend alignment (price > 20 EMA > 50 SMA)\n7. Ranks by RS percentile and upserts to Watchlist\n8. Sends a Telegram summary of how many stocks made the cut\n\n## Key Concepts\n- **RS Percentile**: How strong a stock is relative to all ~3,000 stocks (higher = better)\n- **ATR**: Average True Range — measures daily volatility in dollars\n- **Sector ETF**: Used for relative sector strength comparison\n- **Contraction Score**: Measures how tight price is coiling (lower ATR = more contraction)\n\n## Do's and Don'ts\n✅ DO let this run automatically every Sunday\n✅ DO check the Telegram summary to see how many stocks qualified\n❌ DON'T run mid-week (wastes API calls, data won't be meaningful)\n❌ DON'T modify the RS percentile calculation\n❌ DON'T change the batch size in Loop Over Items\n\n## Troubleshooting\n- **No stocks found?** Market may be in a correction. Check Market Regime.\n- **API errors?** Check FMP API quota (250 calls/day on free tier)\n- **Timeout?** Normal for large scans. May take 10-15 minutes.",
+        "height": 926,
+        "width": 948,
+        "color": 4
+      },
+      "id": "b9d00e5c-d4df-4df1-bd64-37a637bc9bf4",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        31200,
+        4688
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtHour": 18
+            }
+          ]
+        }
+      },
+      "name": "Sunday Evening NZT Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        32304,
+        4736
+      ],
+      "timezone": "Pacific/Auckland",
+      "id": "cff3a76c-3b33-400f-a74d-345c59f0f490"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "List All Watchlist Records": {
+      "main": [
+        [
+          {
+            "node": "Mark Existing Inactive",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Stock Screener": {
+      "main": [
+        [
+          {
+            "node": "Filter Fundamentals",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter Fundamentals": {
+      "main": [
+        [
+          {
+            "node": "Stash Fundamentals (Single Item)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [
+          {
+            "node": "Finalize RS Percentiles",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Fetch Price History",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Price History": {
+      "main": [
+        [
+          {
+            "node": "Compute Metrics + Store",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark Existing Inactive": {
+      "main": [
+        [
+          {
+            "node": "Make Single Item (Gate)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Init Run Store + Config": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter Pass: Trend + RS": {
+      "main": [
+        [
+          {
+            "node": "Normalize Sector",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upsert Watchlist": {
+      "main": [
+        [
+          {
+            "node": "Build Telegram Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Telegram Summary": {
+      "main": [
+        [
+          {
+            "node": "Send Telegram Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Benchmark History": {
+      "main": [
+        [
+          {
+            "node": "Generate Sector ETF List",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Compute Metrics + Store": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Finalize RS Percentiles": {
+      "main": [
+        [
+          {
+            "node": "Filter Pass: Trend + RS",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stash Fundamentals (Single Item)": {
+      "main": [
+        [
+          {
+            "node": "Fetch Benchmark History",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Sector": {
+      "main": [
+        [
+          {
+            "node": "Upsert Watchlist",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Make Single Item (Gate)": {
+      "main": [
+        [
+          {
+            "node": "Fetch Stock Screener",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Sector ETF List": {
+      "main": [
+        [
+          {
+            "node": "Fetch Sector ETF History",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Sector ETF History": {
+      "main": [
+        [
+          {
+            "node": "Build Sector Maps",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Sector Maps": {
+      "main": [
+        [
+          {
+            "node": "Init Run Store + Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sunday Evening NZT Trigger": {
+      "main": [
+        [
+          {
+            "node": "List All Watchlist Records",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true,
+    "timeSavedMode": "fixed",
+    "timezone": "Pacific/Auckland",
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "7b83ea89-6957-4ea5-ab7d-100e71c74773",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "05f57f702bee254b8f5f698f949396755ac336fccc337f2bb686ffe871b140e6"
+  },
+  "id": "4xOxOEqgsX8vq3BS3nDji",
+  "tags": [
+    {
+      "updatedAt": "2026-02-05T22:57:39.937Z",
+      "createdAt": "2026-02-05T22:57:39.937Z",
+      "id": "zp6wCahVdhDciKtK",
+      "name": "Stocks"
+    }
+  ]
+}
